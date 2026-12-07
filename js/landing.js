@@ -7,6 +7,9 @@ import { findCommercialService } from './commercial-services.js';
 import { initSocialChannels } from './social-channels.js';
 import { focusCarouselCard, initCardCarousels } from './technology-carousel.js';
 import { rememberLandingEntry, restoreLandingEntry } from './spatial-navigation.js';
+import { initExplodedInfrastructure } from './exploded-infrastructure.js';
+import { initPortfolio } from './portfolio.js';
+import { initTechnologyExperiences } from './technology-experiences.js';
 
 document.addEventListener('click', event => {
   const link = event.target.closest('[data-spatial-entry], [data-lab-entry]');
@@ -42,7 +45,7 @@ function initNavigation() {
     if (!hash || hash === '#' || !keyboard) return;
     const target = document.querySelector(hash);
     if (!target) return;
-    const focusNode = hash === '#portada' ? target : (target.querySelector('h2, h1') ?? target);
+    const focusNode = hash === '#portada' ? target : (target.querySelector('h1, h2, h3') ?? target);
     if (!focusNode.hasAttribute('tabindex')) focusNode.tabIndex = -1;
     const apply = () => focusNode.focus({ preventScroll: true });
     if (reduced.matches) {
@@ -107,7 +110,7 @@ function initNavigation() {
     if (!target) return;
     const headerHeight = syncHeaderHeight();
     const top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - headerHeight - 16));
-    window.scrollTo({ top, behavior: instant || reduced.matches ? 'auto' : 'smooth' });
+    window.scrollTo({ top, behavior: instant || reduced.matches ? 'instant' : 'smooth' });
   }
 
   document.addEventListener('click', event => {
@@ -128,6 +131,7 @@ function initNavigation() {
     }
     const target = document.querySelector(hash);
     if (!target) return;
+    if (target.matches('details[data-technology-experience]')) target.open = true;
     const insideCarousel = target.closest('[data-card-carousel]');
     if (insideCarousel && target !== insideCarousel && target.closest('[data-card-carousel-track]')) {
       event.preventDefault();
@@ -373,7 +377,10 @@ function initContact(scrollToElement) {
 }
 
 const navigation = initNavigation();
-new CinematicScrollEngine(navigation);
+const scrollScene = initExplodedInfrastructure(document.querySelector('#infraestructura-modular'));
+new CinematicScrollEngine({ ...navigation, scrollScene });
+initPortfolio(document.querySelector('[data-cinematic-portfolio]'));
+initTechnologyExperiences(navigation.scrollToElement);
 initContact(navigation.scrollToElement);
 initTour();
 initSocialChannels();

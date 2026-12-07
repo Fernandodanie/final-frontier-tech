@@ -760,3 +760,136 @@ Refinamiento focalizado sobre la landing de Final Frontier Tech conservando inta
 ### Archivos modificados
 
 - `js/technology-carousel.js`, `js/landing.js`, `index.html`, `css/landing.css`, `css/scroll.css`, `tests/blue-titanium.test.mjs`, `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md` y `docs/qa-fase-54/`.
+
+## Fase 6.0 · Infraestructura modular y portafolio cinematográfico
+
+### Recorrido de revisión
+
+1. Abrir [Infraestructura modular](http://localhost:5500/?quality=ultra#infraestructura-modular) en escritorio. Desplazarse hacia abajo hasta ver el conjunto ensamblado, el acercamiento, la separación, los conectores, el recorrido por capas, la reconstrucción y el ensamblaje final. Invertir el desplazamiento y comprobar que se recuperan las mismas posiciones.
+2. Seleccionar **Datos** con el ratón o teclado. El conjunto queda abierto y muestra su función. Accionar **Seguir desplazamiento** para recuperar la etapa actual. Repetir en [Balanced](http://localhost:5500/?quality=balanced#infraestructura-modular) y comprobar la vista directa de componentes en [Lite](http://localhost:5500/?quality=lite#infraestructura-modular).
+3. Probar el selector en móvil y activar `prefers-reduced-motion: reduce` con la escena abierta. Los botones conservan las descripciones y el desplazamiento vuelve a ser lineal. Al deshabilitar JavaScript, las cinco descripciones se leen debajo o al lado del SVG, según el ancho.
+4. Abrir el [portafolio](http://localhost:5500/#portafolio). Comparar las composiciones de Banner Studio y Universo FFT y recorrer las cuatro demos. Abrir una ficha con Enter o toque, elegir su enlace y regresar a la landing. Verificar la posición y el foco del enlace de origen.
+
+### Arquitectura, datos y persistencia
+
+- El motor de scroll existente registra la sección, mide el alto cuando cambia el diseño y calcula el progreso bajo la cabecera. La escena reserva el recorrido desde que se configura el perfil para estabilizar las anclas de los capítulos siguientes. En perfiles compatibles, la importación local se produce al acercarse. Un error de importación devuelve la vista estática y mantiene el selector.
+- Se evaluaron el Scroll Observer, los ejemplos de SVG y los timelines oficiales. **Anime.js 4.5.0** aporta la interpolación de los desplazamientos SVG, el acercamiento, el escalonamiento y los conectores. Se usan `createTimeline({ autoplay: false })`, `add()`, `seek(tiempo, true)` y `revert()`. La observación del scroll se mantiene en `CinematicScrollEngine`, con 56 pasos en Ultra y 26 en Balanced. Los observadores se desconectan al salir definitivamente y una reducción de calidad revierte el timeline. [Versión 4.5.0](https://github.com/juliangarnier/anime/releases/tag/v4.5.0) · [Timeline y ejemplos](https://animejs.com/documentation/timeline) · [Scroll Observer](https://animejs.com/documentation/events/onscroll/)
+- El bundle ESM local tiene 118.678 bytes y licencia MIT, y el paquete oficial se verificó con la integridad SHA-512 de npm. Las imágenes WebP del portafolio conservan dimensiones reservadas y carga diferida. Los detalles usan el elemento nativo `details`. La entrada animada del portafolio se limita a las imágenes y se desactiva con Lite o movimiento reducido.
+- `readPortfolioCatalog()` devuelve identificador, estado, categoría, título, descripción, tecnologías, detalles, imagen con dimensiones y CTA por artículo. Una futura fuente administrada deberá mantener identificadores, estados de publicación, rutas de retorno y validación de contenido y medios. La escena y el portafolio se configuran en sus módulos y en el HTML.
+- La migración previa mantiene `CATALOG_VERSION = 2` y conserva perfiles personalizados mediante huellas y metadatos `seedSignature` y `customized`. Su inicialización serializada e idempotente actúa sobre banners y metadatos. La biblioteca multimedia, la marca, la configuración del carrusel y el equipo se gestionan con sus mecanismos existentes. Se compararon los hashes de los tres archivos protegidos antes y después.
+
+### Comandos de reproducción
+
+Edge o Chromium debe exponer DevTools en loopback, con un perfil temporal. La landing usa su servidor habitual en el puerto 5500.
+
+```powershell
+npm.cmd test
+$qaFase60 = Join-Path $env:TEMP 'fft-phase60-regression'
+New-Item -ItemType Directory -Force -Path "$qaFase60/vps" | Out-Null
+node tests/cinematic-browser.mjs 9264 "$qaFase60/cinematic.json"
+node tests/commercial-browser.mjs 9264 "$qaFase60/commercial" edge --solo-informe
+node tests/express-browser.mjs 9264 "$qaFase60/express"
+node tests/vps-layout-browser.mjs 9264 "$qaFase60/vps"
+node tests/blue-titanium-browser.mjs 9264 "$qaFase60/identity" edge --solo-informe
+node tests/labs-browser.mjs 9264 "$qaFase60/labs" 10
+node tests/spatial-browser.mjs 9264 "$qaFase60/spatial" 1 spatial.json
+node tests/scroll-benchmark.mjs 9264 "$qaFase60/landing-rendimiento.json" comercial
+```
+
+### Validación en Edge 158.0.4370.61
+
+| Comprobación | Resultado |
+| --- | --- |
+| Suite y sintaxis | **48/48** pruebas, con las 45 de la línea base y 3 nuevas. **73/73** archivos JavaScript y MJS validados, incluido el bundle local. |
+| Escena y portafolio | Las siete etapas, las cinco capas y la reversión coincidieron en escritorio de 1440 × 900 y tablet de 820 × 1180. Se comprobaron la selección con ratón y teclado, el toque emulado a 390 × 844, Lite, los cambios de movimiento reducido en vivo y la lectura sin JavaScript. Seis configuraciones sin desbordamientos, errores de consola ni solicitudes fallidas. |
+| Regresión comercial | Seis rutas, seis banners comerciales, flechas, indicadores, autoplay, pausa, gesto táctil, navegación y retorno del portafolio. Los recorridos comercial y express cubrieron anchos entre 320 y 1920 px. El esquema VPS aprobó sus cuatro tamaños heredados. |
+| IndexedDB, Studio e Identidad | Migración de los catálogos históricos Orbital y legacy, conservación de un perfil personalizado, de su material y sus ajustes, edición y publicación local, y persistencia de identidad y equipo entre vistas y recargas. Los perfiles normal y privado de prueba devolvieron los mismos seis banners en el mismo orden. |
+| Universo y laboratorios | Seis destinos espaciales con 60 s de recorrido y cuatro laboratorios con interacción en nueve tamaños y una sesión de 10 s. Se comprobaron navegación, retorno con foco y cancelación de tareas al salir. |
+
+Los tamaños táctiles son emulados en Edge. Quedan pendientes la comparación entre motores de navegador y las pruebas en dispositivos físicos.
+
+### Rendimiento antes y después
+
+Medianas de tres repeticiones por modo y tamaño en Edge 158 headless, con una GeForce GTX 1050 Ti, escala de dispositivo 1 y el catálogo comercial. La prueba de scroll recorre el documento completo en 3,2 s. El tiempo de JavaScript es la diferencia de `ScriptDuration` de DevTools durante cada muestra.
+
+| Pantalla | Modo | FPS antes → después | p95 de fotograma | JavaScript antes → después |
+| --- | --- | --- | --- | --- |
+| 1440 × 900 | Reposo con movimiento reducido | 60,6 → 60,8 | 16,8 → 16,8 ms | 15,5 → 15,6 ms |
+| 1440 × 900 | Cambio de banner | 60,3 → 60,4 | 16,8 → 16,8 ms | 62,0 → 71,2 ms |
+| 1440 × 900 | Scroll completo | 58,9 → 60,2 | 16,8 → 16,8 ms | 96,1 → 89,8 ms |
+| 390 × 844 | Reposo con movimiento reducido | 60,8 → 60,8 | 16,8 → 16,8 ms | 19,8 → 14,6 ms |
+| 390 × 844 | Cambio de banner | 60,2 → 60,5 | 16,8 → 16,8 ms | 54,2 → 72,7 ms |
+| 390 × 844 | Scroll completo | 60,1 → 60,2 | 16,8 → 16,8 ms | 125,2 → 86,2 ms |
+
+Las dos series registraron cero tareas largas en sus 18 repeticiones y cero solicitudes de fotograma pendientes tras el recorrido completo. La primera repetición de scroll de escritorio previa registró 35,2 FPS y un p95 de 66,3 ms. Las otras dos registraron 58,9 y 60,3 FPS. El tiempo de JavaScript varió entre series, así que las medianas describen estas sesiones de laboratorio. La inspección final encontró un único proceso servidor en el puerto 5500.
+
+## Fase 6.1 · Experiencias tecnológicas interactivas
+
+### Revisión manual
+
+1. En el ecosistema, elige las seis soluciones con el ratón, con Tab y Enter o con las flechas. Revisa el servicio, sus relaciones y sus destinos. En Gestión vecinal debe aparecer «Próximamente: videovigilancia». En Ventas en redes, el acceso al flujo debe abrirlo dentro del capítulo. [Ecosistema tecnológico](http://localhost:5500/#ecosistema-tecnologico)
+2. Recorre las siete etapas de la bandeja conceptual. Avanza hasta el producto y vuelve a la necesidad con las flechas. La vista, sus textos y su etiqueta de artefacto deben corresponder a la etapa seleccionada. [Del código al producto](http://localhost:5500/#del-codigo-al-producto)
+3. Inspecciona las cinco etapas del pedido ficticio. Ejecuta la demostración, observa la transferencia y repítela. Comprueba que «Detener recorrido» mantiene la etapa visible y que cerrar el panel o alejarse de él cancela la ejecución. Repite con Lite y con movimiento reducido. Ambas modalidades permiten elegir manualmente cualquier etapa. [Flujo de automatización](http://localhost:5500/#flujo-automatizacion)
+4. Desplázate en ambos sentidos por infraestructura modular con Ultra. Comprueba la inclinación breve, la separación escalonada y el retorno al ensamblaje. Selecciona Cómputo o Datos, y vuelve a sincronizar el recorrido con el botón correspondiente. [Infraestructura modular](http://localhost:5500/?quality=ultra#infraestructura-modular)
+
+### Arquitectura y decisiones
+
+- El ecosistema amplía Soluciones después de las fichas existentes. El flujo usa un desplegable nativo en ese mismo capítulo. Del código al producto se intercala entre la línea de trabajo y los enlaces de Proceso. El mapa del ecosistema se convierte en una cuadrícula táctil debajo de 680 px de ancho disponible.
+- Un observador de proximidad monta los tres módulos. La distribución local de **Anime.js 4.5.0** se importa en una interacción que admite movimiento. Los módulos usan `createTimeline()`, `add()`, `play()`, `call()` y `revert()` para interpolar fichas y artefactos o sincronizar el pedido. Las selecciones actualizan su contenido de inmediato antes de animar. El observador de cada módulo limita las animaciones a su zona visible y las cancela al suspenderlas. Los controles y estados funcionan en Lite y con movimiento reducido. [API Timeline](https://animejs.com/documentation/timeline)
+- `CinematicScrollEngine` coordina el scroll y busca posiciones con `seek()` en infraestructura. La perspectiva se refuerza con geometría isométrica y el timeline existente transforma el conjunto y sus capas. El carrusel de servicios observa su propia pista para detenerse cuando el visitante pasa al ecosistema. El índice lateral conserva sus enlaces y concentra el área interactiva alrededor de las marcas visibles.
+- `technology-experience-data.js` reúne los datos serializables. Los identificadores de servicio y CTA provienen del catálogo oficial. Los mapas, los artefactos de producto y los estados del flujo son conceptuales. Las pruebas de persistencia utilizan perfiles aislados. El producto y la simulación muestran información de ejemplo y funcionan con los recursos locales.
+
+### Reproducción
+
+Usar Edge o Chromium con DevTools en loopback y un perfil temporal. Capturar la línea base con el mismo comando de benchmark antes de aplicar la Fase 6.1. Mantener el tamaño, el motor del navegador y el equipo para la comparación.
+
+```powershell
+npm.cmd test
+$qaFase61 = Join-Path $env:TEMP 'fft-phase61-regression'
+New-Item -ItemType Directory -Force -Path "$qaFase61/vps" | Out-Null
+node tests/technology-experiences-browser.mjs 9264 "$qaFase61/technology.json"
+node tests/cinematic-browser.mjs 9264 "$qaFase61/cinematic.json"
+node tests/commercial-browser.mjs 9264 "$qaFase61/commercial" edge --solo-informe
+node tests/express-browser.mjs 9264 "$qaFase61/express"
+node tests/blue-titanium-browser.mjs 9264 "$qaFase61/identity" edge --solo-informe
+node tests/vps-layout-browser.mjs 9264 "$qaFase61/vps"
+node tests/labs-browser.mjs 9264 "$qaFase61/labs" 10
+node tests/spatial-browser.mjs 9264 "$qaFase61/spatial" 1 spatial.json
+node tests/scroll-benchmark.mjs 9264 "$qaFase61/landing-rendimiento.json" comercial
+```
+
+### Validación
+
+La línea base aprobó las 48 pruebas y la revisión sintáctica de 73 módulos. La Fase 6.1 aprobó **51/51** pruebas y la sintaxis de **81/81** módulos. Las seis rutas devolvieron HTTP 200.
+
+El recorrido dirigido en Edge 158.0.4370.61 comprobó las seis soluciones y sus enlaces, las siete vistas de producto en ambos sentidos y la ejecución de los cinco estados de automatización. La ejecución se detuvo al pulsar el control y al quedar fuera del viewport. Se verificaron la carga diferida, el teclado, el ratón, el toque emulado y los perfiles Ultra, Balanced y Lite. Las 12 combinaciones de experiencia y viewport dirigidas, además del recorrido de escritorio, quedaron sin desbordamiento horizontal, errores de consola ni solicitudes fallidas. En Lite y con movimiento reducido los módulos interactivos no descargaron Anime.js durante las comprobaciones.
+
+Las regresiones comercial, express, de identidad y del esquema VPS comprobaron los seis banners, la navegación, los carruseles, el retorno del portafolio, la edición desde Studio y la sincronización de las fichas de equipo. Los ensayos de persistencia migraron los catálogos históricos y conservaron un catálogo personalizado, sus medios, sus ajustes y su identidad. Los hashes de los tres archivos protegidos y del bundle local de Anime.js coincidieron con los de la línea base.
+
+La prueba cinematográfica volvió a recorrer las siete etapas de infraestructura en ambos sentidos, incluido el cambio en vivo a movimiento reducido. También comprobó el selector móvil, los detalles del portafolio y que el perfil normal de prueba y el contexto privado cargan los mismos seis banners. Universo FFT aprobó un recorrido de 60 s por sus seis destinos. Los cuatro laboratorios se comprobaron en nueve resoluciones, con una sesión de 10 s para comprobar cancelación de tareas. Las pruebas en dispositivos físicos y en otros motores siguen pendientes. El servidor Node original continúa como único proceso a la escucha en el puerto 5500.
+
+### Rendimiento antes y después
+
+Se midieron tres repeticiones por modo y tamaño en Edge 158 headless con NVIDIA GeForce GTX 1050 Ti, escala de dispositivo 1 y el catálogo comercial. El scroll recorrió el documento completo en 3,2 s en cada compilación. El tiempo de JavaScript procede de `ScriptDuration` de DevTools.
+
+| Pantalla | Modo | FPS antes → después | p95 de fotograma | JavaScript antes → después |
+| --- | --- | --- | --- | --- |
+| 1440 × 900 | Reposo con movimiento reducido | 52,4 → 60,6 | 16,8 → 16,8 ms | 15,4 → 11,1 ms |
+| 1440 × 900 | Cambio de banner | 60,4 → 60,4 | 16,8 → 16,8 ms | 82,9 → 60,9 ms |
+| 1440 × 900 | Scroll completo | 58,1 → 60,2 | 16,8 → 16,8 ms | 101,0 → 103,0 ms |
+| 390 × 844 | Reposo con movimiento reducido | 61,0 → 60,1 | 16,8 → 16,9 ms | 17,5 → 16,7 ms |
+| 390 × 844 | Cambio de banner | 60,3 → 60,4 | 16,8 → 16,8 ms | 85,7 → 65,5 ms |
+| 390 × 844 | Scroll completo | 60,1 → 60,1 | 16,8 → 16,8 ms | 106,3 → 119,9 ms |
+
+Ambas series registraron cero tareas largas en sus 18 muestras. Las seis repeticiones de scroll por serie terminaron sin fotogramas pendientes. La primera repetición previa de scroll de escritorio registró 32,5 FPS y un p95 de 50,0 ms, frente a 58,1 y 60,2 FPS en las otras dos. El documento de la Fase 6.1 incluye más contenido. Las medianas describen estas sesiones de laboratorio y el toque se verificó por emulación en Edge.
+
+## Fase 6.2 · Hotfix de seguridad
+
+- La suite aprobó **54/54** pruebas en una sola ejecución. Las pruebas nuevas verifican el rechazo de segmentos inválidos y recursos privados, la contención canónica con una unión a un directorio temporal, los MIME de vídeo e iconos y la política de imágenes para capas.
+- La revisión en Edge comprobó los nombres con signos de marcado como texto literal, los seis banners, el respaldo tablet al bloquear la imagen móvil, la navegación de pestañas con flechas, Escape y el retorno del foco del modal, y la vista previa de Studio en un iframe del mismo origen. Una prueba breve de URLs blob confirmó que el recurso vigente seguía accesible y que el anterior se liberaba. Las seis rutas devolvieron HTTP 200. El servidor devolvió 400 para una ruta malformada, 404 para recursos fuera de la lista pública y 405 para un método fuera de GET y HEAD.
+- El puerto 5500 conserva un único proceso Node de FFT. Se comprobó que una segunda apertura informa del puerto ocupado. Los datos de presentación siguen en sus almacenes y la versión del catálogo sigue en 2.
+
+```powershell
+npm.cmd test
+node tests/security-hotfix-browser.mjs 9264
+```

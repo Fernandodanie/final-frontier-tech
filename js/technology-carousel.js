@@ -389,7 +389,7 @@ function setupCarousel(carousel) {
         cancelAnimation();
       }
     }, { threshold: .22 });
-    intersectionObserver.observe(carousel);
+    intersectionObserver.observe(track);
   } else {
     inView = true;
   }

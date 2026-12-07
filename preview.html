@@ -15,33 +15,14 @@
   <link rel="stylesheet" href="css/scene.css">
   <style>
     html, body { margin: 0; background: var(--ink); }
-    .preview-watermark { display:none !important; }
     .preview-controls, .hero__arrows { pointer-events:none; }
     .banner-preview .hero__controls { grid-template-columns: auto minmax(0, 1fr) auto; }
     .banner-preview .hero__arrows { position: static; gap: .35rem; }
     html[data-static-editor] .masthead__access { pointer-events:none; }
-    /* Estilos sutiles de marca de agua para el visor de prueba */
-    .preview-watermark {
-      position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      z-index: 10;
-      padding: 0.25rem 0.65rem;
-      background: rgb(10 19 38 / 75%);
-      border: 1px solid rgb(245 243 239 / 20%);
-      border-radius: 999px;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--rose);
-      pointer-events: none;
-    }
   </style>
 </head>
 <body class="banner-preview">
   <div class="cover">
-    <div class="preview-watermark" aria-hidden="true">Vista previa en tiempo real</div>
     <div class="hero__backdrops" id="preview-fondos" aria-hidden="true"></div>
 
     <header class="masthead">

@@ -2,7 +2,7 @@ import { getTeam } from './banners.repository.js';
 import { initialTeam, professionalLinks, professionalUrl, TEAM_KEY } from './team-data.js';
 
 const grid = document.querySelector('[data-team]');
-const urls = new Set();
+let urls = new Set();
 let refreshVersion = 0;
 let channel;
 
@@ -13,53 +13,67 @@ function element(tag, className, text) {
   return node;
 }
 
-function renderTeam(members) {
-  for (const url of urls) URL.revokeObjectURL(url);
-  urls.clear();
+function revokePhotos(photos) {
+  for (const url of photos) URL.revokeObjectURL(url);
+  photos.clear();
+}
 
+function renderTeam(members) {
+  const nextUrls = new Set();
   const visible = members.filter(profile => profile.visible);
   if (!visible.length) {
     grid.replaceChildren(element('p', 'team-empty', 'Los perfiles del equipo se anunciarán próximamente.'));
-    return;
+  } else {
+    try {
+      const cards = visible.map((profile, index) => renderProfile(profile, nextUrls, index));
+      grid.replaceChildren(...cards);
+    } catch (error) {
+      revokePhotos(nextUrls);
+      throw error;
+    }
   }
-  grid.replaceChildren(...visible.map(profile => {
-    const card = element('article', 'team-card');
-    const portrait = element('div', 'team-card__portrait');
-    if (profile.photo instanceof Blob) {
-      const image = document.createElement('img');
-      const url = URL.createObjectURL(profile.photo);
-      urls.add(url);
-      image.src = url;
-      image.alt = '';
-      image.loading = 'lazy';
-      portrait.append(image);
-    } else {
-      const initials = profile.provisional ? 'FFT' : profile.name.split(/\s+/).slice(0, 2).map(word => [...word][0]).join('');
-      portrait.setAttribute('aria-hidden', 'true');
-      portrait.append(element('span', 'team-card__initials', initials));
-    }
-    const body = element('div', 'team-card__body');
-    if (profile.provisional) body.append(element('p', 'team-card__status', 'Ficha provisional'));
-    body.append(element('h4', 'team-card__name', profile.name));
-    if (profile.role) body.append(element('p', 'team-card__role', profile.role));
-    if (profile.bio) body.append(element('p', 'team-card__bio', profile.bio));
+  revokePhotos(urls);
+  urls = nextUrls;
+}
 
-    const links = element('ul', 'team-card__links');
-    for (const { id, name } of professionalLinks) {
-      const href = professionalUrl(profile.links[id] ?? '');
-      if (!href) continue;
-      const item = document.createElement('li');
-      const link = element('a', '', name);
-      link.href = href;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      item.append(link);
-      links.append(item);
-    }
-    if (links.children.length) body.append(links);
-    card.append(portrait, body);
-    return card;
-  }));
+function renderProfile(profile, photos, index) {
+  const card = element('article', 'team-card');
+  card.style.setProperty('--team-order', Math.min(index, 5));
+  const portrait = element('div', 'team-card__portrait');
+  if (profile.photo instanceof Blob) {
+    const image = document.createElement('img');
+    const url = URL.createObjectURL(profile.photo);
+    photos.add(url);
+    image.src = url;
+    image.alt = '';
+    image.loading = 'lazy';
+    portrait.append(image);
+  } else {
+    const initials = profile.provisional ? 'FFT' : profile.name.split(/\s+/).slice(0, 2).map(word => [...word][0]).join('');
+    portrait.setAttribute('aria-hidden', 'true');
+    portrait.append(element('span', 'team-card__initials', initials));
+  }
+  const body = element('div', 'team-card__body');
+  if (profile.provisional) body.append(element('p', 'team-card__status', 'Ficha provisional'));
+  body.append(element('h4', 'team-card__name', profile.name));
+  if (profile.role) body.append(element('p', 'team-card__role', profile.role));
+  if (profile.bio) body.append(element('p', 'team-card__bio', profile.bio));
+
+  const links = element('ul', 'team-card__links');
+  for (const { id, name } of professionalLinks) {
+    const href = professionalUrl(profile.links[id] ?? '');
+    if (!href) continue;
+    const item = document.createElement('li');
+    const link = element('a', '', name);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    item.append(link);
+    links.append(item);
+  }
+  if (links.children.length) body.append(links);
+  card.append(portrait, body);
+  return card;
 }
 
 async function refreshTeam() {
@@ -77,7 +91,11 @@ function watchTeam() {
 
 refreshTeam();
 watchTeam();
-addEventListener('pagehide', () => channel?.close());
+addEventListener('pagehide', event => {
+  refreshVersion++;
+  channel?.close();
+  if (!event.persisted) revokePhotos(urls);
+});
 addEventListener('pageshow', event => {
   if (!event.persisted) return;
   watchTeam();

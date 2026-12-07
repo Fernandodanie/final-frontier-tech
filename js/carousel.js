@@ -426,28 +426,40 @@ export class Carousel {
 
   prepareImage(entry, priority) {
     const { banner, backdrop } = entry;
-    const { desktopImage, tabletImage, mobileImage, mediaType } = banner;
-    if (mediaType !== "image" || (!desktopImage && !tabletImage && !mobileImage)) return null;
+    if (banner.mediaType !== "image") return null;
     if (entry.media) {
       if (priority !== "low") entry.media.image.fetchPriority = priority;
       return entry.media;
     }
 
+    const resolveImage = value => {
+      if (typeof value !== "string" || !value.trim()) return "";
+      try {
+        return new URL(value, document.baseURI).href;
+      } catch {
+        return "";
+      }
+    };
+    const desktopUrl = resolveImage(banner.desktopImage);
+    const tabletUrl = resolveImage(banner.tabletImage);
+    const mobileUrl = resolveImage(banner.mobileImage);
+    const primarySrc = desktopUrl || tabletUrl || mobileUrl;
+    if (!primarySrc) return null;
+
     const picture = document.createElement("picture");
     picture.className = "backdrop__image photo-frame";
     let source;
     let tabletSource;
-    const primarySrc = desktopImage || tabletImage || mobileImage;
-    if (mobileImage && primarySrc && mobileImage !== primarySrc) {
+    if (mobileUrl && mobileUrl !== primarySrc) {
       source = document.createElement("source");
       source.media = MOBILE_PHOTO_QUERY;
-      source.srcset = new URL(mobileImage, document.baseURI).href;
+      source.srcset = mobileUrl;
       picture.append(source);
     }
-    if (tabletImage && primarySrc && tabletImage !== primarySrc) {
+    if (tabletUrl && tabletUrl !== primarySrc) {
       tabletSource = document.createElement("source");
       tabletSource.media = TABLET_MEDIA_QUERY;
-      tabletSource.srcset = new URL(tabletImage, document.baseURI).href;
+      tabletSource.srcset = tabletUrl;
       picture.append(tabletSource);
     }
 
@@ -456,6 +468,8 @@ export class Carousel {
     image.decoding = "async";
     image.fetchPriority = priority;
     const media = { picture, image, settled: false };
+    const failedUrls = new Set();
+    let retrySrc;
     media.refreshFraming = () => {
       if (this.listeners.signal.aborted || entry.media !== media) return;
       const device = this.getDeviceKind();
@@ -498,12 +512,22 @@ export class Carousel {
         if (source === image.currentSrc) settle(image.naturalWidth > 0);
       };
       image.onerror = () => {
-        if (source?.isConnected && matchMedia(source.media).matches &&
-            image.currentSrc !== new URL(desktopImage, document.baseURI).href) {
-          source.remove();
+        if (this.listeners.signal.aborted || entry.media !== media) return;
+        const failed = retrySrc || image.currentSrc ||
+          (source && matchMedia(source.media).matches ? mobileUrl :
+            tabletSource && matchMedia(tabletSource.media).matches ? tabletUrl : primarySrc);
+        failedUrls.add(failed);
+        const fallback = (failed === tabletUrl ? [desktopUrl, mobileUrl, tabletUrl] : [tabletUrl, desktopUrl, mobileUrl])
+          .find(url => url && !failedUrls.has(url));
+        if (fallback) {
+          source?.remove();
+          tabletSource?.remove();
+          retrySrc = fallback;
           media.settled = false;
+          image.src = fallback;
           return;
         }
+        image.onerror = null;
         settle(false);
       };
     });
@@ -519,7 +543,7 @@ export class Carousel {
       media.resize = new ResizeObserver(media.refreshFraming);
       media.resize.observe(picture);
     }
-    image.src = desktopImage || mobileImage;
+    image.src = primarySrc;
     return media;
   }
 

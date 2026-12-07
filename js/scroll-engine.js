@@ -39,7 +39,7 @@ function wrapWords(heading) {
 }
 
 export class CinematicScrollEngine {
-  constructor({ navigationIds, onNavigation }) {
+  constructor({ navigationIds, onNavigation, scrollScene }) {
     this.body = document.body;
     this.hero = document.querySelector('.cover');
     this.header = document.querySelector('.masthead');
@@ -59,6 +59,11 @@ export class CinematicScrollEngine {
     }));
     this.heroRecord = { node: this.hero, cover: true };
     this.items = new Map([...this.records, ...this.exhibits, this.heroRecord].map(record => [record.node, record]));
+    this.scrollScene = scrollScene;
+    if (scrollScene) {
+      this.items.set(scrollScene.node, { node: scrollScene.node, scene: scrollScene });
+      scrollScene.connect(() => this.refresh());
+    }
     this.nearby = new Set();
     this.infrastructure = document.querySelector('.infra-art');
     this.infraRecord = this.items.get(document.getElementById('infraestructura'));
@@ -130,6 +135,7 @@ export class CinematicScrollEngine {
       this.resize = new ResizeObserver(() => this.refresh());
       if (this.header) this.resize.observe(this.header);
       this.items.forEach(({ node }) => this.resize.observe(node));
+      if (this.scrollScene) this.resize.observe(this.scrollScene.stage);
     }
   }
 
@@ -309,6 +315,7 @@ export class CinematicScrollEngine {
       node.style.setProperty('--chapter-x', style.direction === 'left' ? '-1' : style.direction === 'right' ? '1' : '0');
       node.style.setProperty('--chapter-y', style.direction === 'up' ? '1' : '0');
     }
+    this.scrollScene?.configure(this.profile);
     this.refresh();
   }
 
@@ -334,6 +341,7 @@ export class CinematicScrollEngine {
       const rect = record.node.getBoundingClientRect();
       record.top = rect.top + scroll;
       record.height = rect.height;
+      if (record.scene) record.stageHeight = record.scene.stage.offsetHeight;
     }
     this.height = window.innerHeight;
     this.headerHeight = this.header?.offsetHeight || 84;
@@ -389,6 +397,10 @@ export class CinematicScrollEngine {
     if (this.effectiveQuality !== 'reduced') {
       const steps = this.profile.scrollSteps || 26;
       for (const record of this.nearby) {
+        if (record.scene) {
+          record.scene.render(record.top, record.height, record.stageHeight, scroll, this.headerHeight + 16, steps);
+          continue;
+        }
         if (record.cover) {
           setNumber(this.hero, '--cover-progress', Math.max(0, Math.min(1, scroll / Math.max(1, record.height * .84))));
           continue;
@@ -441,5 +453,6 @@ export class CinematicScrollEngine {
     this.listeners.abort();
     this.resize?.disconnect();
     this.intersections?.disconnect();
+    this.scrollScene?.destroy();
   }
 }

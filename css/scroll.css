@@ -118,8 +118,10 @@
 }
 [data-chapter-entered] .chapter-word {
   animation: chapter-word var(--chapter-duration) var(--chapter-curve) both;
-  animation-delay: calc(var(--word-order, 0) * 30ms);
+  animation-delay: min(150ms, calc(var(--word-order, 0) * 39ms));
 }
+[data-quality-profile="ultra"] [data-chapter-entered] .land-title:has(.chapter-word) { animation: none; }
+[data-quality-profile="balanced"] [data-chapter-entered] .chapter-word { animation: none; }
 [data-chapter-entered][data-chapter-entry="mask"] .land-title {
   animation-name: chapter-mask;
 }
@@ -141,7 +143,7 @@
 }
 
 @keyframes chapter-word {
-  from { transform: translateY(calc(var(--chapter-intensity) * .32em)); opacity: .7; }
+  from { transform: translateY(calc(var(--chapter-intensity) * .28em)); opacity: .66; }
 }
 
 @keyframes chapter-mask {
@@ -153,7 +155,9 @@
   from { opacity: .7; transform: translateY(calc(var(--chapter-intensity) * .95rem)) scale(.975); }
 }
 
-@keyframes chapter-focus { from { opacity: .66; } }
+@keyframes chapter-focus {
+  from { opacity: .7; transform: translateY(calc(var(--chapter-intensity) * .85rem)); }
+}
 
 /* Misaligned documents settle into a connected circuit. */
 .problem-figure {
@@ -422,9 +426,10 @@
 }
 
 [data-quality-profile="lite"] :is(.technology-track li::before, .service::before, .land-form::before) { display: none; }
+[data-quality-profile="lite"] [data-chapter-entered] :is(.land-title, .land-kicker, .chapter-word, .chapter-light-panel) { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-chapter-entered] :is(.land-title, .land-kicker, .chapter-word, .chapter-light-panel) { animation: none; }
+  .landing [data-chapter-entered] :is(.land-title, .land-kicker, .chapter-word, .chapter-light-panel) { animation: none; }
   .infra-layer { transition: none; transform: none; }
   .chapter-progress span { animation: none; }
   :is(.technology-track li::before, .service::before, .land-form::before) { display: none; }

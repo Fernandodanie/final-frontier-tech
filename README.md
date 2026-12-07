@@ -57,8 +57,8 @@ Alternativamente puedes iniciar un servidor HTTP estático con `python -m http.s
 npm test
 ```
 
-- Suite unitaria actual: **43/43 pruebas aprobadas** (`tests/*.test.mjs`) y sintaxis validada en los 66 módulos `.js`/`.mjs`.
-- El historial de QA en navegador, capturas, protocolos reproducibles y resultados de Fase 5.4 están registrados en [docs/QA_MANUAL.md](docs/QA_MANUAL.md#fase-54--refinamiento-de-carruseles-y-composici%C3%B3n-visual).
+- Fase 6.2: **54/54 pruebas aprobadas** y sintaxis validada en los diez archivos JavaScript y MJS del hotfix. [Historial y protocolos de QA](docs/QA_MANUAL.md)
+- Las evidencias históricas de `docs/qa-*` suman 34,4 MB, aproximadamente el 92 % de los 37,5 MB de los archivos visibles del proyecto, fuera de `.git`. Se conservan para la presentación. La optimización del tamaño queda para una fase posterior.
 
 ## Estructura del repositorio
 

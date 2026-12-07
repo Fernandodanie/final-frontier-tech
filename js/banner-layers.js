@@ -408,8 +408,25 @@ export function createGraphicLayer({
   });
 }
 
+export function normalizeGraphicSource(value, base = globalThis.location?.href ?? "http://localhost/") {
+  if (typeof value !== "string" || !value.trim() || /[\\\x00-\x1f\x7f<>"']/.test(value)) return "";
+  const source = value.trim();
+  try {
+    const origin = new URL(base).origin;
+    const url = new URL(source, base);
+    if (origin === "null" || url.origin !== origin || url.username || url.password) return "";
+    if (url.protocol === "blob:") {
+      return /^blob:https?:\/\/[^/]+\/[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(source) ? source : "";
+    }
+    return /^https?:$/.test(url.protocol) && url.pathname.startsWith("/assets/") &&
+      /\.(?:avif|gif|ico|jpe?g|png|svg|webp)$/i.test(url.pathname) ? source : "";
+  } catch {
+    return "";
+  }
+}
+
 /**
- * Normaliza y mantiene las coordenadas de un elemento gráfico decorativo dentro del área visible.
+ * Normaliza las coordenadas de un elemento gráfico decorativo dentro del área visible.
  */
 export function normalizeGraphicLayer(raw = {}, index = 0) {
   const aspectRatio =
@@ -448,7 +465,7 @@ export function normalizeGraphicLayer(raw = {}, index = 0) {
     mediaId: raw.mediaId || null,
     format: raw.format || "image/png",
     blob: raw.blob || null,
-    src: raw.src || "",
+    src: normalizeGraphicSource(raw.src),
     naturalWidth: Number(raw.naturalWidth) || 240,
     naturalHeight: Number(raw.naturalHeight) || 240,
     aspectRatio,

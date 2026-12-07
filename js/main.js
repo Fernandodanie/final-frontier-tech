@@ -27,6 +27,7 @@ async function init() {
 init().catch(error => {
   console.error("No se pudo recuperar el carrusel:", error);
   const status = document.querySelector("[data-media-status]");
+  if (!status) return;
   status.textContent = "No se pudo abrir el almacenamiento local del carrusel.";
   status.hidden = false;
 });

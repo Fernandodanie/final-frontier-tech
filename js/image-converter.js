@@ -48,6 +48,55 @@ const engineFields = {
 const tracePhases = { segment: [0, 80], compose: [80, 12], optimize: [92, 7] };
 const weight = bytes => `${(bytes / 1024).toLocaleString("es-BO", { maximumFractionDigits: 1 })} KB`;
 
+export function createConverterVariantCard(variant, isCurrent) {
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  const prefix = "converter-variant-card";
+  const card = element("article", prefix);
+  card.classList.toggle("is-comparing", isCurrent);
+  card.dataset.key = variant.key;
+
+  const thumb = element("div", prefix + "__thumb");
+  if (variant.url) {
+    const image = element("img");
+    image.alt = `Miniatura de ${variant.name}`;
+    image.src = variant.url;
+    thumb.append(image);
+  } else {
+    thumb.append(element("span", "device-spec-info", "No disponible"));
+  }
+
+  const header = element("div", prefix + "__header");
+  header.append(element("span", prefix + "__name", variant.name), element("span", prefix + "__format", variant.formatLabel));
+  const specs = element("div", prefix + "__specs");
+  const dimensions = element("span", "", "Dimensiones: ");
+  dimensions.append(element("strong", "", variant.width ? `${variant.width} × ${variant.height} px` : "N/A"));
+  const size = element("span", "", "Peso: ");
+  size.append(element("strong", "", variant.blob ? weight(variant.blob.size) : "N/A"));
+  specs.append(dimensions, size, element("span", prefix + "__reduction", variant.reductionText));
+  if (variant.metrics) specs.append(element("span", "", `Trazados: ${variant.metrics.paths.toLocaleString("es-BO")}`));
+
+  const compatibility = ["ok", "warn"].includes(variant.compatStatus) ? variant.compatStatus : "fallback";
+  const status = element("span", `${prefix}__compat ${prefix}__compat--${compatibility}`, variant.compatLabel);
+  const actions = element("div", prefix + "__actions");
+  if (variant.url) {
+    const compare = element("button", "btn-outline-sm", isCurrent ? "Comparando" : "Comparar con original");
+    compare.type = "button";
+    compare.dataset.action = "compare";
+    const download = element("button", "btn-outline-sm", "Descargar");
+    download.type = "button";
+    download.dataset.action = "download";
+    actions.append(compare, download);
+  }
+  card.append(thumb, header, specs, status, actions);
+  return card;
+}
+
 function reductionLabel(newBytes, origBytes) {
   if (!(origBytes > 0) || !(newBytes >= 0)) return "—";
   const pct = ((origBytes - newBytes) / origBytes) * 100;
@@ -471,51 +520,11 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
   function renderResultsCards(variants) {
     const grid = controls["results-grid"];
     if (!grid) return;
-    grid.innerHTML = "";
+    grid.replaceChildren();
     grid.hidden = false;
 
     for (const variant of variants) {
-      const card = document.createElement("article");
-      card.className = "converter-variant-card" + (output?.activeVariant?.key === variant.key ? " is-comparing" : "");
-      card.dataset.key = variant.key;
-
-      const compatClass =
-        variant.compatStatus === "ok"
-          ? "converter-variant-card__compat--ok"
-          : variant.compatStatus === "warn"
-            ? "converter-variant-card__compat--warn"
-            : "converter-variant-card__compat--fallback";
-
-      card.innerHTML = `
-        <div class="converter-variant-card__thumb">
-          ${
-            variant.url
-              ? `<img src="${variant.url}" alt="Miniatura de ${variant.name}">`
-              : `<span class="device-spec-info">No disponible</span>`
-          }
-        </div>
-        <div class="converter-variant-card__header">
-          <span class="converter-variant-card__name">${variant.name}</span>
-          <span class="converter-variant-card__format">${variant.formatLabel}</span>
-        </div>
-        <div class="converter-variant-card__specs">
-          <span>Dimensiones: <strong>${variant.width ? `${variant.width} × ${variant.height} px` : "N/A"}</strong></span>
-          <span>Peso: <strong>${variant.blob ? weight(variant.blob.size) : "N/A"}</strong></span>
-          <span class="converter-variant-card__reduction">${variant.reductionText}</span>
-          ${variant.metrics ? `<span>Trazados: ${variant.metrics.paths.toLocaleString("es-BO")}</span>` : ""}
-        </div>
-        <span class="converter-variant-card__compat ${compatClass}">${variant.compatLabel}</span>
-        <div class="converter-variant-card__actions">
-          ${
-            variant.url
-              ? `<button type="button" class="btn-outline-sm" data-action="compare">${
-                  output?.activeVariant?.key === variant.key ? "Comparando" : "Comparar con original"
-                }</button>
-                 <button type="button" class="btn-outline-sm" data-action="download">Descargar</button>`
-              : ""
-          }
-        </div>
-      `;
+      const card = createConverterVariantCard(variant, output?.activeVariant?.key === variant.key);
 
       card.querySelector("[data-action='compare']")?.addEventListener("click", () => {
         selectVariantForComparison(variant);

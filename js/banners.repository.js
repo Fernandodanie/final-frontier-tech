@@ -11,11 +11,22 @@
  * - Gestión rigurosa del ciclo de vida de Object URLs.
  */
 
-import { banners as initialBanners, carouselOptions as initialCarouselOptions, ACTION_DESTINATIONS, orbitalMedia, resolveOriginalArtwork, isUntouchedDemonstration } from "./banners.data.js";
+import {
+  banners as initialBanners,
+  carouselOptions as initialCarouselOptions,
+  ACTION_DESTINATIONS,
+  CATALOG_VERSION,
+  orbitalMedia,
+  resolveOriginalArtwork,
+  evaluateCatalogMigration,
+  fingerprintBanners,
+  normalizeCatalogMeta,
+} from "./banners.data.js";
 import { decodeImage, encodeCanvas, imageCanvas, isSvg, sanitizeSvg, svgMetricsText } from "./image-media.js";
 import { validateCustomActions } from "./banner-actions.js";
 import { isSceneVideo, normalizeScene, VIDEO_LIBRARY_LIMIT } from "./scene-config.js";
 import { TEAM_KEY, initialTeam, sortTeam, validateTeamMember } from "./team-data.js";
+import { normalizeGraphicSource } from "./banner-layers.js";
 export { ACTION_DESTINATIONS };
 
 const DB_NAME = "tech_landing_studio_v1";
@@ -42,10 +53,29 @@ export const builtinMediaList = [
 
 // Registro en memoria de URLs de objetos creadas para revocación limpia
 const activeObjectUrls = new Set();
+const urlsByBlob = new WeakMap();
+// Serializa inicializaciones concurrentes (p. ej. Promise.all([getActiveBanners(), getSettings()]))
+let catalogInitPromise = null;
+
+function markCatalogCustomized(settingsStore) {
+  settingsStore.put({
+    key: COMMERCIAL_CATALOG_KEY,
+    value: {
+      version: CATALOG_VERSION,
+      customized: true,
+      seedSignature: null,
+      source: "customized",
+      updatedAt: Date.now(),
+    },
+  });
+}
 
 function objectUrl(blob) {
+  const cached = urlsByBlob.get(blob);
+  if (cached && activeObjectUrls.has(cached)) return cached;
   const url = URL.createObjectURL(blob);
   activeObjectUrls.add(url);
+  urlsByBlob.set(blob, url);
   return url;
 }
 
@@ -112,7 +142,7 @@ function openDB() {
     request.onsuccess = async () => {
       const db = request.result;
       try {
-        await initializeCatalog(db);
+        await ensureCatalogInitialized(db);
       } catch (error) {
         // Una transacción abortada conserva los datos disponibles para lectura.
         console.warn("No se pudo inicializar el catálogo comercial:", error);
@@ -124,7 +154,31 @@ function openDB() {
   });
 }
 
-function initializeCatalog(db) {
+function ensureCatalogInitialized(db) {
+  if (!catalogInitPromise) {
+    catalogInitPromise = initializeCatalog(db).finally(() => {
+      catalogInitPromise = null;
+    });
+  }
+  return catalogInitPromise;
+}
+
+function isCatalogCurrent(db) {
+  return new Promise((resolve) => {
+    const tx = db.transaction([STORE_BANNERS, STORE_SETTINGS], "readonly");
+    const catalog = tx.objectStore(STORE_SETTINGS).get(COMMERCIAL_CATALOG_KEY);
+    const total = tx.objectStore(STORE_BANNERS).count();
+    tx.oncomplete = () => {
+      const meta = normalizeCatalogMeta(catalog.result?.value);
+      resolve(meta.version >= CATALOG_VERSION && total.result > 0);
+    };
+    tx.onabort = () => resolve(false);
+    tx.onerror = () => resolve(false);
+  });
+}
+
+async function initializeCatalog(db) {
+  if (await isCatalogCurrent(db)) return;
   return new Promise((resolve, reject) => {
     const tx = db.transaction([STORE_BANNERS, STORE_SETTINGS], "readwrite");
     const store = tx.objectStore(STORE_BANNERS);
@@ -134,13 +188,19 @@ function initializeCatalog(db) {
       const records = store.getAll();
       records.onsuccess = () => {
         const items = records.result.sort(compareBanners);
-        if (!items.length || (!catalog.result && isUntouchedDemonstration(items))) {
+        const plan = evaluateCatalogMigration(items, catalog.result?.value);
+        if (plan.action === "seed" || plan.action === "migrate") {
           for (const item of items) store.delete(item.id);
-          for (const item of initialBanners) store.add(item);
-        } else {
+          for (const item of initialBanners) store.put({ ...item });
+        } else if (plan.action === "preserve" || plan.action === "mark") {
           updateOrders(store, items);
         }
-        if (!catalog.result) settings.add({ key: COMMERCIAL_CATALOG_KEY, value: true });
+        if (plan.nextMeta) {
+          settings.put({
+            key: COMMERCIAL_CATALOG_KEY,
+            value: { ...plan.nextMeta, updatedAt: Date.now() },
+          });
+        }
       };
     };
     tx.oncomplete = () => resolve();
@@ -151,13 +211,16 @@ function initializeCatalog(db) {
 /**
  * Revoca todas las URLs de Blob activas creadas previamente para liberar memoria.
  */
-export function revokeAllMediaUrls() {
+export function revokeUnusedMediaUrls(inUse) {
   for (const url of activeObjectUrls) {
-    try {
-      URL.revokeObjectURL(url);
-    } catch (_) {}
+    if (inUse.has(url)) continue;
+    URL.revokeObjectURL(url);
+    activeObjectUrls.delete(url);
   }
-  activeObjectUrls.clear();
+}
+
+export function revokeAllMediaUrls() {
+  revokeUnusedMediaUrls(new Set());
 }
 
 if (typeof window !== "undefined") {
@@ -275,7 +338,7 @@ export function resolveBannerMedia(banner, libraryItem, libraryMap) {
       layerCopy.blob = layerBlob;
       layerCopy.src = usableBlob(layerBlob)
         ? objectUrl(layerBlob)
-        : persistentImage(libLayerItem?.desktopImage) || persistentImage(layerCopy.src);
+        : normalizeGraphicSource(persistentImage(libLayerItem?.desktopImage)) || normalizeGraphicSource(persistentImage(layerCopy.src));
       return layerCopy;
     });
   }
@@ -346,7 +409,7 @@ export async function saveBanner(banner, { createOnly = false } = {}) {
       if (usableBlob(l.blob) && isSvg(l.blob)) {
         l.blob = (await publishableSvg(l.blob)).blob;
       }
-      l.src = persistentImage(l.src);
+      l.src = normalizeGraphicSource(persistentImage(l.src));
       cleanedLayers.push(l);
     }
     dataToSave.graphicLayers = cleanedLayers;
@@ -360,8 +423,9 @@ export async function saveBanner(banner, { createOnly = false } = {}) {
 
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction([STORE_BANNERS, STORE_MEDIA], "readwrite");
+    const tx = db.transaction([STORE_BANNERS, STORE_MEDIA, STORE_SETTINGS], "readwrite");
     const store = tx.objectStore(STORE_BANNERS);
+    const settingsStore = tx.objectStore(STORE_SETTINGS);
     const request = store.getAll();
     const media = dataToSave.mediaId ? tx.objectStore(STORE_MEDIA).get(dataToSave.mediaId) : null;
     let saveError;
@@ -391,6 +455,7 @@ export async function saveBanner(banner, { createOnly = false } = {}) {
       list.splice(position, 0, dataToSave);
       updateOrders(store, list);
       store.put(dataToSave);
+      markCatalogCustomized(settingsStore);
     };
     request.onsuccess = write;
     if (media) media.onsuccess = write;
@@ -409,9 +474,10 @@ export async function saveBanner(banner, { createOnly = false } = {}) {
 export async function deleteBanner(id) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_BANNERS, "readwrite");
+    const tx = db.transaction([STORE_BANNERS, STORE_SETTINGS], "readwrite");
     const store = tx.objectStore(STORE_BANNERS);
     store.delete(id);
+    markCatalogCustomized(tx.objectStore(STORE_SETTINGS));
 
     tx.oncomplete = () => {
       db.close();
@@ -454,8 +520,9 @@ export async function duplicateBanner(id) {
 export async function reorderBanners(orderedIds) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_BANNERS, "readwrite");
+    const tx = db.transaction([STORE_BANNERS, STORE_SETTINGS], "readwrite");
     const store = tx.objectStore(STORE_BANNERS);
+    const settingsStore = tx.objectStore(STORE_SETTINGS);
     const request = store.getAll();
 
     request.onsuccess = () => {
@@ -464,6 +531,7 @@ export async function reorderBanners(orderedIds) {
 
       const ids = new Set([...orderedIds, ...items.sort(compareBanners).map(item => item.id)]);
       updateOrders(store, [...ids].map(id => itemMap.get(id)).filter(Boolean));
+      markCatalogCustomized(settingsStore);
     };
 
     tx.oncomplete = () => {
@@ -480,8 +548,9 @@ export async function reorderBanners(orderedIds) {
 export async function toggleBannerActive(id, activeState) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_BANNERS, "readwrite");
+    const tx = db.transaction([STORE_BANNERS, STORE_SETTINGS], "readwrite");
     const store = tx.objectStore(STORE_BANNERS);
+    const settingsStore = tx.objectStore(STORE_SETTINGS);
     const request = store.get(id);
 
     request.onsuccess = () => {
@@ -489,6 +558,7 @@ export async function toggleBannerActive(id, activeState) {
       if (item) {
         item.active = Boolean(activeState);
         store.put(item);
+        markCatalogCustomized(settingsStore);
       }
     };
 
@@ -506,8 +576,9 @@ export async function toggleBannerActive(id, activeState) {
 export async function addCommercialBanners() {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_BANNERS, "readwrite");
+    const tx = db.transaction([STORE_BANNERS, STORE_SETTINGS], "readwrite");
     const store = tx.objectStore(STORE_BANNERS);
+    const settingsStore = tx.objectStore(STORE_SETTINGS);
     const records = store.getAll();
     let added = 0;
     records.onsuccess = () => {
@@ -519,6 +590,7 @@ export async function addCommercialBanners() {
         store.add({ ...banner, order: ++order });
         added++;
       }
+      if (added > 0) markCatalogCustomized(settingsStore);
     };
     tx.oncomplete = () => {
       db.close();
@@ -534,13 +606,24 @@ export async function addCommercialBanners() {
 export async function resetToDefaultBanners() {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_BANNERS, "readwrite");
+    const tx = db.transaction([STORE_BANNERS, STORE_SETTINGS], "readwrite");
     const store = tx.objectStore(STORE_BANNERS);
+    const settingsStore = tx.objectStore(STORE_SETTINGS);
     store.clear();
 
     for (const item of initialBanners) {
       store.put({ ...item });
     }
+    settingsStore.put({
+      key: COMMERCIAL_CATALOG_KEY,
+      value: {
+        version: CATALOG_VERSION,
+        customized: false,
+        seedSignature: fingerprintBanners(initialBanners),
+        source: "reset",
+        updatedAt: Date.now(),
+      },
+    });
 
     tx.oncomplete = () => {
       db.close();

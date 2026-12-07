@@ -16,6 +16,9 @@
   <link rel="stylesheet" href="css/landing.css">
   <link rel="stylesheet" href="css/scene.css">
   <link rel="stylesheet" href="css/scroll.css">
+  <link rel="stylesheet" href="css/cinematic-portfolio.css">
+  <link rel="stylesheet" href="css/technology-experiences.css">
+  <link rel="stylesheet" href="css/showcase.css">
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/landing.js"></script>
   <script type="module" src="js/team.js"></script>
@@ -284,6 +287,69 @@
           </div>
         </div>
         <p class="solution-universe"><a id="universo-soluciones" href="/experience.html?desde=%23soluciones" data-spatial-entry>Explorar nuestro universo <span aria-hidden="true">↗</span></a></p>
+        <section class="tech-experience ecosystem" id="ecosistema-tecnologico" data-technology-experience="ecosystem" aria-labelledby="ecosystem-title">
+          <header class="tech-experience__heading">
+            <h3 id="ecosystem-title">Ecosistema <em>tecnológico.</em></h3>
+            <p>Selecciona una solución para explorar su alcance y ver con cuáles podría combinarse en un proyecto.</p>
+          </header>
+          <div class="ecosystem__layout">
+            <div class="ecosystem__board">
+              <svg class="ecosystem__network" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <symbol id="fft-tech-software" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3 9h18m-11 3-2 2 2 2m4-4 2 2-2 2"/></symbol>
+                  <symbol id="fft-tech-hosting" viewBox="0 0 24 24"><path d="M4 4h16v6H4zm0 10h16v6H4zm3-7h2m-2 10h2m7-10h1m-1 10h1"/></symbol>
+                  <symbol id="fft-tech-colegios" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5zm4 3v5l5 3 5-3v-5m4-3v7"/></symbol>
+                  <symbol id="fft-tech-barrios" viewBox="0 0 24 24"><path d="m3 11 5-4 5 4v8H3zm10 1 4-3 4 3v7h-8m-8 0v-5h4v5m7-4h2"/></symbol>
+                  <symbol id="fft-tech-ventas" viewBox="0 0 24 24"><path d="M3 4h18v12H10l-5 4v-4H3zm4 4h10m-10 4h7"/></symbol>
+                  <symbol id="fft-tech-aprendizaje" viewBox="0 0 24 24"><path d="M3 5h18v12H3zm9 12v3m-4 0h8m-4-13v8m-4-4h8m-6-2 4 4m0-4-4 4"/></symbol>
+                </defs>
+                <g data-ecosystem-links></g>
+              </svg>
+              <div class="ecosystem__hub" aria-hidden="true">
+                <span class="brand-mark" data-brand-mark><img src="assets/images/fft-orbita.webp" width="264" height="132" alt="" decoding="async"></span>
+              </div>
+              <div class="ecosystem__nodes" role="group" aria-label="Soluciones de Final Frontier Tech" data-controls="ecosystem-detail" data-ecosystem-options></div>
+              <p class="ecosystem__legend">Relaciones conceptuales</p>
+            </div>
+            <div id="ecosystem-detail" class="ecosystem__panel">
+              <div class="ecosystem__info" data-ecosystem-info>
+                <p class="tech-experience__label" data-ecosystem-category>Desarrollo de software</p>
+                <h4 data-ecosystem-title>Sistemas web a medida</h4>
+                <p data-ecosystem-description>Diseñamos sistemas web para los procesos, datos y equipos de tu negocio.</p>
+                <p class="ecosystem__upcoming" data-ecosystem-upcoming hidden></p>
+                <p class="ecosystem__related"><strong>Soluciones relacionadas</strong> <span data-ecosystem-related>Dominio y hosting · Ventas en redes · Capacitación en IA</span></p>
+              </div>
+              <div class="ecosystem__actions">
+                <a class="land-btn ghost" href="#servicio-software" data-ecosystem-detail>Ver solución <span aria-hidden="true">↗</span></a>
+                <a class="chapter-next" href="/?servicio=software#contacto" data-ecosystem-contact>Consultar <span aria-hidden="true">↗</span></a>
+                <a class="chapter-next" href="#flujo-automatizacion" data-ecosystem-flow hidden>Ver flujo de automatización <span aria-hidden="true">↓</span></a>
+              </div>
+              <span class="visually-hidden" role="status" data-ecosystem-status></span>
+            </div>
+          </div>
+        </section>
+        <details class="tech-experience automation-flow" id="flujo-automatizacion" data-technology-experience="flow">
+          <summary><h3>Flujo de automatización</h3><span>Simulación de un pedido</span></summary>
+          <div class="automation-flow__body">
+            <p class="automation-flow__intro">Sigue un pedido ficticio desde su recepción hasta que queda listo para revisión.</p>
+            <div class="automation-flow__diagram">
+              <div class="automation-flow__track" data-flow-indicator aria-hidden="true"><span></span><i data-flow-signal></i><b data-flow-packet></b></div>
+              <div class="automation-flow__nodes" role="group" aria-label="Etapas del flujo de automatización" data-controls="automation-detail" data-flow-options></div>
+            </div>
+            <div class="automation-flow__detail" id="automation-detail">
+              <div>
+                <h4 data-flow-title>Recibir el pedido</h4>
+                <p data-flow-description>El flujo recibe un pedido de ejemplo con un artículo y una cantidad.</p>
+              </div>
+              <div class="automation-flow__actions">
+                <p class="automation-flow__record" data-flow-record>Pedido FFT-01</p>
+                <button class="land-btn ghost" type="button" data-flow-run aria-controls="automation-detail">Ejecutar demostración</button>
+              </div>
+            </div>
+            <span class="visually-hidden" role="status" data-flow-status></span>
+            <noscript><p>El pedido se recibe, se valida, pasa por una regla empresarial, se transfiere a una bandeja de ejemplo y queda listo para revisión.</p></noscript>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -300,6 +366,7 @@
             <li data-infra-plane="operations"><div><strong>Mantenimiento y crecimiento</strong><span>Acordamos el soporte y los ajustes que necesitará tu sistema.</span></div></li>
           </ul>
           <a class="land-btn ghost" href="#contacto" data-magnetic>Consultar infraestructura <span aria-hidden="true">↗</span></a>
+          <a class="chapter-next" href="#infraestructura-modular">Explorar la arquitectura por dentro <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="infra-art reveal">
           <div class="infra-art__bar" aria-hidden="true">
@@ -356,6 +423,145 @@
           </figcaption>
         </figure>
       </div>
+      <section class="land-wrap exploded" id="infraestructura-modular" aria-labelledby="exploded-heading">
+        <header class="exploded__intro">
+          <div>
+            <p class="land-kicker">Infraestructura modular</p>
+            <h3 id="exploded-heading">Dentro de un <em>sistema web.</em></h3>
+          </div>
+          <p>De la petición del usuario a los datos que necesita. Explora qué hace cada capa y cómo trabajan juntas.</p>
+        </header>
+        <div class="exploded__journey" data-exploded-journey>
+          <div class="exploded__stage" data-exploded-stage>
+            <figure class="exploded__visual">
+              <figcaption>
+                <span>Arquitectura de referencia</span>
+                <span class="exploded__phase" data-exploded-status>Vista de componentes</span>
+              </figcaption>
+              <svg class="exploded__svg" viewBox="0 0 672 520" width="672" height="520" aria-hidden="true">
+                <defs>
+                  <linearGradient id="fft-metal-deck" x2="1" y2="1">
+                    <stop stop-color="#142D49"/><stop offset=".58" stop-color="#243e52"/><stop offset="1" stop-color="#12575C"/>
+                  </linearGradient>
+                  <linearGradient id="fft-metal-face" x2="0" y2="1">
+                    <stop stop-color="#1f3850"/><stop offset="1" stop-color="#080F19"/>
+                  </linearGradient>
+                  <linearGradient id="fft-metal-rim">
+                    <stop stop-color="#359B9F"/><stop offset="1" stop-color="#9BC4C6"/>
+                  </linearGradient>
+                  <linearGradient id="fft-module-steel" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#263e53"/><stop offset=".61" stop-color="#355061"/><stop offset="1" stop-color="#142d49"/>
+                  </linearGradient>
+                  <linearGradient id="fft-module-board" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#142d49"/><stop offset=".53" stop-color="#1e4b50"/><stop offset="1" stop-color="#12575c"/>
+                  </linearGradient>
+                  <radialGradient id="fft-module-shadow">
+                    <stop stop-color="#050c15" stop-opacity=".82"/><stop offset="1" stop-color="#050c15" stop-opacity="0"/>
+                  </radialGradient>
+                  <g id="fft-module-housing">
+                    <path d="M156 220 336 309 516 220v20l-180 89-180-89z" fill="url(#fft-metal-face)" stroke="#37556b"/>
+                    <path class="exploded__deck" d="M156 220 336 131l180 89-180 89z" fill="url(#fft-metal-deck)" stroke="#557187"/>
+                    <path d="m170 220 166-82 166 82-166 82zM161 234l175 87 175-87" fill="none" stroke="#9BC4C6" stroke-opacity=".24"/>
+                    <path d="m401 283 43-21m-40 26 43-21m-36 14 36-18m-259-24 24 12m-24-7 24 12" fill="none" stroke="#9BC4C6" stroke-opacity=".57"/>
+                    <path d="m303 302 2 1m5 2 2 1m5 2 2 1" fill="none" stroke="url(#fft-metal-rim)" stroke-linecap="round" stroke-width="2.5"/>
+                    <g class="exploded__fasteners">
+                      <ellipse cx="183" cy="220" rx="4.5" ry="2.25"/><ellipse cx="489" cy="220" rx="4.5" ry="2.25"/>
+                      <ellipse cx="336" cy="146" rx="4.5" ry="2.25"/><ellipse cx="336" cy="294" rx="4.5" ry="2.25"/>
+                    </g>
+                  </g>
+                </defs>
+                <ellipse cx="338" cy="459" rx="224" ry="52" fill="url(#fft-module-shadow)" class="exploded__shadow" data-exploded-shadow/>
+                <g class="exploded__datum">
+                  <path d="M336 210v285M75 406l261 101 261-101-261-129zM103 420l233-115 233 115M136 433l200-100 200 100M184 452l152-78 152 78M234 470l102-52 102 52M103 392l261 103m-216-125 261 106m-214-130 261 109m-214-133 261 114m-212-138 261 119"/>
+                  <path d="M120 403h14m-7-7v14m405 0h14m-7-7v14m-208 79h14m-7-7v14"/>
+                </g>
+                <g class="exploded__chassis" data-exploded-chassis>
+                  <g class="exploded__module" data-exploded-module="datos" style="--module-lift:45px">
+                    <g transform="translate(0 116)">
+                      <use href="#fft-module-housing"/>
+                      <path class="exploded__board" d="m208 219 128-63 128 63-128 63z"/>
+                      <path class="exploded__cartridge" d="m249 215 63-31 48 24v7l-63 31-48-24zm65 32 63-31 48 24v7l-63 31-48-24z"/>
+                      <path class="exploded__trace" d="m249 215 48 24 63-31m-46 39 48 24 63-31m-157-25 45-22m24 13-44 22m43 20 42-22m25 13-44 22"/>
+                      <path class="exploded__port" d="m360 306 25-12v7l-25 12zm32-16 25-12v7l-25 12z"/>
+                    </g>
+                  </g>
+                  <g class="exploded__module" data-exploded-module="computo" style="--module-lift:9px">
+                    <g transform="translate(0 87)">
+                      <use href="#fft-module-housing"/>
+                      <path class="exploded__board" d="m209 220 127-63 127 63-127 63z"/>
+                      <path class="exploded__trace" d="m227 219 46-23 43 22m-56 30 39-19m84 25 47-23-55-27m-36-25 33 16m11 42-38 19-30-15m-11-37-28-14m29 50-30 15"/>
+                      <path class="exploded__component" d="m283 220 53-27 53 27-53 27zm0 0v8l53 27 53-27v-8"/>
+                      <path class="exploded__trace" d="m300 220 36-18 36 18-36 18z"/>
+                      <path class="exploded__pins" d="m285 218-12-6m21 1-12-6m22 1-12-6m22 1-12-6m22 1-12-6m74 28 12 6m-22-1 12 6m-22-1 12 6m-22-1 12 6m-22-1 12 6"/>
+                      <path class="exploded__port" d="m456 260 42-21v7l-42 21z"/>
+                    </g>
+                  </g>
+                  <g class="exploded__module" data-exploded-module="red" style="--module-lift:-29px">
+                    <g transform="translate(0 58)">
+                      <use href="#fft-module-housing"/>
+                      <path class="exploded__board" d="m201 220 135-66 135 66-135 66z"/>
+                      <path class="exploded__trace" d="m221 220 55-27 66 33 58-29m-151 37 49-24m-27 34 44-22m-20 35 96-48 57 28m-131 28 96-48m-74 56 69-34 11-6"/>
+                      <path class="exploded__component" d="m313 217 28-14 28 14-28 14z"/>
+                      <path class="exploded__trace" d="m347 266 31-15m-22 20 31-15m-22 19 31-15"/>
+                      <path class="exploded__port" d="m160 226 15 8v9l-15-8zm20 10 15 8v9l-15-8zm20 10 15 8v9l-15-8zm20 10 15 8v9l-15-8z"/>
+                    </g>
+                  </g>
+                  <g class="exploded__module" data-exploded-module="seguridad" style="--module-lift:-68px">
+                    <g transform="translate(0 29)">
+                      <use href="#fft-module-housing"/>
+                      <path class="exploded__board" d="m204 220 132-65 132 65-132 65z"/>
+                      <path class="exploded__trace" d="m223 222 50-25 35 17m121 22-42 21-36-17m54-48-40 20m-99 31 43-22m56 40-20 10-25-12"/>
+                      <path class="exploded__component" d="m294 217 42-21 42 21-12 14-30 16-30-16z"/>
+                      <path class="exploded__trace" d="m315 219 15 8 28-15"/>
+                      <path class="exploded__guard" d="m279 212 57-28 57 28m-103 21 46 23 46-23m-106-17 6 9m114-9-6 9"/>
+                    </g>
+                  </g>
+                  <g class="exploded__module" data-exploded-module="aplicaciones" style="--module-lift:-107px">
+                    <use href="#fft-module-housing"/>
+                    <path class="exploded__board" d="m196 220 140-69 140 69-140 69z"/>
+                    <path class="exploded__trace" d="m210 219 126-62 126 62-126 62zM230 221l52-26 36 18m107-8-46 23 40 20m-150-10 31-15m19 34 21-11 29 14"/>
+                    <path class="exploded__component" d="m280 217 56-28 56 28-56 28zm0 0v9l56 28 56-28v-9"/>
+                    <path class="exploded__trace" d="m303 217 33-16 33 16-33 16zm18 0 15-8 15 8-15 8z"/>
+                    <path class="exploded__trace" d="m326 167 11-5 30 15-10 5m-39 87 14 7 21-10"/>
+                  </g>
+                </g>
+                <g class="exploded__connections" data-exploded-connectors>
+                  <path class="exploded__axis" d="M146 133v248m380-196v144M141 148h10m-10 68h10m-10 68h10m-10 69h10m370-145h10m-10 68h10m-10 51h10"/>
+                  <g data-exploded-callout="aplicaciones"><path d="M166 119h-29L117 94H34"/><circle cx="166" cy="119" r="3"/><text x="34" y="84">Aplicación</text></g>
+                  <g data-exploded-callout="seguridad"><path d="M506 186h26l22-25h84"/><circle cx="506" cy="186" r="3"/><text x="638" y="151" text-anchor="end">Seguridad</text></g>
+                  <g data-exploded-callout="red"><path d="M166 254h-30l-18-24H34"/><circle cx="166" cy="254" r="3"/><text x="34" y="220">Red</text></g>
+                  <g data-exploded-callout="computo"><path d="M506 321h31l17-23h84"/><circle cx="506" cy="321" r="3"/><text x="638" y="288" text-anchor="end">Cómputo</text></g>
+                  <g data-exploded-callout="datos"><path d="M166 386h-31l-17-23H34"/><circle cx="166" cy="386" r="3"/><text x="34" y="353">Datos</text></g>
+                </g>
+              </svg>
+            </figure>
+            <div class="exploded__panel">
+              <dl class="exploded__specs">
+                <div data-exploded-spec="aplicaciones"><dt>Aplicación</dt><dd>Publicamos la interfaz y los servicios que usa tu equipo, con un entorno de pruebas antes del despliegue.</dd></div>
+                <div data-exploded-spec="seguridad"><dt>Seguridad</dt><dd>HTTPS, controles de acceso y aislamiento de entornos según los datos y el alcance del proyecto.</dd></div>
+                <div data-exploded-spec="red"><dt>Conectividad</dt><dd>El dominio dirige las peticiones al servicio correspondiente y permite ordenar los accesos.</dd></div>
+                <div data-exploded-spec="computo"><dt>Procesamiento</dt><dd>El servidor ejecuta la aplicación. Dimensionamos CPU y memoria según la carga prevista.</dd></div>
+                <div data-exploded-spec="datos"><dt>Datos y operación</dt><dd>Definimos almacenamiento, copias, monitorización y recuperación con el plan de soporte.</dd></div>
+              </dl>
+              <div class="exploded__controls" data-exploded-controls hidden>
+                <div class="exploded__detail" id="exploded-component">
+                  <p class="exploded__detail-title" data-exploded-title></p>
+                  <p data-exploded-copy></p>
+                </div>
+                <div class="exploded__choices" role="group" aria-label="Seleccionar un componente">
+                  <button type="button" data-exploded-select="aplicaciones" aria-controls="exploded-component" aria-pressed="false">Aplicación</button>
+                  <button type="button" data-exploded-select="seguridad" aria-controls="exploded-component" aria-pressed="false">Seguridad</button>
+                  <button type="button" data-exploded-select="red" aria-controls="exploded-component" aria-pressed="false">Red</button>
+                  <button type="button" data-exploded-select="computo" aria-controls="exploded-component" aria-pressed="false">Cómputo</button>
+                  <button type="button" data-exploded-select="datos" aria-controls="exploded-component" aria-pressed="false">Datos</button>
+                </div>
+                <button type="button" class="exploded__follow" data-exploded-follow aria-controls="exploded-component" hidden>Abrir el conjunto</button>
+                <span class="visually-hidden" role="status" data-exploded-announce></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <section id="beneficios" class="land-section land-benefits">
@@ -381,78 +587,135 @@
           <li><h3>Construcción</h3><p>Implementar, validar y ajustar de forma iterativa.</p></li>
           <li><h3>Despliegue</h3><p>Entregar, documentar y acordar la evolución.</p></li>
         </ol>
+        <section class="tech-experience product-build" id="del-codigo-al-producto" data-technology-experience="product" aria-labelledby="product-build-title">
+          <header class="tech-experience__heading">
+            <h3 id="product-build-title">Del código <em>al producto.</em></h3>
+            <p>Una bandeja de solicitudes sirve de ejemplo para recorrer las decisiones de diseño, construcción y validación.</p>
+          </header>
+          <div class="product-build__steps" role="group" aria-label="Etapas de construcción del producto" data-controls="product-build-detail" data-build-options></div>
+          <div class="product-build__layout" id="product-build-detail">
+            <div class="product-build__copy">
+              <p class="tech-experience__label">Representación conceptual</p>
+              <h4 data-build-title>Definir qué debe cambiar</h4>
+              <p data-build-description>Un equipo recibe solicitudes por varios canales y necesita concentrarlas para saber quién atiende cada una.</p>
+              <span class="visually-hidden" role="status" data-build-status></span>
+            </div>
+            <figure class="product-build__frame">
+              <figcaption><span data-build-artifact>Registro del problema</span></figcaption>
+              <div class="product-build__canvas" aria-hidden="true">
+                <div class="product-build__view product-build__brief" data-build-view="necesidad">
+                  <div data-build-piece>Correo</div><div data-build-piece>Formulario</div><div data-build-piece>Equipo</div><strong>Centralizar solicitudes</strong>
+                </div>
+                <div class="product-build__view product-build__architecture" data-build-view="arquitectura" hidden>
+                  <div data-build-piece><strong>Interfaz</strong><span>Registrar y asignar</span></div>
+                  <div data-build-piece><strong>Servicio</strong><span>Validar el estado</span></div>
+                  <div data-build-piece><strong>Datos</strong><span>Conservar historial</span></div>
+                </div>
+                <div class="product-build__view product-build__code" data-build-view="codigo" hidden>
+                  <code data-build-piece><b>si</b> solicitud.es_válida</code><code data-build-piece>  guardar(solicitud)</code>
+                  <code data-build-piece>  estado ← <em>«Recibida»</em></code><code data-build-piece><b>si no</b> → revisar campos</code>
+                </div>
+                <div class="product-build__view product-build__wireframe" data-build-view="interfaz" hidden>
+                  <div data-build-piece><strong>Bandeja</strong><i></i><i></i><i></i></div>
+                  <div data-build-piece><strong>Nueva solicitud</strong><i></i><i></i><i></i></div>
+                </div>
+                <div class="product-build__view product-build__integration" data-build-view="integracion" hidden>
+                  <div data-build-piece>Interfaz</div><b>→</b><div data-build-piece>Reglas</div><b>→</b><div data-build-piece>Registro</div>
+                  <span>El estado vuelve a la bandeja ↵</span>
+                </div>
+                <div class="product-build__view product-build__validation" data-build-view="validacion" hidden>
+                  <div data-build-piece><strong>Registrar solicitud</strong><span>Ruta principal</span></div>
+                  <div data-build-piece><strong>Revisar campos</strong><span>Datos incompletos</span></div>
+                  <div data-build-piece><strong>Consultar estado</strong><span>Seguimiento</span></div>
+                </div>
+                <div class="product-build__view product-build__application" data-build-view="producto" hidden>
+                  <div data-build-piece><strong>Bandeja de solicitudes</strong><span>Nuevo registro</span></div>
+                  <div data-build-piece><span>Solicitud de ejemplo</span><strong>Recibida</strong></div>
+                  <div data-build-piece><span>Asignación pendiente</span><strong>Por revisar</strong></div>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <noscript><p>El ejemplo pasa por necesidad, arquitectura, código, interfaz, integración y validación antes de llegar a un producto funcional.</p></noscript>
+        </section>
         <div class="process-foot">
           <button id="open-tour" class="land-btn ghost" type="button" aria-haspopup="dialog" data-magnetic>Explorar el mapa del proceso <span aria-hidden="true">↗</span></button>
-          <span class="process-foot__note">Vista interactiva · 4 etapas</span>
+          <a class="chapter-next" href="#portafolio">Ver el trabajo en acción <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section id="confianza" class="land-section land-portfolio" aria-labelledby="portfolio-title">
+    <section id="confianza" class="land-section land-portfolio" aria-labelledby="portfolio-title" data-cinematic-portfolio>
       <div class="land-wrap" id="portafolio">
         <header class="section-intro reveal">
           <div><p class="land-kicker">Portafolio</p><h2 class="land-title" id="portfolio-title">Proyectos que <em>puedes probar.</em></h2></div>
-          <p class="land-lead">Explora herramientas propias de FFT y demostraciones interactivas de gestión y automatización.</p>
+          <p class="land-lead">Herramientas propias y demostraciones interactivas para explorar cómo diseñamos, construimos y operamos sistemas web.</p>
         </header>
         <div class="portfolio-grid">
-          <article class="portfolio-card">
+          <article id="proyecto-banner-studio" class="portfolio-card portfolio-card--studio" data-project="banner-studio" data-project-status="herramienta-interna" data-project-category="direccion-audiovisual">
             <div class="portfolio-card__preview"><img src="assets/images/portfolio/studio.webp" width="800" height="450" loading="lazy" decoding="async" alt="Vista previa de una escena junto a las pistas del timeline de Banner Studio"></div>
             <div class="portfolio-card__body">
               <p class="portfolio-card__type">Herramienta interna · Dirección audiovisual</p>
               <h3>Banner Studio</h3>
-              <p>Editor de portadas con composición por capas, encuadre por dispositivo y previsualización de escenas.</p>
-              <ul class="portfolio-card__capabilities"><li>Capas</li><li>Línea de tiempo</li><li>Encuadre por pantalla</li></ul>
-              <a href="#portada" class="portfolio-card__link">Ver el carrusel en acción <span aria-hidden="true">↗</span></a>
+              <p data-project-description>Un editor para dirigir la portada de un sitio desde una línea de tiempo, con composición por capas y encuadre por dispositivo.</p>
+              <ul class="portfolio-card__capabilities" aria-label="Tecnologías"><li data-project-technology>JavaScript</li><li data-project-technology>IndexedDB</li><li data-project-technology>WebP</li></ul>
+              <details class="portfolio-card__details"><summary>Detalles de Banner Studio</summary><p>La vista previa comprueba escenas y transiciones antes de aplicar cambios, con ajustes independientes para escritorio, tablet y móvil.</p></details>
+              <a href="#portada" class="portfolio-card__link"><span data-project-action>Ver el carrusel en acción</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="portfolio-card">
+          <article id="proyecto-universo" class="portfolio-card portfolio-card--universe" data-project="universo" data-project-status="prototipo-funcional" data-project-category="experiencia-digital">
             <div class="portfolio-card__preview"><img src="assets/images/portfolio/universo.webp" width="800" height="450" loading="lazy" decoding="async" alt="Mapa tridimensional de las estaciones de la experiencia espacial"></div>
             <div class="portfolio-card__body">
               <p class="portfolio-card__type">Prototipo funcional · Experiencia digital</p>
               <h3>Universo FFT</h3>
-              <p>Recorrido tridimensional con destinos enlazados por un mapa y transiciones de cámara.</p>
-              <ul class="portfolio-card__capabilities"><li>Mapa 3D</li><li>Navegación por teclado</li><li>Calidad adaptativa</li></ul>
-              <a id="universo-portafolio" data-spatial-entry href="/experience.html?desde=%23portafolio" class="portfolio-card__link">Recorrer el universo <span aria-hidden="true">↗</span></a>
+              <p data-project-description>Un mapa interactivo para descubrir las capacidades de FFT en seis destinos conectados por transiciones de cámara.</p>
+              <ul class="portfolio-card__capabilities" aria-label="Tecnologías"><li data-project-technology>Canvas 2D</li><li data-project-technology>JavaScript</li></ul>
+              <details class="portfolio-card__details"><summary>Detalles del Universo FFT</summary><p>La proyección y la cámara comparten el mapa con los controles de ratón, tacto y teclado. El nivel de efectos se adapta al rendimiento.</p></details>
+              <a id="universo-portafolio" data-spatial-entry href="/experience.html?desde=%23portafolio" class="portfolio-card__link"><span data-project-action>Recorrer el universo</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="portfolio-card">
+          <article id="proyecto-solicitudes" class="portfolio-card portfolio-card--software" data-project="solicitudes" data-project-status="demo" data-project-category="gestion">
             <div class="portfolio-card__preview"><img src="assets/images/portfolio/solicitudes.webp" width="800" height="450" loading="lazy" decoding="async" alt="Bandeja del laboratorio de software con registros ficticios y filtros de seguimiento"></div>
             <div class="portfolio-card__body">
               <p class="portfolio-card__type">Demo interactiva · Sistemas de gestión</p>
               <h3>Bandeja de solicitudes</h3>
-              <p>Ejemplo de registro y seguimiento con datos ficticios. Permite crear, filtrar y actualizar solicitudes.</p>
-              <ul class="portfolio-card__capabilities"><li>Panel administrativo</li><li>Búsqueda</li><li>Estados</li></ul>
-              <a id="portfolio-software" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=software#software" class="portfolio-card__link">Probar bandeja de solicitudes <span aria-hidden="true">↗</span></a>
+              <p data-project-description>Centraliza solicitudes, responsables y estados en una bandeja con datos ficticios para probar el seguimiento diario.</p>
+              <ul class="portfolio-card__capabilities" aria-label="Tecnologías"><li data-project-technology>JavaScript</li><li data-project-technology>HTML</li></ul>
+              <details class="portfolio-card__details"><summary>Detalles de la bandeja</summary><p>Prueba un alta y combínala con búsqueda, filtros y actualización de estados para ver cómo cambia la vista de trabajo.</p></details>
+              <a id="portfolio-software" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=software#software" class="portfolio-card__link"><span data-project-action>Probar bandeja de solicitudes</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="portfolio-card">
+          <article id="proyecto-flujo" class="portfolio-card portfolio-card--workflow" data-project="flujo" data-project-status="demo" data-project-category="automatizacion">
             <div class="portfolio-card__preview"><img src="assets/images/portfolio/flujo.webp" width="800" height="450" loading="lazy" decoding="async" alt="Diagrama de etapas y registro de eventos del laboratorio de automatización"></div>
             <div class="portfolio-card__body">
               <p class="portfolio-card__type">Demo interactiva · Automatización</p>
               <h3>Flujo de aprobación</h3>
-              <p>Simulación del recorrido de una solicitud, con aprobación humana, errores recuperables y registro de eventos.</p>
-              <ul class="portfolio-card__capabilities"><li>Validación</li><li>Reglas de decisión</li><li>Reintentos</li></ul>
-              <a id="portfolio-flujo" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=automatizacion#automatizacion" class="portfolio-card__link">Ejecutar el flujo <span aria-hidden="true">↗</span></a>
+              <p data-project-description>Sigue el ciclo de una solicitud con reglas de decisión, aprobación humana y reintentos.</p>
+              <ul class="portfolio-card__capabilities" aria-label="Tecnologías"><li data-project-technology>JavaScript</li><li data-project-technology>CSS</li></ul>
+              <details class="portfolio-card__details"><summary>Detalles del flujo</summary><p>Simula un fallo recuperable y comprueba en el registro qué etapa se repite y cuáles conservan su resultado.</p></details>
+              <a id="portfolio-flujo" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=automatizacion#automatizacion" class="portfolio-card__link"><span data-project-action>Ejecutar el flujo</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="portfolio-card">
+          <article id="proyecto-capacidad" class="portfolio-card portfolio-card--capacity" data-project="capacidad" data-project-status="demo" data-project-category="infraestructura">
             <div class="portfolio-card__preview"><img src="assets/images/portfolio/infraestructura.webp" width="800" height="450" loading="lazy" decoding="async" alt="Simulador con servidores y controles de demanda"></div>
             <div class="portfolio-card__body">
               <p class="portfolio-card__type">Demo interactiva · Infraestructura</p>
               <h3>Simulador de capacidad</h3>
-              <p>Ajusta la demanda y observa cómo se reparten las solicitudes cuando uno de los servidores simulados deja de responder.</p>
-              <ul class="portfolio-card__capabilities"><li>Distribución de solicitudes</li><li>Capacidad</li><li>Recuperación</li></ul>
-              <a id="portfolio-infra" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=infraestructura#infraestructura" class="portfolio-card__link">Simular demanda <span aria-hidden="true">↗</span></a>
+              <p data-project-description>Ajusta la demanda y observa cómo se reparten las solicitudes cuando un servidor simulado deja de responder.</p>
+              <ul class="portfolio-card__capabilities" aria-label="Tecnologías"><li data-project-technology>JavaScript</li><li data-project-technology>SVG</li></ul>
+              <details class="portfolio-card__details"><summary>Detalles del simulador</summary><p>Compara la carga atendida y la carga pendiente al cambiar capacidad o retirar un nodo en el laboratorio.</p></details>
+              <a id="portfolio-infra" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=infraestructura#infraestructura" class="portfolio-card__link"><span data-project-action>Simular demanda</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="portfolio-card">
+          <article id="proyecto-interfaz" class="portfolio-card portfolio-card--design" data-project="interfaz" data-project-status="demo" data-project-category="diseno-digital">
             <div class="portfolio-card__preview"><img src="assets/images/portfolio/diseno.webp" width="800" height="450" loading="lazy" decoding="async" alt="Comparador del prototipo de diseño en el laboratorio"></div>
             <div class="portfolio-card__body">
               <p class="portfolio-card__type">Demo interactiva · Diseño digital</p>
               <h3>De boceto a interfaz</h3>
-              <p>Explora cómo una misma pantalla cambia al aplicar color, tipografía y distintos tamaños de dispositivo.</p>
-              <ul class="portfolio-card__capabilities"><li>Diseño adaptable</li><li>Comparación visual</li></ul>
-              <a id="portfolio-design" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=diseno#diseno" class="portfolio-card__link">Comparar interfaces <span aria-hidden="true">↗</span></a>
+              <p data-project-description>Compara el boceto y el diseño de una pantalla al aplicar color, tipografía y distintos tamaños de dispositivo.</p>
+              <ul class="portfolio-card__capabilities" aria-label="Tecnologías"><li data-project-technology>HTML</li><li data-project-technology>CSS</li><li data-project-technology>JavaScript</li></ul>
+              <details class="portfolio-card__details"><summary>Detalles de la interfaz</summary><p>El comparador ayuda a revisar decisiones de composición antes de convertirlas en una interfaz operativa.</p></details>
+              <a id="portfolio-design" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=diseno#diseno" class="portfolio-card__link"><span data-project-action>Comparar interfaces</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -488,30 +751,21 @@
       </div>
     </section>
 
-    <section id="contacto" class="land-section land-contact">
+    <section id="contacto" class="land-section land-contact" aria-labelledby="contact-title">
       <span class="chapter-light-panel" aria-hidden="true"></span>
       <div class="land-wrap contact-layout">
-        <header class="reveal">
+        <div class="contact-orbit" data-scroll-progress aria-hidden="true"><span></span></div>
+        <header class="contact-intro reveal">
           <p class="land-kicker">Tu próximo proyecto</p>
-          <h2 class="land-title">¿Qué quieres <em>construir?</em></h2>
+          <h2 class="land-title" id="contact-title">¿Qué quieres <em>construir?</em></h2>
           <p class="land-lead">Cuéntanos tu idea, qué necesitas resolver y en qué punto estás.</p>
-          <ul class="contact-cues" aria-label="Condiciones del canal">
-            <li>Alcance acordado antes de iniciar</li>
-            <li>Preparación local sin envío automático</li>
-          </ul>
-          <p class="land-note" id="contact-note">Puedes preparar y copiar tu consulta. El correo oficial está por confirmar.</p>
-          <dl class="contact-details" aria-label="Datos de contacto">
-            <div><dt>Correo</dt><dd data-contact-email>contacto@ejemplo.invalid · Ejemplo</dd></div>
-            <div><dt>WhatsApp</dt><dd data-contact-whatsapp>Por confirmar</dd></div>
-            <div><dt>Horario</dt><dd data-contact-hours>Lun.–vie., 09:00–17:00 · Ejemplo</dd></div>
-          </dl>
-          <aside class="contact-social" id="canales-sociales" tabindex="-1" aria-labelledby="contact-social-title">
-            <h3 id="contact-social-title">Canales sociales</h3>
-            <ul class="social-links" data-social-channels aria-label="Canales sociales de FFT"></ul>
-            <p data-social-status role="status">Perfiles oficiales por anunciar.</p>
-          </aside>
+          <a href="#contact-form" class="land-btn ghost contact-cta">Empezar una consulta <span aria-hidden="true">↗</span></a>
         </header>
-        <form id="contact-form" class="land-form reveal" data-spotlight>
+        <form id="contact-form" class="land-form reveal" aria-labelledby="contact-form-title" aria-describedby="contact-note" data-spotlight>
+          <header class="contact-form-heading">
+            <h3 id="contact-form-title">Cuéntanos sobre tu proyecto</h3>
+            <p class="land-note" id="contact-note">Puedes preparar y copiar tu consulta. El correo oficial está por confirmar.</p>
+          </header>
           <div class="form-row">
             <label>Nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
             <label>Correo<input name="correo" type="email" autocomplete="email" maxlength="150" required></label>
@@ -527,7 +781,6 @@
           </select></label>
           <label>Cuéntanos tu idea<textarea name="mensaje" maxlength="2000" required></textarea></label>
           <button class="land-btn" type="submit" data-magnetic>Preparar consulta <span aria-hidden="true">↗</span></button>
-          <small>El formulario prepara el texto localmente.</small>
           <div id="contact-result" hidden>
             <pre id="contact-text"></pre>
             <div class="land-actions">
@@ -537,6 +790,18 @@
           </div>
           <p role="status" id="contact-status"></p>
         </form>
+        <div class="contact-channels">
+          <dl class="contact-details" aria-label="Datos de contacto">
+            <div><dt>Correo</dt><dd data-contact-email>contacto@ejemplo.invalid · Ejemplo</dd></div>
+            <div><dt>WhatsApp</dt><dd data-contact-whatsapp>Por confirmar</dd></div>
+            <div><dt>Horario</dt><dd data-contact-hours>Lun.–vie., 09:00–17:00 · Ejemplo</dd></div>
+          </dl>
+          <aside class="contact-social" id="canales-sociales" tabindex="-1" aria-labelledby="contact-social-title">
+            <h3 id="contact-social-title">Canales sociales</h3>
+            <ul class="social-links" data-social-channels aria-label="Canales sociales de FFT"></ul>
+            <p data-social-status role="status">Perfiles oficiales por anunciar.</p>
+          </aside>
+        </div>
       </div>
     </section>
   </div>

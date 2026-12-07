@@ -1,6 +1,6 @@
 /**
  * Panel Administrativo de Banners - Estudio tecnológico
- * FASE 6.1: Navegación por pestañas, asistente de 5 pasos, tarjetas responsive y medios.
+ * Navegación por pestañas, asistente de seis pasos, tarjetas responsive y medios.
  */
 
 import * as repo from "./banners.repository.js";
@@ -30,6 +30,9 @@ import {
 import { decodeImage, encodeCanvas, imageCanvas, isSvg } from "./image-media.js";
 
 const layerHistory = new LayerHistoryManager(50);
+let previewBanner;
+let pickerMedia = [];
+let mediaCleanupTimer;
 let resizeWizardPreviewStage = () => {};
 let sceneStudio;
 let scenePreviewVersion = 0;
@@ -400,7 +403,16 @@ async function init() {
 // 1. NAVEGACIÓN POR PESTAÑAS (TABS)
 // ===========================================================================
 function setupTabNavigation() {
-  elements.tabButtons.forEach((btn) => {
+  const tabs = [...elements.tabButtons];
+  tabs.forEach((btn, index) => {
+    btn.addEventListener("keydown", event => {
+      const key = event.key;
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+      event.preventDefault();
+      const next = key === "Home" ? 0 : key === "End" ? tabs.length - 1 :
+        (index + (key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].focus();
+    });
     btn.addEventListener("click", () => {
       const targetTab = btn.dataset.tab;
       if (targetTab === state.activeTab) return;
@@ -447,6 +459,7 @@ function switchTab(tabName) {
     const isActive = btn.dataset.tab === tabName;
     btn.classList.toggle("is-active", isActive);
     btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    btn.tabIndex = isActive ? 0 : -1;
   });
 
   // Actualizar paneles
@@ -471,8 +484,11 @@ function switchTab(tabName) {
 // ===========================================================================
 async function loadBanners() {
   state.banners = await repo.getAllBanners({ resolveMedia: true });
+  scheduleMediaUrlCleanup();
   updateBannersStats();
+  const focusedBanner = document.activeElement?.closest(".btn-delete-action")?.closest(".banner-card")?.dataset.id;
   renderBannersGrid();
+  if (focusedBanner) focusDeleteAction(focusedBanner);
 }
 
 function updateBannersStats() {
@@ -555,21 +571,21 @@ function renderBannersGrid() {
         </div>
 
         <label class="switch-control" title="${banner.active ? 'Desactivar banner' : 'Activar banner'}">
-          <input type="checkbox" class="toggle-active-input" ${banner.active ? "checked" : ""}>
+          <input type="checkbox" class="toggle-active-input" aria-label="Publicar banner en portada" ${banner.active ? "checked" : ""}>
           <span class="switch-track"><span class="switch-thumb"></span></span>
         </label>
 
         <div class="card-action-buttons">
-          <button type="button" class="card-action-btn btn-preview-action" title="Visualizar banner en vista previa">
+          <button type="button" class="card-action-btn btn-preview-action" aria-label="Visualizar banner" title="Visualizar banner en vista previa">
             ${ICONS.eye}
           </button>
-          <button type="button" class="card-action-btn btn-edit-action" title="Editar banner">
+          <button type="button" class="card-action-btn btn-edit-action" aria-label="Editar banner" title="Editar banner">
             ${ICONS.pencil}
           </button>
-          <button type="button" class="card-action-btn btn-duplicate-action" title="Duplicar banner">
+          <button type="button" class="card-action-btn btn-duplicate-action" aria-label="Duplicar banner" title="Duplicar banner">
             ${ICONS.copy}
           </button>
-          <button type="button" class="card-action-btn card-action-btn--delete btn-delete-action" title="Eliminar banner">
+          <button type="button" class="card-action-btn card-action-btn--delete btn-delete-action" aria-label="Eliminar banner" title="Eliminar banner">
             ${ICONS.trash}
           </button>
         </div>
@@ -622,7 +638,12 @@ function promptDeleteBanner(banner) {
   state.pendingDeleteBannerId = banner.id;
   const name = Array.isArray(banner.title) ? banner.title.join(" ") : (banner.title || banner.id);
   elements.deleteBannerNameLabel.textContent = `«${name}»`;
-  elements.modalDeleteBanner.classList.add("is-open");
+  elements.modalDeleteBanner.showModal();
+}
+
+function focusDeleteAction(id) {
+  const card = [...elements.bannersGrid.querySelectorAll(".banner-card")].find(item => item.dataset.id === id);
+  (card?.querySelector(".btn-delete-action") ?? elements.btnQuickCreate).focus({ preventScroll: true });
 }
 
 function previewSingleBanner(banner) {
@@ -678,7 +699,7 @@ function setupWizard() {
     switchTab("banners");
   });
 
-  // Botones de Publicación en Paso 5
+  // Botones de publicación en la revisión final
   elements.btnSaveInactive.addEventListener("click", () => saveWizardBanner(false));
   elements.btnSaveAndPublish.addEventListener("click", () => saveWizardBanner(true));
 
@@ -1108,17 +1129,16 @@ function collectWizardData() {
   const title = t2 ? [t1, t2] : t1;
 
   // Generar ID limpio si no se proporcionó
-  let id = elements.stepId.value.trim();
+  let id = elements.stepId.value.trim() || state.wizard.editingId;
   if (!id) {
-    id = (t1 || "banner")
+    const slug = t1
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "");
-    if (!state.wizard.isEditing) {
-      id += "-" + Date.now().toString(36).slice(-4);
-    }
+    state.wizard.draft.idSuffix ??= crypto.randomUUID();
+    id = `${slug || "banner"}-${state.wizard.draft.idSuffix}`;
   }
 
   const { desktop, tablet, mobile } = framingEditor.read();
@@ -1252,6 +1272,8 @@ function updateWizardPreview({ compare = false } = {}) {
         sceneVersion: ++scenePreviewVersion,
         compare,
       });
+      previewBanner = banner;
+      scheduleMediaUrlCleanup();
       if (isEditorStep) syncInspectorGeometry();
     }
   } catch (e) {
@@ -1376,6 +1398,7 @@ function openWizardToEdit(banner) {
   loadBannerIntoWizardDraft(banner);
   switchTab("wizard");
   goToWizardStep(1);
+  scheduleMediaUrlCleanup();
 }
 
 function loadBannerIntoWizardDraft(banner) {
@@ -1672,6 +1695,33 @@ async function loadMedia() {
   state.mediaList = await repo.getMediaList();
   elements.tabCountMedia.textContent = state.mediaList.length;
   renderMediaLibraryGrid();
+  scheduleMediaUrlCleanup();
+}
+
+function scheduleMediaUrlCleanup() {
+  if (mediaCleanupTimer !== undefined) return;
+  mediaCleanupTimer = setTimeout(() => {
+    mediaCleanupTimer = undefined;
+    const inUse = new Set();
+    const keep = url => { if (typeof url === "string" && url.startsWith("blob:")) inUse.add(url); };
+    const records = [
+      ...state.banners, ...state.mediaList, ...pickerMedia, state.wizard.draft, previewBanner,
+      ...layerHistory.undoStack, ...layerHistory.redoStack,
+    ];
+    for (const record of records) {
+      if (!record) continue;
+      for (const field of ["desktopImage", "tabletImage", "mobileImage", "svgImage", "videoUrl"]) keep(record[field]);
+      for (const layer of record.graphicLayers ?? []) keep(layer.src);
+    }
+    for (const doc of [document, elements.wizardPreviewIframe.contentDocument]) {
+      for (const node of doc?.querySelectorAll("[src], [srcset]") ?? []) {
+        keep(node.currentSrc);
+        keep(node.getAttribute("src"));
+        for (const part of (node.getAttribute("srcset") ?? "").split(/[\s,]+/)) keep(part);
+      }
+    }
+    repo.revokeUnusedMediaUrls(inUse);
+  }, 0);
 }
 
 function renderMediaLibraryGrid() {
@@ -1696,17 +1746,17 @@ function renderMediaLibraryGrid() {
         <h4 class="media-item-name" title="${escapeHtml(item.packageTitle || item.name)}">${escapeHtml(
           item.packageTitle ? `${item.packageTitle} (Paquete 3 en 1)` : item.name
         )}</h4>
-        <span class="media-item-meta">${dims} · ${size}${item.format === "image/svg+xml" ? " · SVG" : ""}</span>
+        <span class="media-item-meta">${escapeHtml(dims)} · ${escapeHtml(size)}${item.format === "image/svg+xml" ? " · SVG" : ""}</span>
         ${
           item.isResponsivePackage
             ? `<div class="media-package-tags">
-                 <span class="media-package-tag">WebP Escritorio (${item.desktopWidth}×${item.desktopHeight})</span>
+                 <span class="media-package-tag">WebP Escritorio (${escapeHtml(item.desktopWidth)}×${escapeHtml(item.desktopHeight)})</span>
                  ${
                    item.tabletWidth
-                     ? `<span class="media-package-tag">WebP Tablet (${item.tabletWidth}×${item.tabletHeight})</span>`
+                     ? `<span class="media-package-tag">WebP Tablet (${escapeHtml(item.tabletWidth)}×${escapeHtml(item.tabletHeight)})</span>`
                      : ""
                  }
-                 <span class="media-package-tag">WebP Móvil (${item.mobileWidth}×${item.mobileHeight})</span>
+                 <span class="media-package-tag">WebP Móvil (${escapeHtml(item.mobileWidth)}×${escapeHtml(item.mobileHeight)})</span>
                  ${
                    item.svgBlob
                      ? `<span class="media-package-tag">${
@@ -1791,7 +1841,7 @@ function selectMediaForBanner(item) {
   imageBusy = false;
   assignWizardImage(item);
   // Cerrar modal si estaba abierto
-  elements.modalMediaPicker.classList.remove("is-open");
+  elements.modalMediaPicker.close();
 
   // Llevar al asistente en el paso 2
   switchTab("wizard");
@@ -1806,7 +1856,7 @@ async function handleDeleteMedia(item) {
     showToast("Imagen eliminada de la biblioteca", "success");
   } catch (err) {
     elements.modalInuseMessage.textContent = err.message;
-    elements.modalMediaInUse.classList.add("is-open");
+    elements.modalMediaInUse.showModal();
   }
 }
 
@@ -1832,24 +1882,26 @@ function openMediaPickerModal(pickerTarget = "main") {
   state.mediaPickerTarget = typeof pickerTarget === "string" ? pickerTarget : "main";
   elements.modalMediaGrid.innerHTML = "";
 
-  state.mediaList.forEach((item) => {
-    const card = document.createElement("div");
+  pickerMedia = state.mediaList;
+  pickerMedia.forEach((item) => {
+    const card = document.createElement("button");
+    card.type = "button";
     card.className = "media-picker-item";
     const dims = item.dimensions || (item.desktopWidth ? `${item.desktopWidth}×${item.desktopHeight}` : "1672×941");
     const size = item.sizeText || (item.desktopSize ? `${(item.desktopSize / 1024).toFixed(1)} KB` : "Optimizada");
 
     card.innerHTML = `
-      <div class="media-picker-thumb">
+      <span class="media-picker-thumb">
         <img src="${escapeHtml(item.desktopImage || item.mobileImage || "")}" alt="${escapeHtml(item.name)}" loading="lazy">
-      </div>
-      <div class="media-picker-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
-      <div class="media-picker-dims">${dims} · ${size}</div>
+      </span>
+      <span class="media-picker-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+      <span class="media-picker-dims">${escapeHtml(dims)} · ${escapeHtml(size)}</span>
     `;
 
     card.addEventListener("click", () => {
       if (state.mediaPickerTarget === "layer") {
         addGraphicLayerFromMediaItem(item);
-        elements.modalMediaPicker.classList.remove("is-open");
+        elements.modalMediaPicker.close();
       } else {
         selectMediaForBanner(item);
       }
@@ -1858,7 +1910,7 @@ function openMediaPickerModal(pickerTarget = "main") {
     elements.modalMediaGrid.appendChild(card);
   });
 
-  elements.modalMediaPicker.classList.add("is-open");
+  elements.modalMediaPicker.showModal();
 }
 
 // ===========================================================================
@@ -1884,6 +1936,7 @@ function recordLayerHistorySnapshot() {
     sceneHistoryState()
   );
   updateUndoRedoButtons();
+  scheduleMediaUrlCleanup();
 }
 
 async function storeGraphicElementFile(file) {
@@ -2808,42 +2861,39 @@ function setupSettings() {
 // 8. MODALES ACCESIBLES
 // ===========================================================================
 function setupModals() {
-  // Modal Selector de Medios
-  elements.btnCloseMediaModal.addEventListener("click", () => {
-    elements.modalMediaPicker.classList.remove("is-open");
+  elements.btnCloseMediaModal.addEventListener("click", () => elements.modalMediaPicker.close());
+  elements.modalMediaPicker.addEventListener("close", () => {
+    if (elements.modalMediaPicker.open) return;
+    pickerMedia = [];
+    elements.modalMediaGrid.replaceChildren();
+    scheduleMediaUrlCleanup();
   });
-
-  // Modal Eliminar Banner
-  elements.btnCancelDelBanner.addEventListener("click", () => {
-    elements.modalDeleteBanner.classList.remove("is-open");
+  elements.btnCancelDelBanner.addEventListener("click", () => elements.modalDeleteBanner.close());
+  elements.btnCloseDelModal.addEventListener("click", () => elements.modalDeleteBanner.close());
+  elements.modalDeleteBanner.addEventListener("close", () => {
+    if (elements.modalDeleteBanner.open) return;
+    const id = state.pendingDeleteBannerId;
     state.pendingDeleteBannerId = null;
+    if (id && document.activeElement === document.body) focusDeleteAction(id);
   });
-  elements.btnCloseDelModal.addEventListener("click", () => {
-    elements.modalDeleteBanner.classList.remove("is-open");
-    state.pendingDeleteBannerId = null;
-  });
+  elements.btnAckInuse.addEventListener("click", () => elements.modalMediaInUse.close());
+  elements.btnCloseInuseModal.addEventListener("click", () => elements.modalMediaInUse.close());
   elements.btnConfirmDelBanner.addEventListener("click", async () => {
     if (!state.pendingDeleteBannerId) return;
     const id = state.pendingDeleteBannerId;
     state.pendingDeleteBannerId = null;
-    elements.modalDeleteBanner.classList.remove("is-open");
+    elements.modalDeleteBanner.close();
 
     try {
       await repo.deleteBanner(id);
       await loadBanners();
+      if (document.activeElement === document.body) elements.btnQuickCreate.focus();
       showToast("Banner eliminado permanentemente.", "success");
     } catch (err) {
       showToast("Error al eliminar: " + err.message, "error");
     }
   });
 
-  // Modal Imagen en Uso
-  elements.btnAckInuse.addEventListener("click", () => {
-    elements.modalMediaInUse.classList.remove("is-open");
-  });
-  elements.btnCloseInuseModal.addEventListener("click", () => {
-    elements.modalMediaInUse.classList.remove("is-open");
-  });
 }
 
 // ===========================================================================
