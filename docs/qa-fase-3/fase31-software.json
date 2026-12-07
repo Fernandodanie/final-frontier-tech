@@ -1,0 +1,1276 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.19041.5794)",
+  "device": [
+    "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.19041.5794)"
+  ],
+  "features": {
+    "gpu_compositing": "disabled_software",
+    "rasterization": "disabled_software",
+    "webgl": "unavailable_software"
+  },
+  "viewportScale": 1,
+  "repetitions": 3,
+  "measurements": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "static",
+      "iteration": 1,
+      "frames": 98,
+      "p95": 16.8,
+      "duration": 1612,
+      "fps": 60.8,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.00978,
+        "TaskDuration": 0.05095
+      },
+      "collectedHeap": {
+        "before": 1105416,
+        "after": 1106980
+      },
+      "trace": {
+        "styles": {
+          "events": 6,
+          "ms": 2.91
+        },
+        "layout": {
+          "events": 6,
+          "ms": 1.34
+        },
+        "prePaint": {
+          "events": 98,
+          "ms": 0.98
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 98,
+          "ms": 0.28
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 101,
+          "ms": 8.74
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "static",
+      "iteration": 2,
+      "frames": 98,
+      "p95": 16.8,
+      "duration": 1606,
+      "fps": 61,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.01656,
+        "TaskDuration": 0.08502
+      },
+      "collectedHeap": {
+        "before": 1108464,
+        "after": 1109140
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 98,
+          "ms": 1.36
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 98,
+          "ms": 0.53
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 101,
+          "ms": 14.6
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "static",
+      "iteration": 3,
+      "frames": 98,
+      "p95": 16.8,
+      "duration": 1606,
+      "fps": 61,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.01094,
+        "TaskDuration": 0.06039
+      },
+      "collectedHeap": {
+        "before": 1108544,
+        "after": 1109220
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 98,
+          "ms": 0.97
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 98,
+          "ms": 0.43
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 101,
+          "ms": 9.53
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "hero",
+      "iteration": 1,
+      "frames": 37,
+      "p95": 66.6,
+      "duration": 1610,
+      "fps": 23,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 40,
+        "RecalcStyleCount": 66,
+        "LayoutDuration": 0.0206,
+        "RecalcStyleDuration": 0.03177,
+        "ScriptDuration": 0.02312,
+        "TaskDuration": 0.18385
+      },
+      "collectedHeap": {
+        "before": 1273832,
+        "after": 1386368
+      },
+      "trace": {
+        "styles": {
+          "events": 48,
+          "ms": 26.11
+        },
+        "layout": {
+          "events": 31,
+          "ms": 16.94
+        },
+        "prePaint": {
+          "events": 42,
+          "ms": 7.24
+        },
+        "paint": {
+          "events": 73,
+          "ms": 5.93
+        },
+        "layers": {
+          "events": 41,
+          "ms": 13.72
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 628,
+          "ms": 293.66
+        },
+        "commit": {
+          "events": 44,
+          "ms": 22.27
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "hero",
+      "iteration": 2,
+      "frames": 34,
+      "p95": 66.7,
+      "duration": 1608,
+      "fps": 21.1,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 70,
+        "RecalcStyleCount": 120,
+        "LayoutDuration": 0.03043,
+        "RecalcStyleDuration": 0.05402,
+        "ScriptDuration": 0.03676,
+        "TaskDuration": 0.32577
+      },
+      "collectedHeap": {
+        "before": 1313432,
+        "after": 1390196
+      },
+      "trace": {
+        "styles": {
+          "events": 45,
+          "ms": 27.93
+        },
+        "layout": {
+          "events": 32,
+          "ms": 12.34
+        },
+        "prePaint": {
+          "events": 39,
+          "ms": 7.01
+        },
+        "paint": {
+          "events": 75,
+          "ms": 6.61
+        },
+        "layers": {
+          "events": 38,
+          "ms": 14.72
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 613,
+          "ms": 450.61
+        },
+        "commit": {
+          "events": 41,
+          "ms": 22.09
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "hero",
+      "iteration": 3,
+      "frames": 36,
+      "p95": 66.7,
+      "duration": 1622,
+      "fps": 22.2,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 39,
+        "RecalcStyleCount": 65,
+        "LayoutDuration": 0.01429,
+        "RecalcStyleDuration": 0.03126,
+        "ScriptDuration": 0.0229,
+        "TaskDuration": 0.17991
+      },
+      "collectedHeap": {
+        "before": 1313412,
+        "after": 1386388
+      },
+      "trace": {
+        "styles": {
+          "events": 45,
+          "ms": 25.14
+        },
+        "layout": {
+          "events": 30,
+          "ms": 10.75
+        },
+        "prePaint": {
+          "events": 41,
+          "ms": 6.92
+        },
+        "paint": {
+          "events": 78,
+          "ms": 6.13
+        },
+        "layers": {
+          "events": 40,
+          "ms": 13.28
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 623,
+          "ms": 295.69
+        },
+        "commit": {
+          "events": 43,
+          "ms": 21.05
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "scroll",
+      "iteration": 1,
+      "frames": 181,
+      "p95": 33.3,
+      "duration": 3206,
+      "fps": 56.5,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 170,
+        "RecalcStyleCount": 498,
+        "LayoutDuration": 0.03755,
+        "RecalcStyleDuration": 0.20989,
+        "ScriptDuration": 0.05874,
+        "TaskDuration": 0.72861
+      },
+      "collectedHeap": {
+        "before": 1281056,
+        "after": 1298600
+      },
+      "trace": {
+        "styles": {
+          "events": 488,
+          "ms": 207.26
+        },
+        "layout": {
+          "events": 170,
+          "ms": 35.46
+        },
+        "prePaint": {
+          "events": 184,
+          "ms": 38.54
+        },
+        "paint": {
+          "events": 517,
+          "ms": 89.52
+        },
+        "layers": {
+          "events": 184,
+          "ms": 66.51
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 1942,
+          "ms": 1163.33
+        },
+        "commit": {
+          "events": 191,
+          "ms": 73.89
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "scroll",
+      "iteration": 2,
+      "frames": 181,
+      "p95": 16.8,
+      "duration": 3211,
+      "fps": 56.4,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 171,
+        "RecalcStyleCount": 497,
+        "LayoutDuration": 0.03636,
+        "RecalcStyleDuration": 0.2008,
+        "ScriptDuration": 0.05775,
+        "TaskDuration": 0.70105
+      },
+      "collectedHeap": {
+        "before": 1258740,
+        "after": 1298600
+      },
+      "trace": {
+        "styles": {
+          "events": 485,
+          "ms": 197.5
+        },
+        "layout": {
+          "events": 170,
+          "ms": 34.08
+        },
+        "prePaint": {
+          "events": 183,
+          "ms": 37.29
+        },
+        "paint": {
+          "events": 498,
+          "ms": 84.96
+        },
+        "layers": {
+          "events": 183,
+          "ms": 63.2
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 1977,
+          "ms": 1087.57
+        },
+        "commit": {
+          "events": 191,
+          "ms": 68.51
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "scroll",
+      "iteration": 3,
+      "frames": 179,
+      "p95": 33.3,
+      "duration": 3203,
+      "fps": 55.9,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 1920,
+        "height": 1080,
+        "src": "scene-1.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 168,
+        "RecalcStyleCount": 490,
+        "LayoutDuration": 0.03535,
+        "RecalcStyleDuration": 0.19623,
+        "ScriptDuration": 0.05475,
+        "TaskDuration": 0.68657
+      },
+      "collectedHeap": {
+        "before": 1313444,
+        "after": 1298600
+      },
+      "trace": {
+        "styles": {
+          "events": 480,
+          "ms": 193.89
+        },
+        "layout": {
+          "events": 168,
+          "ms": 33.39
+        },
+        "prePaint": {
+          "events": 181,
+          "ms": 37.47
+        },
+        "paint": {
+          "events": 511,
+          "ms": 84.46
+        },
+        "layers": {
+          "events": 181,
+          "ms": 63.82
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 1903,
+          "ms": 1067.31
+        },
+        "commit": {
+          "events": 187,
+          "ms": 66.64
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "static",
+      "iteration": 1,
+      "frames": 97,
+      "p95": 16.7,
+      "duration": 1605,
+      "fps": 60.4,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.01552,
+        "TaskDuration": 0.08149
+      },
+      "collectedHeap": {
+        "before": 1185624,
+        "after": 1186300
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 97,
+          "ms": 1.65
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 97,
+          "ms": 0.55
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 100,
+          "ms": 16.73
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "static",
+      "iteration": 2,
+      "frames": 98,
+      "p95": 16.7,
+      "duration": 1616,
+      "fps": 60.6,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.01247,
+        "TaskDuration": 0.06782
+      },
+      "collectedHeap": {
+        "before": 1185624,
+        "after": 1186300
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 98,
+          "ms": 1.33
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 98,
+          "ms": 0.44
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 101,
+          "ms": 13.46
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "static",
+      "iteration": 3,
+      "frames": 98,
+      "p95": 16.7,
+      "duration": 1612,
+      "fps": 60.8,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.01503,
+        "TaskDuration": 0.07065
+      },
+      "collectedHeap": {
+        "before": 1185624,
+        "after": 1186300
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 98,
+          "ms": 1.45
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 98,
+          "ms": 0.44
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 101,
+          "ms": 13.85
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "hero",
+      "iteration": 1,
+      "frames": 97,
+      "p95": 16.8,
+      "duration": 1605,
+      "fps": 60.4,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 50,
+        "RecalcStyleCount": 153,
+        "LayoutDuration": 0.01825,
+        "RecalcStyleDuration": 0.05982,
+        "ScriptDuration": 0.03805,
+        "TaskDuration": 0.30285
+      },
+      "collectedHeap": {
+        "before": 1278692,
+        "after": 1385268
+      },
+      "trace": {
+        "styles": {
+          "events": 109,
+          "ms": 47.96
+        },
+        "layout": {
+          "events": 35,
+          "ms": 13.11
+        },
+        "prePaint": {
+          "events": 105,
+          "ms": 13.95
+        },
+        "paint": {
+          "events": 83,
+          "ms": 6.04
+        },
+        "layers": {
+          "events": 104,
+          "ms": 28.12
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 592,
+          "ms": 150.68
+        },
+        "commit": {
+          "events": 107,
+          "ms": 34.93
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "hero",
+      "iteration": 2,
+      "frames": 97,
+      "p95": 16.8,
+      "duration": 1606,
+      "fps": 60.4,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 48,
+        "RecalcStyleCount": 153,
+        "LayoutDuration": 0.01509,
+        "RecalcStyleDuration": 0.05928,
+        "ScriptDuration": 0.03897,
+        "TaskDuration": 0.29774
+      },
+      "collectedHeap": {
+        "before": 1282276,
+        "after": 1388688
+      },
+      "trace": {
+        "styles": {
+          "events": 110,
+          "ms": 47.59
+        },
+        "layout": {
+          "events": 34,
+          "ms": 10.4
+        },
+        "prePaint": {
+          "events": 105,
+          "ms": 13.88
+        },
+        "paint": {
+          "events": 83,
+          "ms": 5.91
+        },
+        "layers": {
+          "events": 104,
+          "ms": 28.03
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 590,
+          "ms": 133.44
+        },
+        "commit": {
+          "events": 107,
+          "ms": 33.17
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "hero",
+      "iteration": 3,
+      "frames": 97,
+      "p95": 16.8,
+      "duration": 1612,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 51,
+        "RecalcStyleCount": 156,
+        "LayoutDuration": 0.01599,
+        "RecalcStyleDuration": 0.06185,
+        "ScriptDuration": 0.0401,
+        "TaskDuration": 0.3069
+      },
+      "collectedHeap": {
+        "before": 1282224,
+        "after": 1411728
+      },
+      "trace": {
+        "styles": {
+          "events": 111,
+          "ms": 49.54
+        },
+        "layout": {
+          "events": 36,
+          "ms": 10.89
+        },
+        "prePaint": {
+          "events": 106,
+          "ms": 14.78
+        },
+        "paint": {
+          "events": 87,
+          "ms": 6.11
+        },
+        "layers": {
+          "events": 105,
+          "ms": 28.61
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 596,
+          "ms": 140.61
+        },
+        "commit": {
+          "events": 108,
+          "ms": 34.79
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "scroll",
+      "iteration": 1,
+      "frames": 193,
+      "p95": 16.8,
+      "duration": 3206,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 74,
+        "RecalcStyleCount": 518,
+        "LayoutDuration": 0.01295,
+        "RecalcStyleDuration": 0.19562,
+        "ScriptDuration": 0.05741,
+        "TaskDuration": 0.61443
+      },
+      "collectedHeap": {
+        "before": 1291900,
+        "after": 1314328
+      },
+      "trace": {
+        "styles": {
+          "events": 518,
+          "ms": 195.12
+        },
+        "layout": {
+          "events": 74,
+          "ms": 12.13
+        },
+        "prePaint": {
+          "events": 200,
+          "ms": 29.63
+        },
+        "paint": {
+          "events": 204,
+          "ms": 52.37
+        },
+        "layers": {
+          "events": 200,
+          "ms": 49.08
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 837,
+          "ms": 469.06
+        },
+        "commit": {
+          "events": 207,
+          "ms": 58.32
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "scroll",
+      "iteration": 2,
+      "frames": 193,
+      "p95": 16.7,
+      "duration": 3208,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 74,
+        "RecalcStyleCount": 519,
+        "LayoutDuration": 0.01277,
+        "RecalcStyleDuration": 0.18216,
+        "ScriptDuration": 0.05774,
+        "TaskDuration": 0.57047
+      },
+      "collectedHeap": {
+        "before": 1282548,
+        "after": 1316632
+      },
+      "trace": {
+        "styles": {
+          "events": 518,
+          "ms": 181.41
+        },
+        "layout": {
+          "events": 74,
+          "ms": 11.92
+        },
+        "prePaint": {
+          "events": 200,
+          "ms": 28.03
+        },
+        "paint": {
+          "events": 204,
+          "ms": 48.06
+        },
+        "layers": {
+          "events": 200,
+          "ms": 46.02
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 839,
+          "ms": 383.87
+        },
+        "commit": {
+          "events": 207,
+          "ms": 54.17
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "scroll",
+      "iteration": 3,
+      "frames": 193,
+      "p95": 16.8,
+      "duration": 3207,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 720,
+        "height": 1100,
+        "src": "scene-1-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 74,
+        "RecalcStyleCount": 518,
+        "LayoutDuration": 0.01317,
+        "RecalcStyleDuration": 0.19373,
+        "ScriptDuration": 0.05775,
+        "TaskDuration": 0.59591
+      },
+      "collectedHeap": {
+        "before": 1282300,
+        "after": 1298024
+      },
+      "trace": {
+        "styles": {
+          "events": 518,
+          "ms": 193.31
+        },
+        "layout": {
+          "events": 74,
+          "ms": 12.26
+        },
+        "prePaint": {
+          "events": 200,
+          "ms": 29.62
+        },
+        "paint": {
+          "events": 203,
+          "ms": 49.63
+        },
+        "layers": {
+          "events": 200,
+          "ms": 48.05
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 838,
+          "ms": 373.44
+        },
+        "commit": {
+          "events": 206,
+          "ms": 57.89
+        }
+      }
+    }
+  ]
+}

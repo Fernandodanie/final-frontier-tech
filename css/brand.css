@@ -1,0 +1,39 @@
+﻿:root {
+  --navy: var(--land-blue);
+  --burgundy: var(--brand-highlight);
+  --ink: var(--brand-canvas);
+  --warm: var(--brand-text);
+  --muted: var(--land-muted);
+  --rose: var(--brand-highlight);
+  --button-radius: var(--land-radius);
+}
+
+.action-button--primary,
+.action-button[data-style="solid"] {
+  color: var(--brand-on-accent);
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+}
+
+.brand-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--brand-mark-size, 4.5rem);
+  aspect-ratio: 2;
+  overflow: hidden;
+  border-radius: .28rem;
+  background: var(--fft-paper);
+  box-shadow: 0 0 0 1px rgb(48 71 75 / .24);
+}
+
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.admin-body {
+  --burgundy: var(--fft-petrol) !important;
+  --admin-surface: var(--brand-canvas);
+  --admin-surface-card: var(--land-surface);
+  --admin-surface-card-hover: var(--land-raised);
+}
+
+.admin-brand__mark { --brand-mark-size: 4.75rem; }

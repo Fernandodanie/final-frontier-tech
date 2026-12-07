@@ -1,0 +1,62 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "matrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "capabilities": 2,
+      "profiles": 2,
+      "overlaps": 0
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "capabilities": 2,
+      "profiles": 2,
+      "overlaps": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "capabilities": 2,
+      "profiles": 2,
+      "overlaps": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "capabilities": 1,
+      "profiles": 2,
+      "overlaps": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "capabilities": 1,
+      "profiles": 2,
+      "overlaps": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "capabilities": 1,
+      "profiles": 2,
+      "overlaps": 0
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "capabilities": 1,
+      "profiles": 2,
+      "overlaps": 0
+    }
+  ],
+  "checks": [
+    "Blue Titanium, seis controles del hero, carrusel nativo, perfiles y zonas sociales en siete tamaños",
+    "Enlaces sociales locales, aviso por canal y cierre del menú móvil",
+    "Creación y visibilidad de ficha, orden, foto WebP, enlaces y actualización de otra pestaña",
+    "Recarga de Identidad con ficha guardada y los ajustes de marca y banners intactos"
+  ],
+  "errors": [],
+  "failedRequests": []
+}

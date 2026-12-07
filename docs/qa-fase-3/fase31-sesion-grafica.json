@@ -1,0 +1,26 @@
+{
+  "durationMs": 60153,
+  "visits": 61,
+  "maxRaf": 1,
+  "maxTimers": 0,
+  "maxCanvas": 1,
+  "maxSlides": 2,
+  "restCounts": {
+    "raf": 0,
+    "timers": 0,
+    "canvas": 1,
+    "slides": 1
+  },
+  "listeners": {
+    "before": 102,
+    "after": 102
+  },
+  "nodes": {
+    "before": 1486,
+    "after": 1488
+  },
+  "heap": {
+    "before": 1308576,
+    "after": 1492120
+  }
+}

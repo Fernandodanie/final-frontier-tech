@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <meta name="description" content="Prueba cuatro demostraciones de software, infraestructura, automatización y diseño digital de Final Frontier Tech.">
+  <title data-brand-title="Technology Labs">Final Frontier Tech · Technology Labs</title>
+  <link rel="icon" type="image/webp" href="assets/images/fft-orbita.webp">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/brand.css">
+  <link rel="stylesheet" href="css/labs.css">
+  <script type="module" src="js/labs.js"></script>
+</head>
+<body class="labs">
+  <a class="lab-skip" href="#demostracion">Saltar a la demostración</a>
+  <header class="labs-header">
+    <a class="labs-identity" href="/">
+      <span class="labs-mark brand-mark" data-brand-mark aria-hidden="true"><img src="assets/images/fft-orbita.webp" width="264" height="132" alt="" decoding="async"></span>
+      <span data-brand-name>Final Frontier Tech</span>
+    </a>
+    <a class="lab-button labs-exit" href="/#soluciones" data-exit><span aria-hidden="true">↖</span> <span>Volver a Soluciones</span></a>
+  </header>
+
+  <main class="labs-main">
+    <h1>Technology Labs</h1>
+    <nav class="labs-nav" aria-label="Laboratorios">
+      <a href="#software"><span aria-hidden="true">01</span> Software</a>
+      <a href="#infraestructura"><span aria-hidden="true">02</span> Infraestructura</a>
+      <a href="#automatizacion"><span aria-hidden="true">03</span> Automatización</a>
+      <a href="#diseno"><span aria-hidden="true">04</span> Diseño digital</a>
+    </nav>
+
+    <div class="labs-layout" hidden>
+      <aside class="lab-intro" aria-labelledby="lab-headline">
+        <div class="lab-overview">
+          <p class="lab-name"></p>
+          <h2 id="lab-headline" tabindex="-1"><span></span> <em></em></h2>
+          <p class="lab-description"></p>
+        </div>
+      </aside>
+      <section class="lab-workspace" aria-labelledby="lab-heading" tabindex="-1">
+        <div class="workspace-bar"><h2 id="lab-heading">Demostración local</h2>
+          <button class="lab-button lab-reset" type="button" data-reset><span aria-hidden="true">↺</span> Reiniciar</button></div>
+        <div class="lab-work" aria-busy="true"></div>
+        <p class="lab-notice" role="status"></p>
+      </section>
+      <div class="lab-guidance">
+        <p class="lab-help"></p>
+        <div class="lab-contact">
+          <a class="lab-button lab-primary" data-contact href="/#contacto">Consultar este servicio <span aria-hidden="true">↗</span></a>
+          <label><input type="checkbox" data-summary> Incluir un resumen de la demostración</label>
+          <a class="lab-service-link" data-service href="/#soluciones">Ver el servicio <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <section id="demostracion" class="lab-static">
+        <h2>Demostraciones interactivas</h2>
+        <p>Activa JavaScript para utilizar los simuladores. Puedes consultar aquí el alcance de cada demostración.</p>
+        <article id="software"><h3>Software Engineering Lab</h3><p>Gestiona solicitudes ficticias con búsqueda, filtros y métricas calculadas a partir de los registros.</p><a href="/#servicio-software">Sistemas web a medida</a></article>
+        <article id="infraestructura"><h3>Infrastructure Lab</h3><p>Explora cómo se reparte la demanda entre nodos con una capacidad hipotética y qué ocurre si uno falla.</p><a href="/#infraestructura">Infraestructura para alojar sistemas web</a></article>
+        <article id="automatizacion"><h3>Automation &amp; Integration Lab</h3><p>Recorre una solicitud de prueba con validación, condiciones, errores y recuperación.</p><a href="/#servicio-integracion">Venta automatizada por redes sociales</a></article>
+        <article id="diseno"><h3>Digital Experience Lab</h3><p>Compara la estructura de una interfaz editorial con su presentación final en distintos tamaños.</p><a href="/#servicio-diseno">Diseño digital y experiencia</a></article>
+      </section>
+    </noscript>
+    <footer class="labs-footer" hidden>
+      <span data-profile></span>
+      <span>Simulaciones conceptuales · Datos ficticios</span>
+    </footer>
+  </main>
+</body>
+</html>

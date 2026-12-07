@@ -1,0 +1,8 @@
+import http from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const port=Number(process.env.PORT||5500);
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.wasm':'application/wasm','.woff2':'font/woff2','.json':'application/json'};
+http.createServer(async(req,res)=>{try{if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);return res.end()}const url=new URL(req.url,'http://localhost');let rel=decodeURIComponent(url.pathname).replace(/^\/+/, '')||'index.html';const dest=path.resolve(root,rel);if(!dest.startsWith(root+path.sep)||!(/^(?:index|admin|preview|brand|experience|labs)\.html$/.test(rel)||/^(?:css|js|assets|vendor)\//.test(rel))){res.writeHead(404);return res.end('No encontrado')}const info=await stat(dest);if(!info.isFile())throw Error('not file');res.writeHead(200,{'Content-Type':types[path.extname(dest)]||'application/octet-stream','Content-Length':info.size,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:await readFile(dest))}catch{res.writeHead(404);res.end('No encontrado')}}).listen(port,'127.0.0.1',()=>console.log(`Landing: http://localhost:${port}/\nBanner Studio: http://localhost:${port}/admin.html\nIdentidad: http://localhost:${port}/brand.html\nSolo uso local; Ctrl+C para detener.`));

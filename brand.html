@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <title data-brand-title="Identidad y contacto">Final Frontier Tech · Identidad y contacto</title>
+  <link rel="icon" type="image/webp" href="assets/images/fft-orbita.webp">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/brand.css">
+  <link rel="stylesheet" href="css/brand-panel.css">
+  <script type="module" src="js/brand-panel.js"></script>
+  <script type="module" src="js/team-panel.js"></script>
+</head>
+<body class="brand-panel">
+  <header class="brand-panel__header">
+    <div class="brand-panel__identity"><span class="brand-mark" data-brand-mark aria-hidden="true"><img src="assets/images/fft-orbita.webp" width="264" height="132" decoding="async" alt=""></span><span data-brand-name>Final Frontier Tech</span></div>
+    <a href="admin.html">← Banner Studio</a>
+  </header>
+  <main>
+    <div class="brand-panel__intro">
+      <h1>Identidad y contacto</h1>
+      <p>Configura la marca y los canales de contacto de este navegador.</p>
+      <button type="button" id="brand-preset">Cargar preset Blue Titanium</button>
+      <p><a href="#canales-config">Configurar canales de contacto ↓</a></p>
+      <p><a href="#equipo">Gestionar equipo de trabajo ↓</a></p>
+    </div>
+    <form id="brand-form">
+      <label>Nombre de marca<input name="name" required maxlength="80"></label>
+      <div class="brand-panel__colors">
+        <label>Acento<input type="color" name="accent"></label>
+        <label>Fondo base<input type="color" name="dark"></label>
+      </div>
+      <fieldset id="canales-config" class="team-link-fields">
+        <legend>Canales de contacto</legend>
+        <label>Correo de contacto<input name="email" type="email" maxlength="150" placeholder="contacto@ejemplo.invalid"></label>
+        <label>WhatsApp (número internacional)<input name="whatsapp" type="tel" maxlength="32" placeholder="+591 …"></label>
+        <label>Horario de atención<input name="hours" maxlength="120" placeholder="Ej. lun. a vie., 09:00–17:00"></label>
+        <div class="brand-contact-links" data-profile-fields></div>
+        <small>Los campos vacíos muestran referencias de demostración o canales por anunciar.</small>
+      </fieldset>
+      <div class="brand-panel__logo">
+        <label>Logo personalizado (PNG, JPEG o WebP de hasta 1 MB)<input type="file" id="logo" accept="image/png,image/jpeg,image/webp"></label>
+        <img id="logo-preview" src="assets/images/fft-orbita.webp" width="264" height="132" alt="Vista previa del logo">
+        <button type="button" id="remove-logo">Usar logo FFT</button>
+      </div>
+      <div class="brand-panel__actions"><button type="submit">Guardar identidad</button><a href="/">Abrir landing</a></div>
+      <p id="message" role="status"></p>
+    </form>
+
+    <section class="brand-team" id="equipo" aria-labelledby="team-admin-title">
+      <header>
+        <h2 id="team-admin-title">Equipo de trabajo</h2>
+        <p>Edita las fichas que se muestran en «Quiénes somos» en este navegador.</p>
+        <label>Integrante<select id="team-member"></select></label>
+        <button type="button" id="team-add" disabled>Nuevo integrante</button>
+        <p id="team-message" role="status"></p>
+        <a href="/#quienes-somos">Ver el equipo en la landing ↗</a>
+      </header>
+      <form id="team-form">
+        <fieldset disabled>
+          <legend>Ficha del integrante</legend>
+          <label>Nombre completo<input name="name" required maxlength="100" autocomplete="off"></label>
+          <label>Cargo o especialidad<input name="role" maxlength="90"></label>
+          <label>Descripción profesional<textarea name="bio" maxlength="360" rows="4"></textarea></label>
+          <div class="team-photo-edit">
+            <label>Fotografía (PNG, JPEG o WebP de hasta 8 MB)<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
+            <img id="team-preview" alt="Vista previa de la fotografía" hidden>
+            <button type="button" id="team-remove-photo" disabled>Quitar fotografía</button>
+          </div>
+          <fieldset class="team-link-fields">
+            <legend>Enlaces profesionales</legend>
+            <label>LinkedIn<input name="linkedin" type="url" placeholder="https://"></label>
+            <label>GitHub<input name="github" type="url" placeholder="https://"></label>
+            <label>Sitio o red profesional<input name="website" type="url" placeholder="https://"></label>
+          </fieldset>
+          <label>Orden de presentación<input name="order" type="number" min="1" max="999" required></label>
+          <label class="team-check"><input name="visible" type="checkbox"> Mostrar en la landing</label>
+          <label class="team-check"><input name="provisional" type="checkbox"> Identificar como ficha provisional</label>
+          <button type="submit">Guardar ficha</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

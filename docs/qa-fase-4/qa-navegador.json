@@ -1,0 +1,173 @@
+{
+  "browser": "HeadlessChrome/159.0.8154.6",
+  "resolutions": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "mobile": false,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": false
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": false
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mobile": false,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": false
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mobile": false,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": false
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    }
+  ],
+  "checks": [
+    "Nueve resoluciones con los seis destinos y la cabecera de la landing",
+    "Enlaces directos, inspección, giro, anterior/siguiente, flechas, Escape, mapa e historial",
+    "Tres perfiles, prioridad de movimiento reducido, lectura lineal y eventos simulados de pérdida/restauración de Canvas",
+    "Entrada desde soluciones, salida después de navegar y restauración de píxel y foco. Recursos gráficos aislados de la landing",
+    "Entrada desde menú móvil, toque emulado en VPS y retorno al foco de menú",
+    "Mapa original, Banner Studio, 7 pistas de timeline, búsqueda temporal y persistencia IndexedDB",
+    "Identidad guardada desde su formulario y compartida por ambas modalidades",
+    "Seis destinos con navegación por anclas y contenido lineal con JavaScript deshabilitado",
+    "Sesión prolongada, cancelación al ocultar documento (evento simulado) y liberación real en pagehide"
+  ],
+  "errors": [],
+  "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.19041.5794)",
+  "features": {
+    "2d_canvas": "unavailable_software",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "disabled_software",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "disabled_off",
+    "rasterization": "disabled_software",
+    "skia_graphite": "disabled_off",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "disabled_software",
+    "video_encode": "disabled_software",
+    "webgl": "unavailable_software",
+    "webgpu": "unavailable_software",
+    "webnn": "unavailable_software"
+  },
+  "return": {
+    "start": 2729,
+    "end": 2729,
+    "focus": "universo-soluciones"
+  },
+  "prolonged": {
+    "visits": 137,
+    "duration": 60011,
+    "overall": {
+      "frames": 3572,
+      "fps": 59.5,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 33.4
+    },
+    "moving": {
+      "frames": 3258,
+      "fps": 59.5,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 33.4
+    },
+    "longTasks": [],
+    "maxFrames": 1,
+    "idleFrames": 0,
+    "canvas": 1,
+    "memory": {
+      "before": {
+        "documents": 1,
+        "nodes": 602,
+        "jsEventListeners": 14,
+        "heap": 1352924
+      },
+      "after": {
+        "documents": 1,
+        "nodes": 596,
+        "jsEventListeners": 14,
+        "heap": 1535096
+      }
+    }
+  }
+}

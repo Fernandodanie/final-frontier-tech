@@ -1,0 +1,175 @@
+.backdrop.is-current {
+  transition: opacity var(--fade-duration) var(--fade-ease);
+}
+
+.backdrop__image {
+  transition: opacity var(--photo-reveal-duration) var(--ease-out);
+}
+
+.backdrop[data-photo-motion="pan"] {
+  --photo-scale-start: 1.068;
+  --photo-scale-end: 1.068;
+  --photo-x-start: 1.9%;
+  --photo-x-end: -1.8%;
+}
+
+.backdrop[data-photo-motion="diagonal"] {
+  --photo-scale-start: 1.024;
+  --photo-scale-end: 1.062;
+  --photo-x-start: .45%;
+  --photo-x-end: -.95%;
+  --photo-y-start: .2%;
+  --photo-y-end: .85%;
+}
+
+.backdrop[data-photo-motion="drift"] {
+  --photo-scale-start: 1.036;
+  --photo-scale-end: 1.064;
+  --photo-x-start: 1%;
+  --photo-x-end: -1.05%;
+  --photo-y-start: .42%;
+  --photo-y-end: 1.1%;
+}
+
+.backdrop[data-photo-motion="approach"] {
+  --photo-scale-start: 1.008;
+  --photo-scale-end: 1.04;
+}
+
+.backdrop[data-photo-motion="zoom-out"] {
+  --photo-scale-start: 1.072;
+  --photo-scale-end: 1.008;
+}
+
+.backdrop:is(.is-current, .is-leaving):not([data-photo-motion="none"]) :is(.backdrop__fallback, .backdrop__image img) {
+  animation: var(--photo-motion-name, photo-motion) var(--slide-duration, 10000ms) var(--photo-ease) both paused;
+}
+
+.hero__backdrops[data-playing="true"] .backdrop.is-current :is(.backdrop__fallback, .backdrop__image img) {
+  animation-play-state: running;
+}
+
+.slide[data-animation="rise"] [data-enter] {
+  animation: enter-rise var(--entry-duration) var(--ease-out) both;
+}
+
+.slide[data-animation="fade"] [data-enter] {
+  animation: enter-fade var(--entry-duration) var(--ease-out) both;
+}
+
+.slide[data-animation="slide"] [data-enter] {
+  animation: enter-slide var(--entry-duration) var(--ease-out) both;
+}
+
+.slide[data-animation] [data-enter] {
+  animation-delay: calc(var(--entry-lead) + var(--entry-step) * var(--entry-index, 0));
+}
+
+[data-enter]:nth-child(2) {
+  --entry-index: 1;
+}
+
+[data-enter]:nth-child(3) {
+  --entry-index: 2;
+}
+
+[data-enter]:nth-child(4) {
+  --entry-index: 3;
+}
+
+.action-button {
+  transition: transform var(--control-duration) var(--ease-out);
+}
+
+.action-button:active {
+  transform: translateY(1px);
+}
+
+.action-button__arrow {
+  transition: transform var(--control-duration) var(--ease-out), opacity var(--control-duration) var(--ease-out);
+}
+
+.action-button--primary:is(:hover, :focus-visible) .action-button__arrow {
+  opacity: 1;
+  transform: translateX(.18rem);
+}
+
+.icon-button {
+  transition: background-color var(--control-duration), border-color var(--control-duration);
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(.55rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes enter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes enter-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes photo-motion {
+  from {
+    transform: translate(var(--photo-x-start, 0%), var(--photo-y-start, 0%))
+      scale(calc(var(--photo-scale-start, 1.01) * var(--frame-zoom, 1)));
+  }
+  to {
+    transform: translate(var(--photo-x-end, 0%), var(--photo-y-end, 0%))
+      scale(calc(var(--photo-scale-end, 1.055) * var(--frame-zoom, 1)));
+  }
+}
+
+@keyframes photo-motion-safe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.018);
+  }
+}
+
+@keyframes photo-motion-separated {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop.is-current,
+  .backdrop__image,
+  .action-button,
+  .action-button__arrow,
+  .icon-button {
+    transition: none;
+  }
+
+  .backdrop:is(.is-current, .is-leaving):not([data-photo-motion="none"]) :is(.backdrop__fallback, .backdrop__image img),
+  .slide[data-animation] [data-enter] {
+    animation: none;
+  }
+
+  .action-button:active,
+  .action-button--primary:is(:hover, :focus-visible) .action-button__arrow {
+    transform: none;
+  }
+}

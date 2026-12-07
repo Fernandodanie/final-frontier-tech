@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <meta name="description" content="Sistemas web a medida, dominio y hosting, gestión de incidencias, venta automatizada y capacitación empresarial en IA.">
+  <title data-brand-title="Soluciones tecnológicas">Final Frontier Tech · Soluciones tecnológicas</title>
+  <link rel="icon" type="image/webp" href="assets/images/fft-orbita.webp">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/brand.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <link rel="stylesheet" href="css/scroll.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/landing.js"></script>
+  <script type="module" src="js/team.js"></script>
+</head>
+<body class="landing">
+  <a class="skip-link" href="#portada">Saltar al contenido</a>
+  <header class="masthead">
+      <div class="masthead__inner">
+        <a class="identity" href="#portada">
+          <span class="identity__mark brand-mark" data-brand-mark aria-hidden="true"><img src="assets/images/fft-orbita.webp" width="264" height="132" alt="" decoding="async"></span>
+          <div class="identity__details">
+            <span data-brand-name>Final Frontier Tech</span>
+            <span class="masthead__chapter" aria-hidden="true" data-chapter-readout></span>
+          </div>
+        </a>
+        <nav class="landing-nav" aria-label="Navegación principal">
+          <a href="#soluciones">Soluciones</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#portafolio">Portafolio</a>
+          <a href="#quienes-somos">Quiénes somos</a>
+          <a class="universe-nav" id="universo-nav" href="/experience.html" data-spatial-entry>Universo <span aria-hidden="true">↗</span></a>
+        </nav>
+        <ul class="social-links masthead__social" data-social-channels="compact" aria-label="Canales sociales en la cabecera"></ul>
+        <a class="masthead__access" href="#contacto" data-magnetic>Hablemos <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" hidden>Menú <span aria-hidden="true"></span></button>
+      </div>
+      <div class="chapter-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <nav class="chapter-rail" aria-label="Índice de capítulos">
+    <a href="#portada" aria-current="location"><span class="chapter-rail__label">00 · Portada</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#problema"><span class="chapter-rail__label">02 · Desafío</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#soluciones"><span class="chapter-rail__label">03 · Soluciones</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#infraestructura"><span class="chapter-rail__label">04 · Infraestructura</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#beneficios"><span class="chapter-rail__label">05 · Beneficios</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#proceso"><span class="chapter-rail__label">06 · Proceso</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#portafolio"><span class="chapter-rail__label">07 · Portafolio</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#quienes-somos"><span class="chapter-rail__label">08 · Quiénes somos</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#preguntas"><span class="chapter-rail__label">09 · Preguntas</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+    <a href="#contacto"><span class="chapter-rail__label">10 · Contacto</span><span class="chapter-rail__tick" aria-hidden="true"></span></a>
+  </nav>
+  <dialog id="mobile-menu" class="mobile-menu" aria-label="Menú principal">
+    <div class="mobile-menu__head">
+      <div class="mobile-menu__identity"><span class="brand-mark" data-brand-mark aria-hidden="true"><img src="assets/images/fft-orbita.webp" width="264" height="132" alt="" decoding="async"></span><strong data-brand-name>Final Frontier Tech</strong></div>
+      <button class="land-btn ghost" type="button" data-menu-close>Cerrar <span aria-hidden="true">×</span></button>
+    </div>
+    <nav aria-label="Navegación móvil">
+      <a href="#portada"><span>Portada</span> <span class="mobile-menu__arrow" aria-hidden="true">↑</span></a>
+      <a href="#soluciones"><span>Soluciones</span> <span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+      <a href="#infraestructura"><span>Infraestructura</span> <span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+      <a href="#proceso"><span>Proceso</span> <span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+      <a href="#portafolio"><span>Portafolio</span> <span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+      <a href="#quienes-somos"><span>Quiénes somos</span> <span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+      <a href="#preguntas"><span>Preguntas</span> <span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+      <a id="universo-menu" href="/experience.html" data-spatial-entry><span>Explorar nuestro universo</span> <span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+      <a class="mobile-menu__contact" href="#contacto"><span>Hablemos</span> <span class="mobile-menu__arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="mobile-menu__social"><p>Canales FFT</p><ul class="social-links" data-social-channels="compact" aria-label="Canales sociales"></ul></div>
+  </dialog>
+
+  <main>
+  <div class="cover">
+    <div class="hero__backdrops" id="portada-fondos" aria-hidden="true"></div>
+    <div class="cover-bridge" aria-hidden="true"></div>
+    <section class="hero" id="portada" aria-label="Portada" aria-roledescription="carrusel" aria-keyshortcuts="Space" aria-description="Con el foco en la portada, pulsa Espacio para alternar la reproducción automática." tabindex="0">
+      <div class="hero__stage">
+        <div class="hero__slides" aria-live="off">
+          <section class="slide hero__fallback">
+            <div class="slide__content">
+              <p class="slide__subtitle">Soluciones tecnológicas</p>
+              <h1 class="slide__title">Final Frontier Tech</h1>
+              <p class="slide__description">Sistemas web, alojamiento, gestión de incidencias, automatización comercial y capacitación en IA.</p>
+              <noscript><p>Activa JavaScript para explorar los banners de la portada.</p></noscript>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="hero__arrows" role="group" aria-label="Navegación entre banners" hidden>
+        <button class="icon-button hero__previous" type="button" aria-label="Banner anterior">
+          <span class="chevron chevron--previous" aria-hidden="true"></span>
+        </button>
+        <button class="icon-button hero__next" type="button" aria-label="Banner siguiente">
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="hero-navigation">
+        <div class="hero__controls" hidden>
+          <p class="hero__counter" aria-hidden="true" hidden></p>
+          <div class="hero__indicators" role="group" aria-label="Elegir un banner"></div>
+        </div>
+        <a class="hero-scroll" href="#capacidades" aria-label="Ver capacidades"><span class="hero-scroll__arrow" aria-hidden="true"></span></a>
+      </div>
+
+      <p class="hero__media-error" role="status" data-media-status hidden></p>
+      <p class="visually-hidden" role="status" data-carousel-status></p>
+    </section>
+  </div>
+
+  <div class="land-main">
+    <section class="land-strip technology" id="capacidades" aria-labelledby="technology-title" data-card-carousel>
+      <div class="land-wrap">
+        <header class="technology-header">
+          <h2 id="technology-title">Tecnología para el trabajo diario</h2>
+          <div class="carousel-bar">
+            <div class="carousel-dots" data-card-carousel-dots role="group" aria-label="Elegir grupo de capacidades" hidden></div>
+            <div class="technology-controls" hidden>
+              <button type="button" aria-label="Capacidades anteriores" aria-controls="technology-track">←</button>
+              <button type="button" aria-label="Capacidades siguientes" aria-controls="technology-track">→</button>
+            </div>
+          </div>
+        </header>
+        <ul class="technology-track" id="technology-track" data-card-carousel-track tabindex="0" aria-label="Capacidades de FFT">
+          <li data-spotlight><h3>Pon tu sistema en línea</h3><p>Construye la herramienta que necesitas y publícala con dominio y hosting.</p><a href="#servicio-software">Ver sistemas web <span aria-hidden="true">↗</span></a></li>
+          <li data-spotlight><h3>Da seguimiento a las incidencias</h3><p>Organiza reportes y responsables en el colegio o en tu comunidad.</p><a href="#servicio-colegios">Ver gestión de incidencias <span aria-hidden="true">↗</span></a></li>
+          <li data-spotlight><h3>Ordena tus ventas en redes</h3><p>Coordina conversaciones, catálogo y pedidos en un mismo flujo.</p><a href="#servicio-integracion">Ver automatización comercial <span aria-hidden="true">↗</span></a></li>
+          <li data-spotlight><h3>Aplica IA en tu equipo</h3><p>Practica con tareas reales y aprende a revisar los resultados.</p><a href="#servicio-capacitacion">Ver capacitación <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="problema" class="land-section land-problem">
+      <div class="land-wrap problem-layout">
+        <header class="reveal">
+          <p class="land-kicker">El desafío</p>
+          <h2 class="land-title">Cuando todo depende de parches<span class="land-accent">.</span></h2>
+          <p class="land-lead">Las tareas manuales y las herramientas aisladas se acumulan. Con el tiempo, mantener la operación exige más esfuerzo que mejorarla.</p>
+        </header>
+        <figure class="problem-figure reveal" data-scroll-progress>
+          <svg viewBox="0 0 520 280" aria-hidden="true">
+            <path class="issue-link issue-connected" pathLength="1" d="M188 81h31v59h97V71h38M246 221h70v-81h104v39"/>
+            <g class="issue-unit">
+              <path class="issue-panel" d="M31 46h157v65H31z"/>
+              <text x="51" y="68">Entrada manual</text>
+              <path class="issue-detail" d="M51 83h93m-93 12h65"/>
+            </g>
+            <g class="issue-unit">
+              <path class="issue-panel" d="M76 191h170v60H76z"/>
+              <text x="96" y="214">Flujos</text>
+              <path class="issue-detail" d="M96 227h65m-65 11h105"/>
+            </g>
+            <g class="issue-unit">
+              <path class="issue-panel" d="M354 36h132v70H354z"/>
+              <text x="374" y="58">Datos</text>
+              <path class="issue-detail" d="M374 70h72m-72 14h54"/>
+            </g>
+            <g class="issue-unit">
+              <path class="issue-panel" d="M368 179h120v68H368z"/>
+              <text x="387" y="201">Operación</text>
+              <path class="issue-detail" d="M387 213h47m-47 13h72"/>
+            </g>
+            <g class="issue-disconnected">
+              <path class="issue-link issue-link--lost" d="M245 211h39m88-70h49m-163-67h26"/>
+              <circle class="issue-break" cx="316" cy="140" r="13"/>
+              <path class="issue-cross" d="m312 136 8 8m0-8-8 8"/>
+            </g>
+            <circle class="issue-junction" cx="316" cy="140" r="5"/>
+          </svg>
+          <figcaption>Ilustración conceptual · De flujos aislados a un sistema conectado</figcaption>
+        </figure>
+        <ul class="problem-list reveal">
+          <li><h3>Procesos manuales</h3><p>Tareas repetitivas que dejan menos tiempo para el trabajo que importa.</p></li>
+          <li><h3>Información fragmentada</h3><p>Datos repartidos entre aplicaciones que no comparten el mismo flujo.</p></li>
+          <li><h3>Infraestructura improvisada</h3><p>Despliegues difíciles de sostener cuando cambian las necesidades.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="soluciones" class="land-section land-solutions" aria-labelledby="solutions-title" data-card-carousel>
+      <span class="chapter-light-panel" aria-hidden="true"></span>
+      <div class="land-wrap">
+        <header class="section-intro reveal">
+          <div><p class="land-kicker">Soluciones</p><h2 class="land-title" id="solutions-title">Tecnología para <em>tu operación.</em></h2></div>
+          <p class="land-lead">Desarrollamos y alojamos sistemas web, organizamos la gestión de incidencias y ayudamos a los equipos a automatizar ventas y aplicar IA.</p>
+        </header>
+        <div class="service-list" id="service-track" data-card-carousel-track tabindex="0" role="group" aria-label="Servicios de FFT">
+          <article class="service reveal" id="servicio-software" data-spotlight>
+            <div class="service-visual" aria-hidden="true">
+              <img src="assets/images/orbital-software-mobile.webp" width="640" height="752" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="service-copy">
+              <h3>Sistemas web a medida</h3>
+              <p>Reúne tareas y datos en un solo sistema diseñado para tu equipo.</p>
+              <div class="service-links">
+                <a href="/?servicio=software#contacto">Consultar desarrollo <span aria-hidden="true">↗</span></a>
+                <a id="labs-software" data-lab-entry href="/labs.html?origen=soluciones&amp;desde=software#software">Gestionar solicitudes <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal" id="servicio-alojamiento" data-spotlight>
+            <div class="service-visual" aria-hidden="true">
+              <img src="assets/images/orbital-infraestructura-mobile.webp" width="640" height="752" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="service-copy">
+              <h3>Alojamiento de sistemas web (dominio + hosting)</h3>
+              <p>Publica tu sistema con dominio y alojamiento. Acordamos el soporte que necesita tu proyecto.</p>
+              <div class="service-links">
+                <a href="/?servicio=hosting#contacto">Consultar alojamiento <span aria-hidden="true">↗</span></a>
+                <a id="labs-infraestructura" data-lab-entry href="/labs.html?origen=soluciones&amp;desde=infraestructura#infraestructura">Simular carga <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal" id="servicio-colegios" data-spotlight>
+            <div class="service-visual" aria-hidden="true">
+              <img src="assets/images/orbital-colegios-mobile.webp" width="640" height="752" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="service-copy">
+              <h3>Sistema web de incidencias para colegios</h3>
+              <p>Organiza reportes, responsables y estados de seguimiento en una bandeja para el equipo del colegio.</p>
+              <div class="service-links">
+                <a href="/?servicio=colegios#contacto">Consultar para mi colegio <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal" id="servicio-barrios" data-spotlight>
+            <div class="service-visual" aria-hidden="true">
+              <img src="assets/images/orbital-barrios-mobile.webp" width="640" height="752" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="service-copy">
+              <h3>Sistema web de incidencias para barrios</h3>
+              <p>Reúne reportes vecinales y facilita el seguimiento de las incidencias por parte de la administración del barrio.</p>
+              <p class="service-upcoming">Próximamente: videovigilancia</p>
+              <div class="service-links">
+                <a href="/?servicio=barrios#contacto">Consultar para mi barrio <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal" id="servicio-integracion" data-spotlight>
+            <div class="service-visual" aria-hidden="true">
+              <img src="assets/images/orbital-ventas-mobile.webp" width="640" height="752" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="service-copy">
+              <h3>Venta automatizada por redes sociales</h3>
+              <p>Organiza las conversaciones de venta, automatiza respuestas frecuentes y deriva los pedidos al equipo cuando requieran atención.</p>
+              <div class="service-links">
+                <a href="/?servicio=ventas#contacto">Consultar automatización <span aria-hidden="true">↗</span></a>
+                <a id="labs-automatizacion" data-lab-entry href="/labs.html?origen=soluciones&amp;desde=automatizacion#automatizacion">Ejecutar un flujo <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal" id="servicio-capacitacion" data-spotlight>
+            <div class="service-visual" aria-hidden="true">
+              <img src="assets/images/orbital-capacitacion-mobile.webp" width="640" height="752" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="service-copy">
+              <h3>Capacitación a empresas para mejorar el rendimiento apoyado por inteligencia artificial</h3>
+              <p>Identifica tareas que pueden beneficiarse de la IA y practica con ejemplos de trabajo, criterios de revisión y pautas para manejar la información.</p>
+              <div class="service-links">
+                <a href="/?servicio=capacitacion-ia#contacto">Consultar capacitación <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="carousel-bar service-carousel-bar">
+          <div class="carousel-dots" data-card-carousel-dots role="group" aria-label="Elegir grupo de servicios" hidden></div>
+          <div class="technology-controls service-controls" hidden>
+            <button type="button" aria-label="Servicios anteriores" aria-controls="service-track">←</button>
+            <button type="button" aria-label="Servicios siguientes" aria-controls="service-track">→</button>
+          </div>
+        </div>
+        <div class="universe-entry" id="servicio-diseno">
+          <div><h3>FFT Technology Labs</h3><p>Prueba la gestión de solicitudes, la distribución de carga, los flujos de trabajo y el diseño de interfaces.</p></div>
+          <div class="solution-experiences">
+            <a class="land-btn" id="labs-soluciones" data-lab-entry href="/labs.html?origen=soluciones">Abrir los laboratorios <span aria-hidden="true">↗</span></a>
+            <a id="labs-diseno" class="land-btn ghost" data-lab-entry href="/labs.html?origen=soluciones&amp;desde=diseno#diseno">Comparar interfaces <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="solution-universe"><a id="universo-soluciones" href="/experience.html?desde=%23soluciones" data-spatial-entry>Explorar nuestro universo <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+
+    <section id="infraestructura" class="land-section land-infra">
+      <div class="land-wrap infra-layout">
+        <div class="infra-copy reveal">
+          <p class="land-kicker">Infraestructura VPS</p>
+          <h2 class="land-title">Una base para <em>evolucionar.</em></h2>
+          <p class="land-lead">Planificamos cómo llevar tu aplicación a un entorno operativo, con recursos y responsabilidades definidos para el proyecto.</p>
+          <ul class="infra-list">
+            <li data-infra-plane="app"><div><strong>Puesta en línea</strong><span>Probamos los cambios antes de publicarlos.</span></div></li>
+            <li data-infra-plane="network"><div><strong>Dominios, HTTPS y entornos separados</strong><span>Un punto de acceso claro para cada aplicación.</span></div></li>
+            <li data-infra-plane="operations"><div><strong>Copias de seguridad y monitorización</strong><span>Frecuencia, retención y alertas según el plan.</span></div></li>
+            <li data-infra-plane="operations"><div><strong>Mantenimiento y crecimiento</strong><span>Acordamos el soporte y los ajustes que necesitará tu sistema.</span></div></li>
+          </ul>
+          <a class="land-btn ghost" href="#contacto" data-magnetic>Consultar infraestructura <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="infra-art reveal">
+          <div class="infra-art__bar" aria-hidden="true">
+            <span class="infra-art__stage" data-infra-stage>01 / 03 · Aplicación</span>
+            <span class="infra-art__tag">3 planos</span>
+          </div>
+          <svg viewBox="0 0 600 510" aria-hidden="true" data-scroll-progress>
+            <defs>
+              <radialGradient id="infra-glow"><stop class="infra-glow-stop"/><stop offset="1" stop-opacity="0"/></radialGradient>
+              <linearGradient id="infra-face" x2=".15" y2="1"><stop class="infra-metal-light"/><stop offset="1" class="infra-metal-dark"/></linearGradient>
+              <linearGradient id="infra-deck" x1="0" x2="1" y1=".9" y2=".25"><stop class="infra-deck-dark"/><stop offset="1" class="infra-metal-light"/></linearGradient>
+              <g id="infra-housing">
+                <path class="infra-face" d="m178 158 122 61 122-61v31l-122 61-122-61z"/>
+                <path class="infra-top" d="m178 158 122-61 122 61-122 61z"/>
+                <path class="infra-bevel" d="m181 161 119 60 119-60m-119 62v24m-117-69 105 53m-105-47 105 53m25-6 104-53m-104 59 104-53"/>
+                <path class="infra-vent" d="m200 177 53 26m-53-21 53 26m-46-26v5m8-1v5m8-1v5m8-1v5m8-1v5m8-1v5m79-3 33-16m-33 21 33-16"/>
+                <path class="infra-lights" d="m270 219 1 .5m7 3.5 1 .5m7 3.5 1 .5"/>
+              </g>
+            </defs>
+            <ellipse cx="300" cy="271" rx="265" ry="217" fill="url(#infra-glow)"/>
+            <path class="infra-grid" d="m300 118 260 130-260 130L40 248zM40 273l260 130 260-130M40 302l260 130 260-130m-520 29 260 130 260-130M92 222l260 130m-208-156 260 130m-208-156 260 130m-208-156 260 130M92 274l260-130m-208 156 260-130m-208 156 260-130m-208 156 260-130"/>
+            <path class="infra-flow" data-trace pathLength="1" d="m70 280 102 51 128-64 144 72 88-44M300 267V115"/>
+            <circle class="infra-node" cx="70" cy="280" r="5"/><circle class="infra-node" cx="532" cy="295" r="5"/><circle class="infra-node" cx="300" cy="115" r="5"/>
+            <g class="infra-stack">
+              <g class="infra-layer" data-plane="operations">
+                <use href="#infra-housing" y="98"/>
+                <path class="infra-trace" d="m226 256 74-37 74 37-74 37zm63-8 11-6 35 17-11 6m30 52 48-24"/>
+              </g>
+              <g class="infra-layer" data-plane="network">
+                <use href="#infra-housing" y="49"/>
+                <path class="infra-trace" d="m224 208 43-22 25 12 27-14 58 29m-111 16 26-13 27 13 47-23m-12 62 48-24"/>
+              </g>
+              <g class="infra-layer" data-plane="app">
+                <use href="#infra-housing"/>
+                <path class="infra-trace" d="m229 158 71-35 71 35-71 35zm28 0 43-22 43 22-43 22zm0 13 43 21 43-21v-13m-43 22v12m54 27 48-24"/>
+                <path class="infra-trace" d="m299 110 88 44-18 9m-74-37-64 32 26 13m41 30 7-4 24 12"/>
+              </g>
+            </g>
+            <g class="infra-labels"><text x="300" y="69" text-anchor="middle">Aplicación</text><text x="75" y="387">Entornos</text><text x="524" y="387" text-anchor="end">Operación</text></g>
+          </svg>
+          <figcaption>
+            <span class="infra-art__caption">Arquitectura conceptual</span>
+            <div class="infra-art__selector" role="group" aria-label="Destacar una capa de infraestructura" hidden>
+              <button type="button" data-infra-select="app" aria-pressed="false" aria-controls="infra-layer-detail">Aplicación</button>
+              <button type="button" data-infra-select="network" aria-pressed="false" aria-controls="infra-layer-detail">Red y seguridad</button>
+              <button type="button" data-infra-select="operations" aria-pressed="false" aria-controls="infra-layer-detail">Operación</button>
+            </div>
+            <div id="infra-layer-detail" aria-live="polite">
+              <span class="infra-detail infra-detail--default">Aplicación, entornos y operación.</span>
+              <span class="infra-detail" data-description="app">Servicios y aplicaciones desplegados en el entorno del proyecto.</span>
+              <span class="infra-detail" data-description="network">Dominios, HTTPS y separación de entornos según el alcance.</span>
+              <span class="infra-detail" data-description="operations">Copias, monitorización y mantenimiento conforme al plan acordado.</span>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="beneficios" class="land-section land-benefits">
+      <div class="land-wrap benefit-layout">
+        <header class="reveal"><p class="land-kicker">Beneficios</p><h2 class="land-title">Menos fricción.<br><em>Más capacidad.</em></h2><div class="benefit-orbits" aria-hidden="true" data-scroll-progress></div></header>
+        <dl class="benefits reveal" data-scroll-progress>
+          <div><dt>Crecer con orden</dt><dd>Una arquitectura que admite nuevas funcionalidades a medida que cambian tus necesidades.</dd></div>
+          <div><dt>Información clara</dt><dd>Datos y procesos accesibles desde herramientas diseñadas para quienes las usan.</dd></div>
+          <div><dt>Control técnico</dt><dd>Decisiones de despliegue, mantenimiento y seguridad documentadas.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="proceso" class="land-section land-process">
+      <div class="land-wrap">
+        <header class="section-intro reveal">
+          <div><p class="land-kicker">Proceso de trabajo</p><h2 class="land-title">De la pregunta <em>al producto.</em></h2></div>
+          <p class="land-lead">Cuatro etapas con objetivos y entregables acordados desde el inicio.</p>
+        </header>
+        <ol class="process-grid reveal" data-scroll-progress>
+          <li><h3>Descubrimiento</h3><p>Entender el problema, los usuarios y las prioridades.</p></li>
+          <li><h3>Diseño</h3><p>Prototipar la experiencia y definir la arquitectura.</p></li>
+          <li><h3>Construcción</h3><p>Implementar, validar y ajustar de forma iterativa.</p></li>
+          <li><h3>Despliegue</h3><p>Entregar, documentar y acordar la evolución.</p></li>
+        </ol>
+        <div class="process-foot">
+          <button id="open-tour" class="land-btn ghost" type="button" aria-haspopup="dialog" data-magnetic>Explorar el mapa del proceso <span aria-hidden="true">↗</span></button>
+          <span class="process-foot__note">Vista interactiva · 4 etapas</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="confianza" class="land-section land-portfolio" aria-labelledby="portfolio-title">
+      <div class="land-wrap" id="portafolio">
+        <header class="section-intro reveal">
+          <div><p class="land-kicker">Portafolio</p><h2 class="land-title" id="portfolio-title">Proyectos que <em>puedes probar.</em></h2></div>
+          <p class="land-lead">Explora herramientas propias de FFT y demostraciones interactivas de gestión y automatización.</p>
+        </header>
+        <div class="portfolio-grid">
+          <article class="portfolio-card">
+            <div class="portfolio-card__preview"><img src="assets/images/portfolio/studio.webp" width="800" height="450" loading="lazy" decoding="async" alt="Vista previa de una escena junto a las pistas del timeline de Banner Studio"></div>
+            <div class="portfolio-card__body">
+              <p class="portfolio-card__type">Herramienta interna · Dirección audiovisual</p>
+              <h3>Banner Studio</h3>
+              <p>Editor de portadas con composición por capas, encuadre por dispositivo y previsualización de escenas.</p>
+              <ul class="portfolio-card__capabilities"><li>Capas</li><li>Línea de tiempo</li><li>Encuadre por pantalla</li></ul>
+              <a href="#portada" class="portfolio-card__link">Ver el carrusel en acción <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <div class="portfolio-card__preview"><img src="assets/images/portfolio/universo.webp" width="800" height="450" loading="lazy" decoding="async" alt="Mapa tridimensional de las estaciones de la experiencia espacial"></div>
+            <div class="portfolio-card__body">
+              <p class="portfolio-card__type">Prototipo funcional · Experiencia digital</p>
+              <h3>Universo FFT</h3>
+              <p>Recorrido tridimensional con destinos enlazados por un mapa y transiciones de cámara.</p>
+              <ul class="portfolio-card__capabilities"><li>Mapa 3D</li><li>Navegación por teclado</li><li>Calidad adaptativa</li></ul>
+              <a id="universo-portafolio" data-spatial-entry href="/experience.html?desde=%23portafolio" class="portfolio-card__link">Recorrer el universo <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <div class="portfolio-card__preview"><img src="assets/images/portfolio/solicitudes.webp" width="800" height="450" loading="lazy" decoding="async" alt="Bandeja del laboratorio de software con registros ficticios y filtros de seguimiento"></div>
+            <div class="portfolio-card__body">
+              <p class="portfolio-card__type">Demo interactiva · Sistemas de gestión</p>
+              <h3>Bandeja de solicitudes</h3>
+              <p>Ejemplo de registro y seguimiento con datos ficticios. Permite crear, filtrar y actualizar solicitudes.</p>
+              <ul class="portfolio-card__capabilities"><li>Panel administrativo</li><li>Búsqueda</li><li>Estados</li></ul>
+              <a id="portfolio-software" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=software#software" class="portfolio-card__link">Probar bandeja de solicitudes <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <div class="portfolio-card__preview"><img src="assets/images/portfolio/flujo.webp" width="800" height="450" loading="lazy" decoding="async" alt="Diagrama de etapas y registro de eventos del laboratorio de automatización"></div>
+            <div class="portfolio-card__body">
+              <p class="portfolio-card__type">Demo interactiva · Automatización</p>
+              <h3>Flujo de aprobación</h3>
+              <p>Simulación del recorrido de una solicitud, con aprobación humana, errores recuperables y registro de eventos.</p>
+              <ul class="portfolio-card__capabilities"><li>Validación</li><li>Reglas de decisión</li><li>Reintentos</li></ul>
+              <a id="portfolio-flujo" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=automatizacion#automatizacion" class="portfolio-card__link">Ejecutar el flujo <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <div class="portfolio-card__preview"><img src="assets/images/portfolio/infraestructura.webp" width="800" height="450" loading="lazy" decoding="async" alt="Simulador con servidores y controles de demanda"></div>
+            <div class="portfolio-card__body">
+              <p class="portfolio-card__type">Demo interactiva · Infraestructura</p>
+              <h3>Simulador de capacidad</h3>
+              <p>Ajusta la demanda y observa cómo se reparten las solicitudes cuando uno de los servidores simulados deja de responder.</p>
+              <ul class="portfolio-card__capabilities"><li>Distribución de solicitudes</li><li>Capacidad</li><li>Recuperación</li></ul>
+              <a id="portfolio-infra" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=infraestructura#infraestructura" class="portfolio-card__link">Simular demanda <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <div class="portfolio-card__preview"><img src="assets/images/portfolio/diseno.webp" width="800" height="450" loading="lazy" decoding="async" alt="Comparador del prototipo de diseño en el laboratorio"></div>
+            <div class="portfolio-card__body">
+              <p class="portfolio-card__type">Demo interactiva · Diseño digital</p>
+              <h3>De boceto a interfaz</h3>
+              <p>Explora cómo una misma pantalla cambia al aplicar color, tipografía y distintos tamaños de dispositivo.</p>
+              <ul class="portfolio-card__capabilities"><li>Diseño adaptable</li><li>Comparación visual</li></ul>
+              <a id="portfolio-design" data-lab-entry href="/labs.html?origen=portafolio&amp;desde=diseno#diseno" class="portfolio-card__link">Comparar interfaces <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quienes-somos" class="land-section land-about" aria-labelledby="about-title">
+      <div class="about-light" aria-hidden="true" data-scroll-progress></div>
+      <div class="land-wrap about-grid">
+        <header class="reveal">
+          <p class="land-kicker">Quiénes somos</p>
+          <h2 class="land-title" id="about-title">Diseñamos sistemas<br><em>contigo.</em></h2>
+          <p class="land-lead">Somos Final Frontier Tech. Creamos sistemas web para la forma en que trabaja tu organización y te acompañamos desde la primera conversación hasta la puesta en marcha.</p>
+          <p class="about-mission">Buscamos que tu equipo pueda usar, mantener y mejorar la herramienta con el tiempo.</p>
+        </header>
+        <div class="team-showcase reveal">
+          <h3 id="team-title">Equipo de trabajo</h3>
+          <div class="team-grid" data-team aria-labelledby="team-title"></div>
+          <noscript><p>Los perfiles del equipo están por confirmar.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas" class="land-section land-faq">
+      <div class="land-wrap faq-layout">
+        <header class="reveal"><p class="land-kicker">Preguntas frecuentes</p><h2 class="land-title">Antes de <em>empezar.</em></h2></header>
+        <div class="faq-list reveal">
+          <details><summary>¿Desarrollan sistemas desde cero?</summary><div class="faq-answer"><p>La propuesta incluye desarrollo a medida y evolución de sistemas existentes, previa revisión técnica y definición de alcance.</p></div></details>
+          <details><summary>¿Puedo contratar solo dominio y hosting?</summary><div class="faq-answer"><p>Sí. Podemos revisar el alojamiento de un sistema existente o incluirlo en un proyecto de desarrollo. El entorno, el soporte y el presupuesto dependen del alcance acordado.</p></div></details>
+          <details><summary>¿Cuánto cuesta un proyecto?</summary><div class="faq-answer"><p>El presupuesto depende de los requisitos, complejidad, integraciones y mantenimiento. Primero se realiza una evaluación del alcance.</p></div></details>
+          <details><summary>¿Qué ocurre después de la entrega?</summary><div class="faq-answer"><p>Se acuerdan las condiciones de soporte, mantenimiento y evolución antes de contratar el servicio.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="land-section land-contact">
+      <span class="chapter-light-panel" aria-hidden="true"></span>
+      <div class="land-wrap contact-layout">
+        <header class="reveal">
+          <p class="land-kicker">Tu próximo proyecto</p>
+          <h2 class="land-title">¿Qué quieres <em>construir?</em></h2>
+          <p class="land-lead">Cuéntanos tu idea, qué necesitas resolver y en qué punto estás.</p>
+          <ul class="contact-cues" aria-label="Condiciones del canal">
+            <li>Alcance acordado antes de iniciar</li>
+            <li>Preparación local sin envío automático</li>
+          </ul>
+          <p class="land-note" id="contact-note">Puedes preparar y copiar tu consulta. El correo oficial está por confirmar.</p>
+          <dl class="contact-details" aria-label="Datos de contacto">
+            <div><dt>Correo</dt><dd data-contact-email>contacto@ejemplo.invalid · Ejemplo</dd></div>
+            <div><dt>WhatsApp</dt><dd data-contact-whatsapp>Por confirmar</dd></div>
+            <div><dt>Horario</dt><dd data-contact-hours>Lun.–vie., 09:00–17:00 · Ejemplo</dd></div>
+          </dl>
+          <aside class="contact-social" id="canales-sociales" tabindex="-1" aria-labelledby="contact-social-title">
+            <h3 id="contact-social-title">Canales sociales</h3>
+            <ul class="social-links" data-social-channels aria-label="Canales sociales de FFT"></ul>
+            <p data-social-status role="status">Perfiles oficiales por anunciar.</p>
+          </aside>
+        </header>
+        <form id="contact-form" class="land-form reveal" data-spotlight>
+          <div class="form-row">
+            <label>Nombre<input name="nombre" autocomplete="name" maxlength="100" required></label>
+            <label>Correo<input name="correo" type="email" autocomplete="email" maxlength="150" required></label>
+          </div>
+          <label>¿Qué necesitas?<select name="servicio">
+            <option value="software">Sistemas web a medida</option>
+            <option value="hosting">Dominio y hosting</option>
+            <option value="colegios">Incidencias para colegios</option>
+            <option value="barrios">Incidencias para barrios</option>
+            <option value="ventas">Venta automatizada en redes</option>
+            <option value="capacitacion-ia">Capacitación empresarial en IA</option>
+            <option value="otro">Otro proyecto</option>
+          </select></label>
+          <label>Cuéntanos tu idea<textarea name="mensaje" maxlength="2000" required></textarea></label>
+          <button class="land-btn" type="submit" data-magnetic>Preparar consulta <span aria-hidden="true">↗</span></button>
+          <small>El formulario prepara el texto localmente.</small>
+          <div id="contact-result" hidden>
+            <pre id="contact-text"></pre>
+            <div class="land-actions">
+              <button class="land-btn ghost" type="button" id="copy-contact">Copiar consulta</button>
+              <a class="land-btn" id="send-contact" hidden>Abrir correo</a>
+            </div>
+          </div>
+          <p role="status" id="contact-status"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <footer class="land-footer">
+    <div class="land-wrap footer-grid">
+      <div class="footer-brand">
+        <a class="identity" href="#portada">
+          <span class="identity__mark brand-mark" data-brand-mark aria-hidden="true"><img src="assets/images/fft-orbita.webp" width="264" height="132" alt="" decoding="async"></span>
+          <span class="footer-brand__name">
+            <strong data-brand-name>Final Frontier Tech</strong>
+            <small>Soluciones tecnológicas</small>
+          </span>
+        </a>
+        <p class="footer-statement">Desarrollo web, alojamiento, gestión de incidencias, automatización comercial y capacitación empresarial en IA.</p>
+        <ul class="social-links" data-social-channels aria-label="Canales sociales de FFT en el pie de página"></ul>
+      </div>
+      <nav class="footer-nav" aria-label="Recorrido de la página">
+        <span class="footer-heading">Recorrido</span>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#infraestructura">Infraestructura</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#quienes-somos">Quiénes somos</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <div class="footer-tools">
+        <span class="footer-heading">Herramientas locales</span>
+        <a href="admin.html" data-local-admin>Banner Studio <span aria-hidden="true">↗</span></a>
+        <a href="brand.html" data-local-admin>Identidad <span aria-hidden="true">↗</span></a>
+        <a class="footer-top" href="#portada">Volver a la portada <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <div class="land-wrap footer-base">
+      <small>Final Frontier Tech · Vista de presentación local</small>
+    </div>
+  </footer>
+
+  <dialog id="tour" class="tour-dialog" aria-labelledby="tour-title">
+    <div class="tour-head"><strong id="tour-title">Mapa del proceso</strong><button type="button" class="land-btn ghost" id="close-tour" autofocus>Cerrar <span aria-hidden="true">×</span></button></div>
+    <div class="tour-stage">
+      <div class="tour-board">
+        <button class="tour-node" type="button"><span>01 / Descubrimiento</span><strong>Entender el problema</strong><span class="tour-node__detail">Requisitos, objetivos y usuarios.</span></button>
+        <button class="tour-node" type="button"><span>02 / Diseño</span><strong>Definir la solución</strong><span class="tour-node__detail">Prototipos, arquitectura y alcance.</span></button>
+        <button class="tour-node" type="button"><span>03 / Construcción</span><strong>Convertir ideas en software</strong><span class="tour-node__detail">Desarrollo iterativo y validación.</span></button>
+        <button class="tour-node" type="button"><span>04 / Despliegue</span><strong>Operar y evolucionar</strong><span class="tour-node__detail">Despliegue y mantenimiento acordado.</span></button>
+        <svg class="tour-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M21 25h58v50H21z"/></svg>
+      </div>
+    </div>
+    <div class="tour-foot">
+      <span class="tour-status" id="tour-status" aria-live="polite">Vista general</span>
+      <div><button type="button" class="land-btn ghost" id="tour-back">← Anterior</button><button type="button" class="land-btn ghost" id="tour-map">Mapa</button><button type="button" class="land-btn" id="tour-next">Siguiente →</button></div>
+    </div>
+  </dialog>
+  <template id="slide-template">
+    <section class="slide" hidden inert>
+      <div class="slide__content">
+        <p class="slide__subtitle" data-enter></p>
+        <h1 class="slide__title" data-enter></h1>
+        <p class="slide__description" data-enter></p>
+        <div class="slide__action" data-enter>
+          <div class="slide__buttons"></div>
+          <p class="slide__feedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="backdrop-template">
+    <div class="backdrop">
+      <div class="backdrop__scene">
+        <div class="backdrop__fallback">
+          <div class="backdrop__grid"></div>
+          <div class="backdrop__art">
+            <span class="backdrop__orbit"></span>
+            <span class="backdrop__orbit backdrop__orbit--inner"></span>
+            <span class="backdrop__plane"></span>
+          </div>
+        </div>
+      </div>
+      <div class="backdrop__shade"></div>
+    </div>
+  </template>
+</body>
+</html>

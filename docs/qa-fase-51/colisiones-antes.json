@@ -1,0 +1,202 @@
+[
+  {
+    "w": 1440,
+    "id": "problema",
+    "chapter": "02 · El desafío",
+    "chapterOverlap": 76.3,
+    "nameOverlap": 0,
+    "scrollY": 972
+  },
+  {
+    "w": 1440,
+    "id": "soluciones",
+    "chapter": "03 · Soluciones",
+    "chapterOverlap": 76.3,
+    "nameOverlap": 0,
+    "scrollY": 1830
+  },
+  {
+    "w": 1440,
+    "id": "infraestructura",
+    "chapter": "04 · Infraestructura",
+    "chapterOverlap": 471.4,
+    "nameOverlap": 0,
+    "scrollY": 3415
+  },
+  {
+    "w": 1440,
+    "id": "beneficios",
+    "chapter": "05 · Beneficios",
+    "chapterOverlap": 76.3,
+    "nameOverlap": 0,
+    "scrollY": 4462
+  },
+  {
+    "w": 1440,
+    "id": "contacto",
+    "chapter": "09 · Contacto",
+    "chapterOverlap": 0,
+    "nameOverlap": 0,
+    "scrollY": 7262
+  },
+  {
+    "w": 1366,
+    "id": "problema",
+    "chapter": "02 · El desafío",
+    "chapterOverlap": 408.7,
+    "nameOverlap": 0,
+    "scrollY": 972
+  },
+  {
+    "w": 1366,
+    "id": "soluciones",
+    "chapter": "03 · Soluciones",
+    "chapterOverlap": 408.7,
+    "nameOverlap": 0,
+    "scrollY": 1801
+  },
+  {
+    "w": 1366,
+    "id": "infraestructura",
+    "chapter": "04 · Infraestructura",
+    "chapterOverlap": 762.5,
+    "nameOverlap": 0,
+    "scrollY": 3349
+  },
+  {
+    "w": 1366,
+    "id": "beneficios",
+    "chapter": "05 · Beneficios",
+    "chapterOverlap": 408.7,
+    "nameOverlap": 0,
+    "scrollY": 4375
+  },
+  {
+    "w": 1366,
+    "id": "contacto",
+    "chapter": "09 · Contacto",
+    "chapterOverlap": 250.7,
+    "nameOverlap": 0,
+    "scrollY": 7109
+  },
+  {
+    "w": 1280,
+    "id": "problema",
+    "chapter": "02 · El desafío",
+    "chapterOverlap": 762.5,
+    "nameOverlap": 0,
+    "scrollY": 972
+  },
+  {
+    "w": 1280,
+    "id": "soluciones",
+    "chapter": "03 · Soluciones",
+    "chapterOverlap": 762.5,
+    "nameOverlap": 0,
+    "scrollY": 1763
+  },
+  {
+    "w": 1280,
+    "id": "infraestructura",
+    "chapter": "04 · Infraestructura",
+    "chapterOverlap": 762.5,
+    "nameOverlap": 0,
+    "scrollY": 3242
+  },
+  {
+    "w": 1280,
+    "id": "beneficios",
+    "chapter": "05 · Beneficios",
+    "chapterOverlap": 762.5,
+    "nameOverlap": 0,
+    "scrollY": 4238
+  },
+  {
+    "w": 1280,
+    "id": "contacto",
+    "chapter": "09 · Contacto",
+    "chapterOverlap": 619.1,
+    "nameOverlap": 0,
+    "scrollY": 6885
+  },
+  {
+    "w": 1100,
+    "id": "problema",
+    "chapter": "02 · El desafío",
+    "chapterOverlap": 0,
+    "nameOverlap": 0,
+    "scrollY": 970
+  },
+  {
+    "w": 1100,
+    "id": "soluciones",
+    "chapter": "03 · Soluciones",
+    "chapterOverlap": 0,
+    "nameOverlap": 0,
+    "scrollY": 1681
+  },
+  {
+    "w": 1100,
+    "id": "infraestructura",
+    "chapter": "04 · Infraestructura",
+    "chapterOverlap": 111.8,
+    "nameOverlap": 141.2,
+    "scrollY": 3036
+  },
+  {
+    "w": 1100,
+    "id": "beneficios",
+    "chapter": "05 · Beneficios",
+    "chapterOverlap": 0,
+    "nameOverlap": 0,
+    "scrollY": 3991
+  },
+  {
+    "w": 1100,
+    "id": "contacto",
+    "chapter": "09 · Contacto",
+    "chapterOverlap": 0,
+    "nameOverlap": 0,
+    "scrollY": 6453
+  },
+  {
+    "w": 1024,
+    "id": "problema",
+    "chapter": "02 · El desafío",
+    "chapterOverlap": 44.3,
+    "nameOverlap": 141.9,
+    "scrollY": 969
+  },
+  {
+    "w": 1024,
+    "id": "soluciones",
+    "chapter": "03 · Soluciones",
+    "chapterOverlap": 45,
+    "nameOverlap": 141.9,
+    "scrollY": 1650
+  },
+  {
+    "w": 1024,
+    "id": "infraestructura",
+    "chapter": "04 · Infraestructura",
+    "chapterOverlap": 570.9,
+    "nameOverlap": 721.5,
+    "scrollY": 3014
+  },
+  {
+    "w": 1024,
+    "id": "beneficios",
+    "chapter": "05 · Beneficios",
+    "chapterOverlap": 45,
+    "nameOverlap": 141.9,
+    "scrollY": 3905
+  },
+  {
+    "w": 1024,
+    "id": "contacto",
+    "chapter": "09 · Contacto",
+    "chapterOverlap": 0,
+    "nameOverlap": 0,
+    "scrollY": 6216
+  }
+]

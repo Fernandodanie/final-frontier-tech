@@ -1,0 +1,63 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "sizes": [
+    {
+      "width": 1440,
+      "clashes": false,
+      "social": 3,
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "clashes": false,
+      "social": 3,
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "clashes": false,
+      "social": 3,
+      "overflow": 0
+    },
+    {
+      "width": 981,
+      "clashes": false,
+      "social": 3,
+      "overflow": 0
+    },
+    {
+      "width": 980,
+      "clashes": false,
+      "social": 0,
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "clashes": false,
+      "social": 0,
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "clashes": false,
+      "social": 0,
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "clashes": false,
+      "social": 0,
+      "overflow": 0
+    }
+  ],
+  "scenes": [
+    "software",
+    "hosting",
+    "colegios",
+    "barrios",
+    "ventas",
+    "capacitacion-ia"
+  ],
+  "errors": [],
+  "failed": []
+}

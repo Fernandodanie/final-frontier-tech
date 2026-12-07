@@ -1,0 +1,431 @@
+/* The chapter art starts in its complete, readable state. Motion only styles
+   the active neighbourhood and decorative layers. */
+.chapter-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chapter-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-highlight);
+  opacity: .68;
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  .chapter-progress span {
+    animation: reading-meter linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes reading-meter {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+[data-chapter] {
+  --chapter-phase: 1;
+  --chapter-remaining: 0;
+  --chapter-amplitude: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+:where(.landing[data-scroll-quality="high"], .landing[data-scroll-quality="balanced"]) :is([data-chapter-near][data-scroll-progress], [data-chapter-near] [data-scroll-progress], .service[data-chapter-near] .service-visual) {
+  --chapter-phase: var(--chapter-progress, 1);
+  --exhibit-phase: var(--exhibit-progress, 1);
+  --chapter-remaining: calc(1 - var(--chapter-phase));
+  --chapter-amplitude: var(--chapter-intensity, 0);
+}
+
+:where(.landing[data-scroll-quality="high"], .landing[data-scroll-quality="balanced"]) .cover[data-chapter-near] {
+  --hero-scroll-eased: calc(var(--cover-progress, 0) * var(--cover-progress, 0));
+  --hero-drift: calc(var(--hero-scroll-eased) * 42px);
+}
+
+:where(.landing[data-scroll-quality="high"], .landing[data-scroll-quality="balanced"]) .cover[data-chapter-near] .hero__stage {
+  transform: translateY(calc(var(--cover-progress, 0) * -1.2rem)) scale(calc(1 - var(--hero-scroll-eased) * .026));
+  transform-origin: 50% 70%;
+}
+
+:where(.landing[data-scroll-quality="high"], .landing[data-scroll-quality="balanced"]) .cover[data-chapter-near] .hero__backdrops {
+  opacity: calc(1 - var(--hero-scroll-eased) * .35);
+}
+
+.landing[data-scroll-quality="high"] .cover[data-chapter-near] .hero__backdrops {
+  translate: 0 calc(var(--hero-scroll-eased) * .9rem);
+}
+
+.cover-bridge {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: clamp(4rem, 16svh, 10rem);
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--land-surface), transparent 82%),
+    linear-gradient(90deg, transparent 11%, var(--land-halo) 70%, transparent 94%) bottom / 100% 1px no-repeat;
+  opacity: calc(.23 + var(--cover-progress, 0) * .65);
+}
+
+.land-strip[data-chapter]::after, .land-benefits::before, .land-infra::before, .land-contact::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.land-strip[data-chapter]::after {
+  inset: auto 0 0;
+  height: 1px;
+  transform: scaleX(var(--chapter-phase));
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--brand-highlight), transparent 74%);
+  opacity: .54;
+}
+
+[data-chapter-surface="ink"] { --chapter-surface: var(--brand-canvas); }
+[data-chapter-surface="graphite"] { --chapter-surface: var(--brand-canvas); }
+[data-chapter-surface="deep"] { --chapter-surface: var(--land-surface); }
+[data-chapter-surface="paper"] { --chapter-surface: var(--land-light); }
+.land-section[data-chapter-surface] { background-color: var(--chapter-surface); }
+
+.chapter-light-panel {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 auto auto;
+  width: 66%;
+  height: min(32rem, 75%);
+  background: radial-gradient(ellipse at 78% 40%, var(--land-halo), transparent 64%);
+  opacity: .34;
+}
+
+[data-chapter-entered][data-chapter-entry="light"] .chapter-light-panel { animation: chapter-light var(--chapter-duration) var(--chapter-curve) both; }
+@keyframes chapter-light { from { opacity: .08; } }
+
+.chapter-word { display: inline-block; }
+[data-chapter-entered] .land-title { animation: chapter-heading var(--chapter-duration) var(--chapter-curve) both; }
+[data-chapter-entered] .land-kicker {
+  animation: chapter-heading var(--chapter-duration) var(--chapter-curve) both;
+}
+[data-chapter-entered] .chapter-word {
+  animation: chapter-word var(--chapter-duration) var(--chapter-curve) both;
+  animation-delay: calc(var(--word-order, 0) * 30ms);
+}
+[data-chapter-entered][data-chapter-entry="mask"] .land-title {
+  animation-name: chapter-mask;
+}
+[data-chapter-entered][data-chapter-entry="depth"] .land-title,
+[data-chapter-entered][data-chapter-entry="layered"] .land-title {
+  animation-name: chapter-depth;
+}
+[data-chapter-entered][data-chapter-entry="focus"] .land-title,
+[data-chapter-entered][data-chapter-entry="minimal"] .land-title {
+  animation-name: chapter-focus;
+}
+
+@keyframes chapter-heading {
+  from {
+    opacity: .68;
+    transform: translate(calc(var(--chapter-x) * var(--chapter-intensity) * 1.2rem),
+      calc(var(--chapter-y) * var(--chapter-intensity) * .95rem));
+  }
+}
+
+@keyframes chapter-word {
+  from { transform: translateY(calc(var(--chapter-intensity) * .32em)); opacity: .7; }
+}
+
+@keyframes chapter-mask {
+  from { clip-path: inset(0 0 24%); transform: translateY(calc(var(--chapter-intensity) * .18em)); }
+  to { clip-path: inset(0 -5% -15%); }
+}
+
+@keyframes chapter-depth {
+  from { opacity: .7; transform: translateY(calc(var(--chapter-intensity) * .95rem)) scale(.975); }
+}
+
+@keyframes chapter-focus { from { opacity: .66; } }
+
+/* Misaligned documents settle into a connected circuit. */
+.problem-figure {
+  background:
+    linear-gradient(var(--land-line) 1px, transparent 1px) 50% 50% / 2.5rem 2.5rem,
+    linear-gradient(90deg, var(--land-line) 1px, transparent 1px) 50% 50% / 2.5rem 2.5rem,
+    var(--land-surface);
+  box-shadow: var(--land-shadow);
+}
+
+.problem-figure svg {
+  overflow: visible;
+  background: radial-gradient(ellipse at 52% 52%, var(--brand-canvas), transparent 72%);
+}
+
+.problem-figure .issue-unit {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform:
+    translate(calc(var(--chapter-remaining) * var(--chapter-amplitude) * var(--issue-x, 0px)),
+      calc(var(--chapter-remaining) * var(--chapter-amplitude) * var(--issue-y, 0px)))
+    rotate(calc(var(--chapter-remaining) * var(--chapter-amplitude) * var(--issue-angle, 0deg)));
+}
+.issue-unit text { fill: color-mix(in srgb, var(--brand-text) 86%, var(--land-muted)); font: 500 12px var(--mono); }
+
+.issue-unit:nth-of-type(1) { --issue-x: -15px; --issue-y: -22px; --issue-angle: -9deg; }
+.issue-unit:nth-of-type(2) { --issue-x: -24px; --issue-y: 16px; --issue-angle: 7deg; }
+.issue-unit:nth-of-type(3) { --issue-x: 21px; --issue-y: -14px; --issue-angle: 8deg; }
+.issue-unit:nth-of-type(4) { --issue-x: 17px; --issue-y: 10px; --issue-angle: -7deg; }
+
+.issue-disconnected { opacity: calc(.18 + var(--chapter-remaining) * .82); }
+.issue-connected {
+  stroke: var(--brand-highlight);
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--chapter-remaining);
+  opacity: calc(.24 + var(--chapter-phase) * .48);
+}
+
+.issue-junction {
+  fill: var(--land-surface);
+  stroke: var(--brand-highlight);
+  opacity: var(--chapter-phase);
+}
+
+.issue-disconnected .issue-break { fill: var(--land-surface); }
+
+/* Four concepts with their own composition and articulation. */
+.service .service-visual { min-width: 0; }
+
+
+/* VPS planes retain a stable native sticky layout on taller desktops. */
+.land-infra .infra-layout { align-items: start; gap: clamp(1.5rem, 4.5vw, 5.5rem); }
+.infra-list strong { display: block; color: var(--brand-text); font-size: 1rem; letter-spacing: -.02em; }
+.infra-list li span { display: block; margin-block-start: .25rem; font-size: var(--land-small); }
+.land-infra::before {
+  inset: 1rem 0 0 26%;
+  background: radial-gradient(ellipse at 67% 36%, var(--land-halo), transparent 59%);
+  opacity: .52;
+}
+
+.infra-art svg[data-scroll-progress] .infra-glow-stop {
+  stop-opacity: calc(.22 - var(--chapter-leave, 0) * .12);
+}
+
+.infra-art {
+  position: relative;
+  min-width: 0;
+  padding: clamp(.55rem, 2vw, 1.65rem);
+  border: var(--rule-width) solid var(--land-line);
+  border-radius: .85rem;
+  background:
+    linear-gradient(90deg, var(--land-line) 1px, transparent 1px) 50% 50% / 4.7rem 4.7rem,
+    var(--land-surface);
+  box-shadow: var(--land-shadow);
+}
+
+.infra-art__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding-block-end: .65rem;
+  margin-block-end: .35rem;
+  border-bottom: var(--rule-width) solid var(--land-line);
+  font: 600 .72rem/1.3 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.infra-art__stage { color: var(--brand-highlight); }
+.infra-art__tag { color: var(--land-muted); }
+
+.infra-art svg { overflow: visible; }
+.infra-art:is([data-infra-selected], [data-infra-active]) .infra-layer { opacity: .56; }
+.infra-art[data-infra-selected] .infra-layer { opacity: .44; }
+.infra-art[data-infra-active="app"]:not([data-infra-selected]) .infra-layer[data-plane="app"],
+.infra-art[data-infra-active="network"]:not([data-infra-selected]) .infra-layer[data-plane="network"],
+.infra-art[data-infra-active="operations"]:not([data-infra-selected]) .infra-layer[data-plane="operations"],
+.infra-art[data-infra-selected="app"] .infra-layer[data-plane="app"],
+.infra-art[data-infra-selected="network"] .infra-layer[data-plane="network"],
+.infra-art[data-infra-selected="operations"] .infra-layer[data-plane="operations"] {
+  opacity: 1;
+  stroke: var(--brand-highlight);
+}
+.infra-layer { transform-box: fill-box; transform-origin: center; transition: opacity var(--motion-fast), stroke var(--motion-fast); }
+.infra-layer[data-plane="app"] { --plane-offset: -18px; }
+.infra-layer[data-plane="network"] { --plane-offset: -2px; }
+.infra-layer[data-plane="operations"] { --plane-offset: 20px; }
+
+.infra-layer {
+  transform: translate(calc(var(--look-x, 0) * 6px),
+    calc(var(--look-y, 0) * 5px + var(--chapter-remaining) * var(--chapter-amplitude) * var(--plane-offset)));
+}
+
+.infra-flow[data-trace] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--chapter-remaining);
+}
+
+.infra-node { opacity: calc(.4 + var(--chapter-phase) * .6); }
+.infra-art figcaption { text-align: left; }
+.infra-art__selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+  padding-block: .65rem .8rem;
+}
+
+.infra-art__selector button {
+  min-height: 2.75rem;
+  padding: .45rem .7rem;
+  border: var(--rule-width) solid var(--land-line);
+  border-radius: var(--land-radius);
+  background: var(--land-raised);
+  color: var(--land-muted);
+  font: 600 .72rem/1.3 var(--mono);
+  text-align: left;
+}
+
+.infra-art__selector button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--brand-highlight);
+  color: var(--brand-text);
+}
+
+.infra-art__caption { display: block; }
+.infra-detail {
+  display: block;
+  min-height: 3lh;
+  padding-block-start: .45rem;
+  color: var(--land-muted);
+}
+
+.infra-art[data-infra-selected] .infra-detail--default,
+.infra-detail[data-description] { display: none; }
+
+.infra-art[data-infra-selected="app"] [data-description="app"],
+.infra-art[data-infra-selected="network"] [data-description="network"],
+.infra-art[data-infra-selected="operations"] [data-description="operations"] { display: block; }
+
+@media (min-width: 1025px) and (min-height: 691px) {
+
+  [data-chapter-sticky] .infra-art {
+    position: sticky;
+    inset-block-start: calc(var(--masthead-height, var(--hero-header-size)) + 1.5rem);
+    align-self: start;
+  }
+
+  [data-chapter-sticky] .infra-art svg {
+    max-block-size: min(45svh, 29rem, calc(100svh - var(--masthead-height, var(--hero-header-size)) - 15rem));
+  }
+
+  [data-chapter-sticky] .infra-copy .infra-list li { padding-block: 1.35rem; }
+
+  [data-chapter-sticky].land-benefits .benefit-layout { align-items: start; }
+  [data-chapter-sticky].land-benefits .benefit-layout header {
+    position: sticky;
+    inset-block-start: calc(var(--masthead-height, var(--hero-header-size)) + 2.5rem);
+  }
+  [data-chapter-sticky].land-benefits .benefits div { padding-block: 2.35rem; }
+
+  .land-faq .faq-layout header {
+    position: sticky;
+    inset-block-start: calc(var(--masthead-height, var(--hero-header-size)) + 2rem);
+  }
+}
+
+/* A paper interlude and a functional process line. */
+.land-benefits::before {
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--land-line-light);
+  transform-origin: left;
+  transform: scaleX(var(--chapter-phase));
+}
+
+.benefit-orbits {
+  transform: rotate(calc(-11deg + var(--chapter-remaining) * 13deg))
+    scale(calc(1 - .17 * var(--chapter-remaining)));
+}
+
+.benefits { position: relative; }
+.benefits::before {
+  position: absolute;
+  inset: 0 auto 0 -.8rem;
+  width: 1px;
+  transform: scaleY(var(--chapter-phase));
+  transform-origin: top;
+  background: var(--land-light-ink);
+  opacity: .36;
+  content: "";
+}
+
+.process-grid { position: relative; }
+.process-grid::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 1px;
+  transform: scaleX(var(--chapter-phase));
+  transform-origin: left;
+  background: var(--brand-highlight);
+  content: "";
+}
+
+.process-grid li::after {
+  z-index: 2;
+  background: color-mix(in srgb, var(--brand-highlight) calc(var(--chapter-phase) * 70%), var(--land-surface));
+}
+
+.land-contact .chapter-light-panel {
+  inset: 0 0 auto;
+  width: 100%;
+  height: min(38rem, 85%);
+  background: radial-gradient(ellipse 56% 52% at 24% 38%, color-mix(in srgb, var(--brand-highlight) 18%, transparent), transparent 68%);
+  opacity: .52;
+}
+
+.land-contact::after {
+  inset: auto 0 0;
+  height: 1px;
+  transform: scaleX(var(--chapter-phase));
+  background: linear-gradient(90deg, transparent, var(--brand-highlight), transparent);
+  opacity: .48;
+}
+
+@media (max-width: 1024px) {
+  .infra-layer {
+    transform: translateY(calc(var(--chapter-remaining) * var(--chapter-amplitude) * var(--plane-offset, 0px) * .55));
+  }
+}
+
+@media (max-width: 640px) {
+  :where(.landing[data-scroll-quality="high"], .landing[data-scroll-quality="balanced"]) .cover[data-chapter-near] .hero__stage {
+    transform: translateY(calc(var(--cover-progress, 0) * -.55rem));
+  }
+  .landing[data-scroll-quality="high"] .cover[data-chapter-near] .hero__backdrops { translate: none; }
+  .land-infra .infra-layout { gap: 1.5rem; }
+  .infra-art__selector button { flex: 1 1 auto; }
+  .process-grid::before {
+    inset: 0 auto 0 0;
+    width: 1px;
+    height: auto;
+    transform: scaleY(var(--chapter-phase));
+    transform-origin: top;
+  }
+}
+
+[data-quality-profile="lite"] :is(.technology-track li::before, .service::before, .land-form::before) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-chapter-entered] :is(.land-title, .land-kicker, .chapter-word, .chapter-light-panel) { animation: none; }
+  .infra-layer { transition: none; transform: none; }
+  .chapter-progress span { animation: none; }
+  :is(.technology-track li::before, .service::before, .land-form::before) { display: none; }
+}

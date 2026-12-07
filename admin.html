@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <meta name="description" content="Panel de administración y gestión dinámica de banners para Final Frontier Tech.">
+  <title data-brand-title="Banner Studio">Final Frontier Tech · Banner Studio</title>
+  <link rel="icon" type="image/webp" href="assets/images/fft-orbita.webp">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/brand.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/scene-studio.css">
+</head>
+<body class="admin-body">
+
+  <!-- Encabezado Institucional -->
+  <header class="admin-masthead">
+    <div class="admin-masthead__inner">
+      <div class="admin-brand">
+        <span class="admin-brand__mark brand-mark" data-brand-mark aria-hidden="true"><img src="assets/images/fft-orbita.webp" width="264" height="132" alt="" decoding="async"></span>
+        <div>
+          <div class="admin-brand__title" data-brand-name>Final Frontier Tech</div>
+          <div class="admin-brand__subtitle">Panel de Gestión Dinámica de Banners</div>
+        </div>
+      </div>
+
+      <div class="admin-actions-top">
+        <a class="btn-home" href="brand.html">Identidad y contacto</a>
+        <span class="admin-demo-badge" title="Entorno local con persistencia en IndexedDB">
+          Edición local · Sin autenticación
+        </span>
+        <a href="index.html" class="btn-home" id="btn-return-home" title="Regresar a la página principal">
+          <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Volver a la portada pública</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación Principal por Pestañas -->
+  <nav class="admin-tab-nav" aria-label="Secciones del panel de administración">
+    <div class="admin-tab-nav__inner" role="tablist">
+      <button type="button" class="tab-button is-active" id="tab-btn-banners" role="tab" aria-selected="true" aria-controls="panel-banners" data-tab="banners">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <span>Mis banners</span>
+        <span class="tab-count-badge" id="tab-count-banners">0</span>
+      </button>
+
+      <button type="button" class="tab-button" id="tab-btn-wizard" role="tab" aria-selected="false" aria-controls="panel-wizard" data-tab="wizard">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        <span id="tab-wizard-label">Crear banner</span>
+      </button>
+
+      <button type="button" class="tab-button" id="tab-btn-media" role="tab" aria-selected="false" aria-controls="panel-media" data-tab="media">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Biblioteca multimedia</span>
+        <span class="tab-count-badge" id="tab-count-media">3</span>
+      </button>
+
+      <button type="button" class="tab-button" id="tab-btn-settings" role="tab" aria-selected="false" aria-controls="panel-settings" data-tab="settings">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Configuración</span>
+      </button>
+      <button type="button" class="tab-button" id="tab-btn-converter" role="tab" aria-selected="false" aria-controls="panel-converter" data-tab="converter">
+        <span>Conversor de imágenes</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Contenedor Principal de Pestañas -->
+  <main class="admin-content">
+
+    <!-- ====================================================================
+         PESTAÑA 1: MIS BANNERS (Cuadrícula de Tarjetas Responsive)
+         ==================================================================== -->
+    <section class="tab-panel is-active" id="panel-banners" role="tabpanel" aria-labelledby="tab-btn-banners">
+
+      <!-- Barra superior de gestión y métricas -->
+      <div class="panel-hero-bar">
+        <div>
+          <h1 class="panel-heading">Mis Banners</h1>
+          <p class="panel-subheading">Organiza, activa, reordena y edita los banners publicados en la portada pública.</p>
+        </div>
+
+        <div class="panel-hero-actions">
+          <a class="btn-outline" href="/?cinematic=comercial" target="_blank" rel="noopener">Ver portada comercial ↗</a>
+          <button type="button" class="btn-primary" id="btn-quick-create">
+            <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>Nuevo banner</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="commercial-preset">
+        <div>
+          <h2>Catálogo comercial FFT</h2>
+          <p>Añade los banners comerciales que falten al final de la portada. Los banners existentes conservan sus ajustes.</p>
+        </div>
+        <button type="button" class="btn-outline" id="btn-add-commercial">Añadir banners faltantes</button>
+        <a class="btn-outline" href="/?cinematic=demo" target="_blank" rel="noopener">Ver escenas originales ↗</a>
+      </div>
+
+      <!-- Métricas y Resumen Rápido -->
+      <div class="metrics-strip">
+        <div class="metric-pill">
+          <span class="metric-pill__label">Total</span>
+          <strong class="metric-pill__val" id="metric-total">0</strong>
+        </div>
+        <div class="metric-pill metric-pill--active">
+          <span class="metric-pill__label">Activos</span>
+          <strong class="metric-pill__val" id="metric-active">0</strong>
+        </div>
+        <div class="metric-pill metric-pill--inactive">
+          <span class="metric-pill__label">Inactivos</span>
+          <strong class="metric-pill__val" id="metric-inactive">0</strong>
+        </div>
+        <div class="metric-pill-tip">
+          <span>Persistencia en el navegador (IndexedDB) · Cambios inmediatos en la portada</span>
+        </div>
+      </div>
+
+      <!-- Cuadrícula Responsive de Tarjetas (1, 2 o 3 columnas) -->
+      <div class="banners-grid" id="banners-grid" aria-label="Listado de banners">
+        <!-- Renderizado dinámico desde admin.js -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PESTAÑA 2: CREAR / EDITAR BANNER (Asistente de 5 Pasos)
+         ==================================================================== -->
+    <section class="tab-panel" id="panel-wizard" role="tabpanel" aria-labelledby="tab-btn-wizard" hidden>
+
+      <div class="wizard-container">
+
+        <!-- Encabezado del Asistente -->
+        <div class="wizard-header">
+          <div>
+            <span class="wizard-mode-pill" id="wizard-mode-badge">Nuevo banner</span>
+            <h2 class="wizard-title" id="wizard-main-title">Asistente de Creación de Banner</h2>
+            <p class="wizard-sub">Sigue los 5 pasos para configurar el contenido, imagen, botones y aspecto visual.</p>
+          </div>
+
+          <button type="button" class="btn-outline-sm" id="btn-discard-wizard">
+            <svg class="admin-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <span>Descartar cambios</span>
+          </button>
+        </div>
+
+        <!-- Barra de Progreso del Asistente (Stepper) -->
+        <nav class="stepper-nav" aria-label="Pasos de configuración">
+          <button type="button" class="step-indicator is-active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-title">Contenido</span>
+          </button>
+          <div class="step-line" aria-hidden="true"></div>
+
+          <button type="button" class="step-indicator" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-title">Fotografía</span>
+          </button>
+          <div class="step-line" aria-hidden="true"></div>
+
+          <button type="button" class="step-indicator" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-title">Botones</span>
+          </button>
+          <div class="step-line" aria-hidden="true"></div>
+
+          <button type="button" class="step-indicator" data-step="4">
+            <span class="step-num">4</span>
+            <span class="step-title">Apariencia</span>
+          </button>
+          <div class="step-line" aria-hidden="true"></div>
+
+          <button type="button" class="step-indicator" data-step="5">
+            <span class="step-num">5</span>
+            <span class="step-title">Editor visual</span>
+          </button>
+          <div class="step-line" aria-hidden="true"></div>
+
+          <button type="button" class="step-indicator" data-step="6">
+            <span class="step-num">6</span>
+            <span class="step-title">Revisión y publicación</span>
+          </button>
+        </nav>
+
+        <!-- Formularios por Paso -->
+        <form id="wizard-form" novalidate>
+          <input type="hidden" id="wizard-edit-id" value="">
+
+          <!-- PASO 1: Contenido -->
+          <div class="wizard-step-panel is-active" id="step-panel-1" data-step="1">
+            <div class="step-card">
+              <h3 class="step-heading">Paso 1 — Contenido y Mensaje</h3>
+              <p class="step-intro">Define el texto informativo que aparecerá en la portada.</p>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="step-category">Categoría o subtítulo *</label>
+                  <input type="text" id="step-category" class="input-text" placeholder="Ej: Orgullo universitario, Inserción laboral" required>
+                  <span class="input-hint">Aparece en letras mayúsculas con una barra horizontal antes del título.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="step-title-1">Primera línea del título *</label>
+                  <input type="text" id="step-title-1" class="input-text" placeholder="Ej: Tu historia, El talento, Haz visible" required>
+                  <span class="input-hint">Texto principal con tipografía de marca.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="step-title-2">Segunda línea opcional (Énfasis)</label>
+                  <input type="text" id="step-title-2" class="input-text" placeholder="Ej: apenas comienza., que conecta.">
+                  <span class="input-hint">Se mostrará en una línea secundaria con estilo cursivo en color rose suave.</span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="step-description">Descripción *</label>
+                  <textarea id="step-description" class="input-textarea" rows="3" placeholder="Redacta un mensaje conciso para empresas y equipos..." required></textarea>
+                  <span class="input-hint">Recomendado entre 90 y 160 caracteres para una lectura cómoda.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 2: Fotografía -->
+          <div class="wizard-step-panel" id="step-panel-2" data-step="2" hidden>
+            <div class="step-card">
+              <h3 class="step-heading">Paso 2 — Fotografía Principal</h3>
+              <p class="step-intro">Carga una sola imagen. El sistema optimiza automáticamente las versiones para escritorio y móvil sin requerir una segunda fotografía.</p>
+
+              <!-- Zona de Carga Única -->
+              <div class="image-uploader-box">
+                <div class="dropzone-area" id="single-dropzone">
+                  <input type="file" id="single-file-input" accept="image/png, image/jpeg, image/webp, image/svg+xml, .svg" hidden>
+                  <div class="dropzone-content" id="dropzone-prompt">
+                    <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <div class="dropzone-title">Arrastra una fotografía aquí o haz clic para seleccionarla</div>
+                    <p class="dropzone-sub">PNG, JPG y WebP se optimizan a WebP. Los SVG seguros se conservan como vectores.</p>
+                  </div>
+                </div>
+
+                <div class="uploader-alt-row">
+                  <span class="uploader-alt-text">o selecciona una imagen existente:</span>
+                  <button type="button" class="btn-outline-sm" id="btn-open-media-modal">
+                    <svg class="admin-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    <span>Elegir de la biblioteca multimedia</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Vista de Procesamiento y Encuadre -->
+              <div class="image-preview-card" id="image-processed-preview" hidden>
+                <div class="preview-media-header">
+                  <div class="preview-media-meta">
+                    <span class="preview-badge" id="preview-badge-status">WebP Optimizado</span>
+                    <strong class="preview-filename" id="preview-img-name">imagen.webp</strong>
+                  </div>
+                  <button type="button" class="btn-text-danger" id="btn-remove-selected-image">Cambiar imagen</button>
+                </div>
+
+                <div class="form-field" id="wizard-variant-selector-box" hidden style="margin-bottom: 1rem;">
+                  <label for="step-media-variant">Variante del paquete responsive para el carrusel</label>
+                  <select id="step-media-variant" class="input-select">
+                    <option value="auto" selected>Automático por dispositivo (Escritorio 1920 px + Tablet 1280 px + Móvil 1080 px)</option>
+                    <option value="desktop">Forzar WebP Escritorio</option>
+                    <option value="tablet">Forzar WebP Tablet</option>
+                    <option value="mobile">Forzar WebP Móvil</option>
+                    <option value="svg" hidden>SVG vectorial (Paquete anterior)</option>
+                  </select>
+                  <span class="input-hint" id="step-media-variant-hint">Selecciona automáticamente la versión WebP óptima según la pantalla mediante &lt;picture&gt; y srcset sin cargar todas simultáneamente.</span>
+                </div>
+
+                <div class="dual-device-preview triple-device-preview">
+                  <section class="device-spec-box" aria-label="Encuadre de escritorio">
+                    <span class="device-spec-title">Escritorio</span>
+                    <div class="device-thumb-wrap photo-frame image-edit-frame" data-device="desktop">
+                      <img alt="" id="preview-img-desktop-thumb">
+                    </div>
+                    <span class="device-spec-info" id="preview-desktop-info">—</span>
+                    <div data-framing-controls="desktop"></div>
+                  </section>
+
+                  <section class="device-spec-box" aria-label="Encuadre de tablet">
+                    <span class="device-spec-title">Tablet</span>
+                    <div class="device-thumb-wrap device-thumb-wrap--tablet photo-frame image-edit-frame" data-device="tablet">
+                      <img alt="" id="preview-img-tablet-thumb">
+                    </div>
+                    <span class="device-spec-info" id="preview-tablet-info">—</span>
+                    <div data-framing-controls="tablet"></div>
+                  </section>
+
+                  <section class="device-spec-box" aria-label="Encuadre móvil">
+                    <span class="device-spec-title">Móvil</span>
+                    <div class="device-thumb-wrap device-thumb-wrap--mobile photo-frame image-edit-frame" data-device="mobile">
+                      <img alt="" id="preview-img-mobile-thumb">
+                    </div>
+                    <span class="device-spec-info" id="preview-mobile-info">—</span>
+                    <div data-framing-controls="mobile"></div>
+                  </section>
+                </div>
+
+                <p class="input-hint">En pantalla completa y recorte personalizado, arrastra la foto dentro de las guías o usa los controles de posición.</p>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 3: Botones (Destinos Centralizados) -->
+          <div class="wizard-step-panel" id="step-panel-3" data-step="3" hidden>
+            <div class="step-card">
+              <h3 class="step-heading">Paso 3 — Botones del banner</h3>
+              <p class="step-intro">Configura cada acción por separado. Los destinos de la landing apuntan a secciones reales.</p>
+              <div class="button-config-card" data-action-slot="primary">
+                <h4>Botón principal</h4>
+              </div>
+              <label class="switch-control secondary-action-switch">
+                <input type="checkbox" id="step-enable-secondary" role="switch" aria-controls="secondary-action-editor">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+                <span class="switch-text">Habilitar segundo botón</span>
+              </label>
+              <div class="button-config-card" id="secondary-action-editor" data-action-slot="secondary" hidden>
+                <h4>Botón secundario</h4>
+              </div>
+              <p class="input-hint action-duplicate-warning" id="action-duplicate-warning" role="status" hidden>Ambos botones usan el mismo destino.</p>
+            </div>
+          </div>
+
+
+          <!-- PASO 4: Apariencia -->
+          <div class="wizard-step-panel" id="step-panel-4" data-step="4" hidden>
+            <div class="step-card">
+              <h3 class="step-heading">Paso 4 — Apariencia y Composición</h3>
+              <p class="step-intro">Personaliza la presentación visual básica y ajusta parámetros avanzados si lo requieres.</p>
+
+              <!-- Opciones Básicas -->
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <label for="step-visual-template">Plantilla visual predeterminada</label>
+                  <select id="step-visual-template" class="input-select">
+                    <option value="cinematic" selected>Cinematográfico — Acercamiento lento y entrada escalonada (Predeterminado horizontal)</option>
+                    <option value="panoramic">Panorámico — Movimiento lateral suave y entrada escalonada</option>
+                    <option value="institutional">Institucional — Movimiento discreto y composición elegante</option>
+                    <option value="poster">Cartel informativo — Imagen completa y máxima legibilidad</option>
+                    <option value="reveal">Revelación — Alejamiento progresivo y entrada escalonada</option>
+                    <option value="custom">Personalizado — Configuración manual</option>
+                  </select>
+                  <span class="input-hint" id="step-template-hint">Configura coherentemente la animación, intensidad del movimiento, overlay y composición recomendada.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="step-alignment">Alineación del contenido</label>
+                  <select id="step-alignment" class="input-select">
+                    <option value="left" selected>Izquierda (Recomendado)</option>
+                    <option value="center">Centro</option>
+                    <option value="right">Derecha</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="step-animation">Animación de entrada del contenido textual</label>
+                  <select id="step-animation" class="input-select">
+                    <option value="rise" selected>Rise (Elevación escalonada)</option>
+                    <option value="fade">Fade (Fundido suave escalonado)</option>
+                    <option value="slide">Slide (Deslizamiento lateral escalonado)</option>
+                  </select>
+                  <span class="input-hint">Aplica a categoría, título, descripción y botones.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="step-photo-motion">Animación ambiental de la imagen</label>
+                  <select id="step-photo-motion" class="input-select">
+                    <option value="zoom-in" selected>Zoom In (Acercamiento progresivo)</option>
+                    <option value="zoom-out">Zoom Out (Alejamiento progresivo)</option>
+                    <option value="pan">Pan (Movimiento horizontal suave)</option>
+                    <option value="diagonal">Diagonal (Movimiento angular)</option>
+                    <option value="drift">Drift (Flotación suave)</option>
+                    <option value="approach">Approach (Aproximación discreta)</option>
+                    <option value="none">Sin movimiento ambiental (Estático)</option>
+                  </select>
+                  <span class="input-hint" id="step-motion-compat-hint">Movimiento continuo de cámara sobre la fotografía durante la exposición del banner.</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="step-duration">Duración del banner en pantalla: <strong id="lbl-duration">10 s</strong></label>
+                  <input type="range" id="step-duration" min="4" max="25" value="10" class="input-range">
+                  <span class="input-hint">Tiempo de exposición automática antes del siguiente banner.</span>
+                </div>
+              </div>
+
+              <!-- Sección Plegable: Configuración Avanzada -->
+              <details class="advanced-accordion">
+                <summary class="advanced-summary">
+                  <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  <span>Configuración avanzada (overlay, degradados y efectos)</span>
+                </summary>
+
+                <div class="advanced-body">
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="step-overlay-opacity">Intensidad del overlay oscuro: <strong id="lbl-overlay-op">65%</strong></label>
+                      <input type="range" id="step-overlay-opacity" min="20" max="95" value="65" class="input-range">
+                      <span class="input-hint">Asegura un contraste nítido y legible para los textos sin oscurecer en exceso la fotografía.</span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="step-overlay-dir">Dirección del degradado</label>
+                      <select id="step-overlay-dir" class="input-select">
+                        <option value="to right" selected>Hacia la derecha (to right)</option>
+                        <option value="to left">Hacia la izquierda (to left)</option>
+                        <option value="to bottom">Hacia abajo (to bottom)</option>
+                        <option value="122deg">Diagonal institucional (122deg)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="step-theme">Tema de respaldo gráfico</label>
+                      <select id="step-theme" class="input-select">
+                        <option value="identity" selected>Identidad (tema base)</option>
+                        <option value="alumni">Ciruela (alternativo)</option>
+                        <option value="innovation">Innovación (Turquesa/Azul)</option>
+                        <option value="profiles">Perfiles (Rosa/Malva)</option>
+                        <option value="learning">Formación (Lavanda/Índigo)</option>
+                        <option value="community">Comunidad (Verde azulado/Chaco)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="step-order">Orden de aparición</label>
+                      <input type="number" id="step-order" class="input-text" min="1" max="99" value="1">
+                    </div>
+
+                    <div class="form-field">
+                      <label for="step-id">Identificador único</label>
+                      <input type="text" id="step-id" class="input-text" placeholder="Auto-generado">
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- FASE 7.5: Carga simplificada de Elementos Gráficos Adicionales en el Paso 4 -->
+              <div class="graphic-layers-section" id="graphic-layers-section">
+                <div class="graphic-layers-header">
+                  <div>
+                    <h4 class="graphic-layers-title">Elementos adicionales (Opcional)</h4>
+                    <p class="input-hint">Incorpora recursos de marca, logotipos, imágenes complementarias o códigos QR (PNG, WebP o SVG validado). Se asignan con posición inicial automática sin superponerse y podrás ajustarlos visualmente en el Paso 5.</p>
+                  </div>
+                  <div class="graphic-layers-add-actions">
+                    <label class="btn-outline-sm" style="cursor: pointer;">
+                      <input type="file" id="layer-file-input" accept="image/png, image/webp, image/svg+xml, .svg" hidden>
+                      <span>+ Subir elemento (PNG/WebP/SVG)</span>
+                    </label>
+                    <button type="button" class="btn-outline-sm" id="btn-add-layer-from-library">
+                      <span>+ Elegir de biblioteca</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="step4-layers-summary" id="step4-layers-summary" hidden>
+                  <div class="step4-layers-list" id="step4-layers-list" aria-label="Elementos incorporados al banner"></div>
+                  <div class="step4-layers-actions">
+                    <button type="button" class="btn-primary btn-sm" id="btn-go-visual-editor">
+                      <span>Posicionar en el Editor Visual (Paso 5)</span>
+                    </button>
+                    <button type="button" class="btn-outline-sm" id="btn-skip-to-step6">
+                      <span>Omitir editor e ir a Revisión (Paso 6)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 5: Editor Visual Interactivo (Estilo Canva / NetBeans / Eclipse) -->
+          <div class="wizard-step-panel" id="step-panel-5" data-step="5" hidden>
+            <div class="step-card visual-editor-card" id="visual-editor-card">
+              <div class="ve-header">
+                <div>
+                  <h3 class="step-heading">Paso 5 — Editor Visual Interactivo (Opcional)</h3>
+                  <p class="step-intro">El banner ya está ordenado. Selecciona, arrastra o redimensiona únicamente lo que necesites ajustar.</p>
+                </div>
+                <div class="ve-header-actions">
+                  <button type="button" class="btn-outline-sm" id="ve-btn-fullscreen" title="Alternar pantalla completa">
+                    <span>Pantalla completa</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Barra Superior de Herramientas del Editor Visual -->
+              <div class="ve-toolbar" role="toolbar" aria-label="Herramientas del editor visual">
+                <div class="ve-toolbar__group">
+                  <div class="segmented-pill" role="group" aria-label="Dispositivo en el editor">
+                    <button type="button" class="segmented-option is-selected" id="ve-device-desktop" data-ve-device="desktop">
+                      <span>Escritorio</span>
+                    </button>
+                    <button type="button" class="segmented-option" id="ve-device-tablet" data-ve-device="tablet">
+                      <span>Tablet</span>
+                    </button>
+                    <button type="button" class="segmented-option" id="ve-device-mobile" data-ve-device="mobile">
+                      <span>Móvil</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ve-toolbar__group">
+                  <button type="button" class="btn-outline-sm" id="ve-btn-undo" disabled title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
+                  <button type="button" class="btn-outline-sm" id="ve-btn-redo" disabled title="Rehacer (Ctrl+Y)">↷ Rehacer</button>
+                </div>
+
+                <div class="ve-toolbar__group ve-toolbar__toggles">
+                  <label class="ve-pill-toggle">
+                    <input type="checkbox" id="ve-toggle-snap">
+                    <span>Ajuste magnético</span>
+                  </label>
+                  <label class="ve-pill-toggle">
+                    <input type="checkbox" id="ve-toggle-guides">
+                    <span>Guías y zonas seguras</span>
+                  </label>
+                  <label class="ve-pill-toggle">
+                    <input type="checkbox" id="ve-toggle-grid">
+                    <span>Cuadrícula</span>
+                  </label>
+                  <label class="ve-pill-toggle">
+                    <input type="checkbox" id="ve-toggle-clean">
+                    <span>Vista limpia</span>
+                  </label>
+                </div>
+
+                <div class="ve-toolbar__group">
+                  <label class="btn-outline-sm" style="cursor: pointer;">
+                    <input type="file" id="ve-layer-file-input" accept="image/png, image/webp, image/svg+xml, .svg" hidden>
+                    <span>+ Subir</span>
+                  </label>
+                  <button type="button" class="btn-outline-sm" id="ve-btn-add-library">+ Biblioteca</button>
+                  <button type="button" class="btn-outline-sm" id="ve-btn-reset-all" title="Restablecer todos los elementos adicionales">Restablecer todo</button>
+                </div>
+              </div>
+
+
+              <!-- Espacio de Trabajo en 3 Columnas: Capas | Lienzo Central | Propiedades -->
+              <div class="ve-workbench" id="graphic-layers-workspace">
+                <!-- Columna Izquierda: Panel de Capas Estructurales y Decorativas -->
+                <aside class="ve-panel ve-layers-panel" aria-label="Jerarquía de capas">
+                  <div class="ve-panel__title">Capas del banner</div>
+
+                  <div class="ve-layer-group">
+                    <div class="ve-panel__subtitle">Estructura del banner (Texto y botones)</div>
+                    <div class="graphic-layers-list" id="structural-layers-list" role="listbox" aria-label="Capas de texto y botones"></div>
+                  </div>
+
+                  <div class="ve-layer-group" style="margin-top: 0.45rem;">
+                    <div class="ve-panel__subtitle">Elementos adicionales (Logos e imágenes)</div>
+                    <div class="graphic-layers-list" id="graphic-layers-list" role="listbox" aria-label="Elementos adicionales del banner"></div>
+                    <div class="ve-empty-layers-note" id="ve-empty-layers-note">
+                      Sin logotipos o imágenes extra. Puedes añadirlos con «+ Subir» o «+ Biblioteca».
+                    </div>
+                  </div>
+
+                  <div class="ve-protected-refs" aria-label="Componentes fijos del carrusel">
+                    <div class="ve-panel__subtitle">Fondo y marco fijos</div>
+                    <div class="ve-protected-item">🔒 Cabecera institucional</div>
+                    <div class="ve-protected-item">🔒 Controles del carrusel</div>
+                    <div class="ve-protected-item">🔒 Fotografía principal y overlay</div>
+                  </div>
+                </aside>
+
+                <!-- Columna Central: Lienzo Grande con el Banner Completo Editable -->
+                <div class="ve-canvas-column">
+                  <div class="ve-canvas-mount" id="ve-canvas-mount">
+                    <div class="preview-stage-container" id="wizard-preview-stage" data-mode="desktop">
+                      <div class="preview-stage-frame">
+                        <iframe src="preview.html" id="wizard-preview-iframe" class="preview-stage-iframe" title="Vista previa en tiempo real"></iframe>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="input-hint ve-canvas-hint">
+                    Haz clic sobre cualquier texto, botón o logotipo directamente en el banner para seleccionarlo y arrastrarlo, o usa las flechas del teclado.
+                  </p>
+                </div>
+
+                <!-- Columna Derecha: Inspector de Propiedades del Elemento Seleccionado -->
+                <aside class="ve-panel ve-inspector-panel" aria-label="Propiedades del elemento seleccionado">
+                  <div class="ve-panel__title">Propiedades de la capa</div>
+
+                  <div class="ve-no-selection" id="ve-no-selection">
+                    Selecciona un texto, botón o elemento gráfico en el lienzo o en el panel izquierdo para editar sus propiedades.
+                  </div>
+
+                  <div class="graphic-layer-inspector" id="graphic-layer-inspector" hidden>
+                    <div class="ve-inspector-header" id="ve-inspector-header">
+                      <img id="layer-inspector-thumb" class="ve-inspector-thumb" alt="" hidden>
+                      <div class="ve-inspector-header__meta">
+                        <span class="ve-inspector-kind-badge" id="layer-inspector-kind">Capa</span>
+                        <input type="text" id="layer-ctrl-name" class="input-text" aria-label="Nombre de la capa">
+                      </div>
+                    </div>
+
+                    <div class="form-field" style="margin-top: 0.65rem;">
+                      <label for="layer-ctrl-device">Dispositivo editado</label>
+                      <select id="layer-ctrl-device" class="input-select">
+                        <option value="desktop" selected>Escritorio (Base 16:9)</option>
+                        <option value="tablet">Tablet (≤ 1024 px)</option>
+                        <option value="mobile">Móvil (≤ 640 px)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field" id="layer-device-override-box" hidden style="margin-block: 0.55rem;">
+                      <label class="switch-control">
+                        <input type="checkbox" id="layer-ctrl-device-override">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                        <span class="switch-text">Posición y tamaño independiente en este dispositivo</span>
+                      </label>
+                    </div>
+
+                    <div class="ve-copy-device-bar" id="ve-copy-device-bar">
+                      <button type="button" class="btn-outline-sm" id="btn-layer-copy-to-tablet" title="Copiar posición y tamaño de Escritorio a Tablet">
+                        Copiar Escritorio → Tablet
+                      </button>
+                      <button type="button" class="btn-outline-sm" id="btn-layer-copy-to-mobile" title="Copiar posición y tamaño de Escritorio a Móvil">
+                        Copiar Escritorio → Móvil
+                      </button>
+                    </div>
+
+                    <div class="ve-sliders-stack" style="margin-top: 0.65rem;">
+                      <div class="form-field">
+                        <label for="layer-ctrl-x">Posición Horizontal (X): <strong id="lbl-layer-x">82%</strong></label>
+                        <input type="range" id="layer-ctrl-x" min="3" max="97" step="0.5" value="82" class="input-range">
+                      </div>
+                      <div class="form-field">
+                        <label for="layer-ctrl-y">Posición Vertical (Y): <strong id="lbl-layer-y">24%</strong></label>
+                        <input type="range" id="layer-ctrl-y" min="5" max="94" step="0.5" value="24" class="input-range">
+                      </div>
+                      <div class="form-field">
+                        <label for="layer-ctrl-width"><span id="lbl-layer-width-title">Tamaño (Ancho relativo)</span>: <strong id="lbl-layer-width">12%</strong></label>
+                        <input type="range" id="layer-ctrl-width" min="3" max="92" step="0.5" value="12" class="input-range">
+                      </div>
+                      <div class="form-field" id="field-layer-text-align" hidden>
+                        <label for="layer-ctrl-text-align" id="lbl-layer-align-title">Alineación del texto</label>
+                        <select id="layer-ctrl-text-align" class="input-select">
+                          <option value="left">Izquierda</option>
+                          <option value="center">Centro</option>
+                          <option value="right">Derecha</option>
+                        </select>
+                      </div>
+                      <div class="form-field" id="field-layer-btn-gap" hidden>
+                        <label for="layer-ctrl-btn-gap">Separación entre botones: <strong id="lbl-layer-btn-gap">0.7 rem</strong></label>
+                        <input type="range" id="layer-ctrl-btn-gap" min="0" max="3" step="0.1" value="0.7" class="input-range">
+                      </div>
+                      <div class="form-field">
+                        <label for="layer-ctrl-opacity">Opacidad: <strong id="lbl-layer-opacity">100%</strong></label>
+                        <input type="range" id="layer-ctrl-opacity" min="10" max="100" step="1" value="100" class="input-range">
+                      </div>
+                    </div>
+
+                    <div class="graphic-layer-inspector__actions">
+                      <button type="button" class="btn-outline-sm" id="btn-layer-center-h" title="Centrar horizontalmente (X = 50%)">Centrar X</button>
+                      <button type="button" class="btn-outline-sm" id="btn-layer-center-v" title="Centrar verticalmente (Y = 50%)">Centrar Y</button>
+                      <button type="button" class="btn-outline-sm" id="btn-layer-center" title="Centrar en ambos ejes">Centrar</button>
+                      <button type="button" class="btn-outline-sm" id="btn-layer-up">Subir capa</button>
+                      <button type="button" class="btn-outline-sm" id="btn-layer-down">Bajar capa</button>
+                      <button type="button" class="btn-outline-sm" id="btn-layer-toggle-vis">Ocultar</button>
+                      <button type="button" class="btn-outline-sm" id="btn-layer-reset">Restaurar posición</button>
+                      <button type="button" class="btn-outline-sm" id="btn-layer-duplicate">Duplicar</button>
+                      <button type="button" class="btn-text-danger" id="btn-layer-delete">Eliminar</button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+              <p class="graphic-layers-warning" id="graphic-layers-warning" role="status" hidden></p>
+              <details class="scene-studio" id="scene-studio">
+                <summary>Dirección cinematográfica</summary>
+                <div class="scene-studio__body"></div>
+              </details>
+            </div>
+          </div>
+
+          <!-- PASO 6: Revisión y Publicación (Vista Limpia Definitiva) -->
+          <div class="wizard-step-panel" id="step-panel-6" data-step="6" hidden>
+            <div class="step-card">
+              <div class="preview-step-header">
+                <div>
+                  <h3 class="step-heading">Paso 6 — Revisión y Publicación</h3>
+                  <p class="step-intro">Vista definitiva del banner tal como se publicará en la portada, sin marcos ni guías de edición. Comprueba escritorio, tablet y móvil y prueba la animación.</p>
+                </div>
+
+                <div class="preview-actions-bar">
+                  <div class="segmented-pill" role="group" aria-label="Dispositivo de revisión final">
+                    <button type="button" class="segmented-option is-selected" id="btn-device-desktop">
+                      <svg class="admin-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                      <span>Escritorio</span>
+                    </button>
+                    <button type="button" class="segmented-option" id="btn-device-tablet">
+                      <svg class="admin-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                      <span>Tablet</span>
+                    </button>
+                    <button type="button" class="segmented-option" id="btn-device-mobile">
+                      <svg class="admin-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                      <span>Móvil</span>
+                    </button>
+                  </div>
+
+                  <button type="button" class="btn-outline-sm" id="btn-test-anim">
+                    <svg class="admin-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>Probar animación</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Montaje de la Vista Previa Limpia en Paso 6 -->
+              <div class="step6-preview-mount" id="step6-preview-mount"></div>
+
+              <!-- Barra de Acciones Finales -->
+              <div class="wizard-publish-bar">
+                <button type="button" class="btn-outline" id="btn-prev-to-step4">
+                  <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                  <span>Volver al Editor Visual (Paso 5)</span>
+                </button>
+
+                <div class="publish-save-group">
+                  <button type="button" class="btn-secondary" id="btn-save-inactive">
+                    <span>Guardar como inactivo</span>
+                  </button>
+
+                  <button type="button" class="btn-primary" id="btn-save-and-publish">
+                    <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Guardar y publicar</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Barra de Navegación Inferior (Pasos 1 a 4) -->
+          <div class="wizard-step-footer" id="wizard-nav-footer">
+            <button type="button" class="btn-outline" id="btn-wizard-prev" disabled>
+              <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Paso anterior</span>
+            </button>
+
+            <button type="button" class="btn-primary" id="btn-wizard-next">
+              <span>Siguiente paso</span>
+              <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PESTAÑA 3: BIBLIOTECA MULTIMEDIA
+         ==================================================================== -->
+    <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-btn-media" hidden>
+
+      <div class="panel-hero-bar">
+        <div>
+          <h1 class="panel-heading">Biblioteca Multimedia</h1>
+          <p class="panel-subheading">Colección de imágenes optimizadas para portada. Las fotos en uso están protegidas contra eliminación accidental.</p>
+        </div>
+
+        <div class="panel-hero-actions">
+          <label class="btn-primary" style="cursor: pointer;">
+            <input type="file" id="media-library-upload-input" accept="image/png, image/jpeg, image/webp, image/svg+xml, .svg" hidden>
+            <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Subir nueva imagen</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Medios -->
+      <div class="media-library-grid" id="media-library-grid">
+        <!-- Generado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PESTAÑA 4: CONFIGURACIÓN GENERAL
+         ==================================================================== -->
+    <section class="tab-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-btn-settings" hidden>
+
+      <div class="panel-hero-bar">
+        <div>
+          <h1 class="panel-heading">Configuración General del Carrusel</h1>
+          <p class="panel-subheading">Parámetros predeterminados para la portada pública. Los banners individuales conservan sus propios ajustes específicos.</p>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <form id="global-settings-form">
+          <div class="form-grid">
+
+            <div class="form-field form-field--full">
+              <label class="switch-control">
+                <input type="checkbox" id="cfg-autoplay" checked>
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+                <span class="switch-text"><strong>Reproducción automática (Autoplay)</strong> — El carrusel avanza después de un periodo sin interacción. Respeta la preferencia de movimiento reducido.</span>
+              </label>
+            </div>
+
+            <div class="form-field">
+              <label for="cfg-interval">Duración predeterminada del banner: <strong id="lbl-cfg-interval">10 s</strong></label>
+              <input type="range" id="cfg-interval" min="4" max="25" value="10" class="input-range">
+              <span class="input-hint">Tiempo estándar en segundos para banners sin duración personalizada.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="cfg-fade-duration">Duración de la transición: <strong id="lbl-cfg-fade">1080 ms</strong></label>
+              <input type="range" id="cfg-fade-duration" min="400" max="2000" step="40" value="1080" class="input-range">
+              <span class="input-hint">Suavidad y tiempo de desvanecimiento entre banners contiguos.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="cfg-default-anim">Animación de entrada predeterminada</label>
+              <select id="cfg-default-anim" class="input-select">
+                <option value="rise" selected>Rise (Elevación escalonada)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="cfg-default-overlay">Intensidad predeterminada del overlay: <strong id="lbl-cfg-overlay">70%</strong></label>
+              <input type="range" id="cfg-default-overlay" min="30" max="95" value="70" class="input-range">
+              <span class="input-hint">Nivel de oscurecimiento de fondo para banners que no especifiquen opacidad.</span>
+            </div>
+
+          </div>
+
+          <div class="settings-footer">
+            <button type="submit" class="btn-primary" id="btn-save-settings">
+              <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Guardar configuración global</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </section>
+
+    <section class="tab-panel" id="panel-converter" role="tabpanel" aria-labelledby="tab-btn-converter" hidden>
+      <div class="panel-hero-bar">
+        <div>
+          <h1 class="panel-heading">Conversor de imágenes</h1>
+          <p class="panel-subheading">Convierte y compara imágenes en el navegador. VTracer genera los trazados de la opción SVG.</p>
+        </div>
+      </div>
+      <div class="settings-card image-converter">
+        <form id="converter-form">
+          <div class="form-grid">
+            <div class="form-field form-field--full image-converter__drop" id="converter-drop">
+              <label for="converter-file">Selecciona o arrastra una imagen</label>
+              <input type="file" id="converter-file" accept="image/*,.svg">
+            </div>
+            <div class="form-field">
+              <label for="converter-format">Formato de salida</label>
+              <select class="input-select" id="converter-format">
+                <option value="webp">WebP escritorio (máx. 1920 px)</option>
+                <option value="webp-tablet">WebP tablet (máx. 1280 px)</option>
+                <option value="webp-mobile">WebP móvil (máx. 1080 px)</option>
+                <option value="responsive">Paquete responsive completo (3 WebP)</option>
+                <option value="svg">SVG vectorial independiente</option>
+                <option value="png">PNG</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="converter-resolution">Resolución (lado mayor)</label>
+              <select class="input-select" id="converter-resolution" aria-describedby="converter-resolution-info">
+                <option value="original">Resolución original</option>
+                <option value="800">800 px</option>
+                <option value="1200">1200 px</option>
+                <option value="1600">1600 px</option>
+                <option value="1920">1920 px</option>
+                <option value="custom">Resolución personalizada</option>
+              </select>
+            </div>
+            <div class="form-field" id="converter-custom-size" hidden>
+              <label for="converter-size">Lado mayor personalizado (px)</label>
+              <input class="input-text" id="converter-size" type="number" min="1" max="2560" value="1200" required disabled aria-describedby="converter-resolution-info">
+            </div>
+            <div class="form-field" id="converter-desktop-quality-field">
+              <label for="converter-desktop-quality">Calidad WebP escritorio (%)</label>
+              <input class="input-text" id="converter-desktop-quality" type="number" min="40" max="100" value="88" required>
+            </div>
+            <div class="form-field" id="converter-tablet-quality-field" hidden>
+              <label for="converter-tablet-quality">Calidad WebP tablet (%)</label>
+              <input class="input-text" id="converter-tablet-quality" type="number" min="40" max="100" value="86" required>
+            </div>
+            <div class="form-field" id="converter-mobile-quality-field" hidden>
+              <label for="converter-mobile-quality">Calidad WebP móvil (%)</label>
+              <input class="input-text" id="converter-mobile-quality" type="number" min="40" max="100" value="85" required>
+            </div>
+            <p class="device-spec-info form-field--full" id="converter-resolution-info"></p>
+          </div>
+
+          <!-- FASE 7.4: Herramienta opcional de preparación visual antes de convertir -->
+          <details class="advanced-accordion" id="converter-prep-box" style="margin-top: 0.75rem;">
+            <summary class="advanced-summary">
+              <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              <span>Preparación visual de la imagen (Opcional — proporción, encuadre y relleno institucional/ambiental)</span>
+            </summary>
+            <div class="advanced-body">
+              <div class="form-field form-field--full" style="margin-bottom: 0.75rem;">
+                <label class="switch-control">
+                  <input type="checkbox" id="converter-prep-enable">
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                  <span class="switch-text"><strong>Aplicar preparación visual al convertir</strong> (el archivo original siempre se conserva intacto)</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="converter-prep-ratio">Proporción objetivo</label>
+                  <select id="converter-prep-ratio" class="input-select">
+                    <option value="original" selected>Conservar proporción original</option>
+                    <option value="16:9">16:9 (Panorámico / Escritorio)</option>
+                    <option value="4:3">4:3 (Clásico)</option>
+                    <option value="1:1">1:1 (Cuadrado)</option>
+                    <option value="4:5">4:5 (Vertical cartel)</option>
+                    <option value="9:16">9:16 (Vertical móvil)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="converter-prep-mode">Modo de ajuste de espacios</label>
+                  <select id="converter-prep-mode" class="input-select">
+                    <option value="crop" selected>Recortar de manera opcional</option>
+                    <option value="pad-institutional">Completar espacios con fondo de marca</option>
+                    <option value="pad-ambient">Completar espacios con fondo ambiental difuminado</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="converter-prep-device">Vista previa de dispositivo</label>
+                  <select id="converter-prep-device" class="input-select">
+                    <option value="desktop" selected>Escritorio</option>
+                    <option value="tablet">Tablet</option>
+                    <option value="mobile">Móvil</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="converter-prep-x">Horizontal (X): <output id="converter-prep-x-out">50%</output></label>
+                  <input type="range" id="converter-prep-x" min="0" max="100" value="50" class="input-range">
+                </div>
+                <div class="form-field">
+                  <label for="converter-prep-y">Vertical (Y): <output id="converter-prep-y-out">50%</output></label>
+                  <input type="range" id="converter-prep-y" min="0" max="100" value="50" class="input-range">
+                </div>
+                <div class="form-field">
+                  <label for="converter-prep-zoom">Zoom: <output id="converter-prep-zoom-out">100%</output></label>
+                  <input type="range" id="converter-prep-zoom" min="100" max="250" value="100" class="input-range">
+                </div>
+              </div>
+              <div class="photo-framing-controls__buttons" style="margin-top: 0.75rem;">
+                <button type="button" class="btn-outline-sm" id="converter-prep-center">Centrar la imagen</button>
+                <button type="button" class="btn-outline-sm" id="converter-prep-reset">Restablecer ajustes</button>
+              </div>
+              <div class="converter-prep-stage" id="converter-prep-stage" data-device="desktop">
+                <canvas id="converter-prep-canvas" hidden></canvas>
+              </div>
+              <p class="device-spec-info" id="converter-prep-info">Carga una imagen para previsualizar o ajustar su encuadre opcional.</p>
+            </div>
+          </details>
+          <fieldset class="image-converter__vector" id="converter-vector-options" hidden disabled>
+            <legend>Ajustes vectoriales</legend>
+            <div class="form-field">
+              <label for="converter-preset">Perfil de vectorización</label>
+              <select class="input-select" id="converter-preset" aria-describedby="converter-vector-warning">
+                <option value="logo">Logotipos e iconos</option>
+                <option value="illustration">Ilustraciones y gráficos</option>
+                <option value="poster">Carteles e imágenes con texto</option>
+                <option value="photo" selected>Máxima fidelidad fotográfica</option>
+              </select>
+            </div>
+            <p class="image-converter__warning" id="converter-vector-warning">Los trazados pueden deformar letras pequeñas y perder detalles de una fotografía. Compara el resultado ampliado antes de guardarlo.</p>
+            <p class="device-spec-info" id="converter-poster-hint" hidden>Bordes de píxel conserva mejor los detalles pequeños del cartel. Si genera demasiados trazados para guardarlo, puedes comparar con Polígonos.</p>
+            <details id="converter-advanced">
+              <summary>Parámetros del motor</summary>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="converter-mode">Contornos</label>
+                  <select class="input-select" id="converter-mode">
+                    <option value="spline">Curvas (spline)</option>
+                    <option value="polygon">Polígonos</option>
+                    <option value="pixel">Bordes de píxel</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="converter-color-precision">Precisión de color (bits por canal)</label>
+                  <input class="input-text" type="number" id="converter-color-precision" min="1" max="8" required>
+                </div>
+                <div class="form-field">
+                  <label for="converter-colors">Límite de colores (vacío para sin límite)</label>
+                  <input class="input-text" type="number" id="converter-colors" min="2" max="256" placeholder="Sin límite">
+                </div>
+                <div class="form-field">
+                  <label for="converter-speckle">Filtro de regiones pequeñas (px)</label>
+                  <input class="input-text" type="number" id="converter-speckle" min="0" max="32" required>
+                </div>
+                <div class="form-field">
+                  <label for="converter-layer">Diferencia entre capas de color</label>
+                  <input class="input-text" type="number" id="converter-layer" min="0" max="255" required>
+                </div>
+                <div class="form-field">
+                  <label for="converter-precision">Decimales de coordenadas</label>
+                  <input class="input-text" type="number" id="converter-precision" min="0" max="5" required>
+                </div>
+                <div class="form-field">
+                  <label for="converter-simplify">Simplificación de curvas (px)</label>
+                  <input class="input-text" type="number" id="converter-simplify" min="0" max="4" step="0.1" placeholder="Desactivada">
+                </div>
+              </div>
+            </details>
+          </fieldset>
+          <div class="image-converter__actions">
+            <button type="submit" class="btn-primary" id="converter-run" disabled>Convertir</button>
+            <button type="button" class="btn-outline-sm" id="converter-cancel" disabled>Cancelar</button>
+            <button type="button" class="btn-outline-sm" id="converter-download" disabled>Descargar resultado</button>
+            <button type="button" class="btn-outline-sm" id="converter-download-zip" hidden disabled>Descargar ZIP (3 archivos)</button>
+            <button type="button" class="btn-outline-sm" id="converter-save" disabled>Guardar en biblioteca</button>
+            <button type="button" class="btn-outline-sm" id="converter-use-banner" disabled>Usar en banner</button>
+          </div>
+          <p class="image-converter__status" id="converter-status" role="status"></p>
+          <progress class="image-converter__progress" id="converter-progress" aria-label="Progreso de vectorización" max="100" hidden></progress>
+          <div class="converter-results-grid" id="converter-results-grid" hidden aria-label="Archivos generados"></div>
+        </form>
+        <div class="image-converter__zoom form-field">
+          <label for="converter-zoom">Zoom sincronizado</label>
+          <select class="input-select" id="converter-zoom" aria-describedby="converter-zoom-hint" disabled>
+            <option value="fit">Ajustar</option>
+            <option value="1">100 %</option>
+            <option value="2">200 %</option>
+            <option value="4">400 %</option>
+          </select>
+          <p class="device-spec-info" id="converter-zoom-hint">Al 100 %, cada píxel del original ocupa un píxel CSS. Arrastra o desplaza cualquiera de las vistas para recorrer ambas.</p>
+        </div>
+        <div class="image-converter__compare">
+          <figure class="device-spec-box">
+            <figcaption>Original</figcaption>
+            <div class="image-converter__viewport" id="converter-original-view" tabindex="0" role="region" aria-label="Vista desplazable del original">
+              <div class="image-converter__surface"><img alt="Imagen original" id="converter-original-image" draggable="false" hidden></div>
+            </div>
+            <p class="device-spec-info" id="converter-original-info"></p>
+          </figure>
+          <figure class="device-spec-box">
+            <figcaption>Resultado</figcaption>
+            <div class="image-converter__viewport" id="converter-result-view" tabindex="0" role="region" aria-label="Vista desplazable del resultado">
+              <div class="image-converter__surface"><img alt="Imagen convertida" id="converter-result-image" draggable="false" hidden></div>
+            </div>
+            <p class="device-spec-info" id="converter-result-info"></p>
+          </figure>
+        </div>
+        <details class="image-converter__effective" id="converter-effective" hidden>
+          <summary>Parámetros usados en el resultado</summary>
+          <p id="converter-effective-info"></p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       MODALES ACCESIBLES
+       ==================================================================== -->
+
+  <!-- Modal Selector de Biblioteca Multimedia (Para Paso 2 del Asistente) -->
+  <div class="admin-modal-overlay" id="modal-media-picker" role="dialog" aria-modal="true" aria-labelledby="modal-media-title">
+    <div class="admin-modal admin-modal--wide">
+      <div class="admin-modal__header">
+        <h3 class="admin-modal__title" id="modal-media-title">Seleccionar Fotografía de la Biblioteca</h3>
+        <button type="button" class="btn-icon-close" id="btn-close-media-modal" aria-label="Cerrar selector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="admin-modal__body">
+        <div class="media-picker-grid" id="modal-media-grid">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación Eliminar Banner -->
+  <div class="admin-modal-overlay" id="modal-delete-banner" role="dialog" aria-modal="true" aria-labelledby="modal-del-title">
+    <div class="admin-modal">
+      <div class="admin-modal__header">
+        <h3 class="admin-modal__title" id="modal-del-title">Eliminar Banner</h3>
+        <button type="button" class="btn-icon-close" id="btn-close-del-modal" aria-label="Cerrar modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="admin-modal__body">
+        <p>¿Estás seguro de que deseas eliminar permanentemente el banner <strong id="delete-banner-name-label">«»</strong>?</p>
+        <p class="text-danger-note">Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="admin-modal__actions">
+        <button type="button" class="btn-outline-sm" id="btn-cancel-del-banner">Cancelar</button>
+        <button type="button" class="btn-danger" id="btn-confirm-del-banner">Eliminar definitivamente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Advertencia: Imagen en Uso -->
+  <div class="admin-modal-overlay" id="modal-media-in-use" role="dialog" aria-modal="true" aria-labelledby="modal-inuse-title">
+    <div class="admin-modal">
+      <div class="admin-modal__header">
+        <h3 class="admin-modal__title" id="modal-inuse-title">Imagen Protegida</h3>
+        <button type="button" class="btn-icon-close" id="btn-close-inuse-modal" aria-label="Cerrar modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="admin-modal__body">
+        <p id="modal-inuse-message">Esta fotografía no se puede eliminar porque está siendo utilizada por uno o más banners.</p>
+      </div>
+      <div class="admin-modal__actions">
+        <button type="button" class="btn-primary" id="btn-ack-inuse">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="svg-publication-dialog" id="svg-publication-dialog" aria-labelledby="svg-publication-title" aria-describedby="svg-publication-metrics">
+    <div class="admin-modal__header">
+      <h3 class="admin-modal__title" id="svg-publication-title">Opciones para publicar el SVG</h3>
+      <button type="button" class="btn-icon-close" id="svg-publication-close" aria-label="Cerrar opciones">×</button>
+    </div>
+    <div class="admin-modal__body">
+      <p>El SVG es seguro. Su peso y complejidad hacen que pueda tardar en mostrarse en el carrusel, especialmente en móviles.</p>
+      <p class="device-spec-info" id="svg-publication-metrics"></p>
+      <p id="svg-publication-status" role="status"></p>
+    </div>
+    <div class="admin-modal__actions svg-publication-actions">
+      <button type="button" class="btn-primary" id="svg-publication-webp">Crear WebP para el carrusel</button>
+      <button type="button" class="btn-outline-sm" id="svg-publication-optimize">Optimizar SVG</button>
+      <button type="button" class="btn-outline-sm" id="svg-publication-download">Descargar SVG original</button>
+      <button type="button" class="btn-outline-sm" id="svg-publication-download-optimized" hidden>Descargar SVG optimizado</button>
+    </div>
+  </dialog>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Script del Panel Administrativo -->
+  <template id="photo-framing-template">
+    <div class="photo-framing-controls">
+      <label class="form-field">
+        <span>Modo de adaptación</span>
+        <select class="input-select" data-framing="fit">
+          <option value="auto" selected>Automático</option>
+          <option value="cover">Pantalla completa</option>
+          <option value="contain">Imagen completa sin recortes</option>
+          <option value="custom">Recorte personalizado</option>
+        </select>
+      </label>
+      <div class="photo-framing-controls__sliders" data-framing="auto-panel" hidden>
+        <label class="form-field">
+          <span>Composición automática</span>
+          <select class="input-select" data-framing="layout">
+            <option value="auto">Según la proporción de la imagen</option>
+            <option value="separate">Separar imagen y texto</option>
+            <option value="integrated">Integrar imagen y texto</option>
+          </select>
+        </label>
+        <div class="photo-framing-controls__sliders" data-framing="separate-options" hidden>
+          <label class="form-field"><span>Margen de la imagen <output data-framing-output="margin"></output></span>
+            <input class="input-range" type="range" min="3" max="12" data-framing="margin">
+          </label>
+          <label class="form-field"><span>Intensidad de la imagen ambiental <output data-framing-output="ambient"></output></span>
+            <input class="input-range" type="range" min="0" max="65" data-framing="ambient">
+          </label>
+        </div>
+      </div>
+      <div class="photo-framing-controls__sliders" data-framing="pan">
+        <label class="form-field"><span>Horizontal <output data-framing-output="x"></output></span>
+          <input class="input-range" type="range" min="0" max="100" value="50" data-framing="x">
+        </label>
+        <label class="form-field"><span>Vertical <output data-framing-output="y"></output></span>
+          <input class="input-range" type="range" min="0" max="100" value="50" data-framing="y">
+        </label>
+        <label class="form-field" data-framing="zoom-field"><span>Zoom <output data-framing-output="zoom"></output></span>
+          <input class="input-range" type="range" min="100" max="250" step="5" value="100" data-framing="zoom">
+        </label>
+        <div class="photo-framing-controls__buttons">
+          <button class="btn-outline-sm" type="button" data-framing="center">Centrar</button>
+          <button class="btn-outline-sm" type="button" data-framing="reset">Restablecer</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="banner-action-template">
+    <div class="form-grid action-editor-fields">
+      <label class="form-field form-field--full">
+        <span>Destino</span>
+        <select class="input-select" data-action="destination"></select>
+        <span class="input-hint" data-action="hint"></span>
+      </label>
+      <div class="form-grid form-field--full" data-action="details" hidden>
+        <span class="action-pill-status" data-action="status"></span>
+        <label class="form-field form-field--full">
+          <span>Texto visible</span>
+          <input type="text" class="input-text" data-action="text">
+        </label>
+        <div class="form-grid form-field--full" data-action="custom" hidden>
+          <label class="form-field form-field--full">
+            <span>URL o ruta interna</span>
+            <input type="text" class="input-text" data-action="url" placeholder="/ruta o https://ejemplo.com">
+          </label>
+          <label class="form-field">
+            <span>Disponibilidad</span>
+            <select class="input-select" data-action="availability">
+              <option value="available">Disponible</option>
+              <option value="upcoming">Próximamente</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Apertura</span>
+            <select class="input-select" data-action="target">
+              <option value="_self">Misma pestaña</option>
+              <option value="_blank">Nueva pestaña</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </template>
+
+
+  <script type="module" src="js/admin.js"></script>
+<script type="module" src="js/brand.js"></script>
+</body>
+</html>

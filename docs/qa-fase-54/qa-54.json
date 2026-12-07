@@ -1,0 +1,176 @@
+{
+  "desktopFit": {
+    "1440x900": {
+      "sol": {
+        "scrollY": 1942,
+        "hash": "#soluciones",
+        "activeId": "solutions-title",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 177,
+        "clearance": 93
+      },
+      "solVisibleCount": 2,
+      "solControlsBottom": 677,
+      "solFitsScreen": true,
+      "cap": {
+        "scrollY": 800,
+        "hash": "#capacidades",
+        "activeId": "technology-title",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 141,
+        "clearance": 57
+      },
+      "capVisibleCount": 2,
+      "capBottom": 383,
+      "capFitsScreen": true,
+      "con": {
+        "scrollY": 9057,
+        "hash": "#contacto",
+        "activeId": "H2",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 204,
+        "clearance": 120
+      },
+      "conFormBottom": 626,
+      "procClearance": 181,
+      "portClearance": 51,
+      "aboutClearance": 182,
+      "realServicesCount": 6,
+      "duplicateIds": [],
+      "overflow": 0
+    },
+    "1366x768": {
+      "sol": {
+        "scrollY": 1778,
+        "hash": "#soluciones",
+        "activeId": "solutions-title",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 176,
+        "clearance": 92
+      },
+      "solVisibleCount": 2,
+      "solControlsBottom": 670,
+      "solFitsScreen": true,
+      "cap": {
+        "scrollY": 668,
+        "hash": "#capacidades",
+        "activeId": "technology-title",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 140,
+        "clearance": 56
+      },
+      "capVisibleCount": 2,
+      "capBottom": 380,
+      "capFitsScreen": true,
+      "con": {
+        "scrollY": 8665,
+        "hash": "#contacto",
+        "activeId": "H2",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 200,
+        "clearance": 116
+      },
+      "conFormBottom": 622,
+      "procClearance": 175,
+      "portClearance": 52,
+      "aboutClearance": 176,
+      "realServicesCount": 6,
+      "duplicateIds": [],
+      "overflow": 0
+    },
+    "1280x800": {
+      "sol": {
+        "scrollY": 1764,
+        "hash": "#soluciones",
+        "activeId": "solutions-title",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 173,
+        "clearance": 89
+      },
+      "solVisibleCount": 2,
+      "solControlsBottom": 653,
+      "solFitsScreen": true,
+      "cap": {
+        "scrollY": 700,
+        "hash": "#capacidades",
+        "activeId": "technology-title",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 139,
+        "clearance": 55
+      },
+      "capVisibleCount": 2,
+      "capBottom": 373,
+      "capFitsScreen": true,
+      "con": {
+        "scrollY": 8358,
+        "hash": "#contacto",
+        "activeId": "H2",
+        "headerBottom": 84,
+        "sectionTop": 100,
+        "titleTop": 196,
+        "clearance": 112
+      },
+      "conFormBottom": 618,
+      "procClearance": 167,
+      "portClearance": 52,
+      "aboutClearance": 168,
+      "realServicesCount": 6,
+      "duplicateIds": [],
+      "overflow": 0
+    }
+  },
+  "anchorClearance": {},
+  "carouselBehavior": {
+    "cloneCount": 2,
+    "realServicesWithClones": 6,
+    "initialLeft": 0,
+    "afterAutoLeft": 1301,
+    "afterHoverWaitLeft": 1301,
+    "group2Left": 2602,
+    "wrappedLeft": 0,
+    "backWrapLeft": 2602,
+    "dot0Left": 0,
+    "afterCardJumpLeft": 2602,
+    "dotCount": 3,
+    "formPrepared": true,
+    "reducedMotion": {
+      "clones": 0,
+      "leftBefore": 0,
+      "leftAfter": 0
+    }
+  },
+  "mobileChecks": {
+    "390x844": {
+      "capVisible": 1,
+      "capClearance": 39,
+      "solVisible": 1,
+      "solClearance": 75,
+      "conClearance": 90,
+      "overflow": 0
+    },
+    "320x740": {
+      "capVisible": 1,
+      "capClearance": 39,
+      "solVisible": 1,
+      "solClearance": 75,
+      "conClearance": 91,
+      "overflow": 0
+    }
+  },
+  "routes": {
+    "/admin.html": "Final Frontier Tech · Banner Studio",
+    "/labs.html": "Final Frontier Tech · Technology Labs",
+    "/experience.html": "Final Frontier Tech · Explorar nuestro universo",
+    "/brand.html": "Final Frontier Tech · Identidad y contacto"
+  },
+  "errors": [],
+  "failed": []
+}

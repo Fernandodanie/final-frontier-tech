@@ -1,0 +1,54 @@
+.brand-panel, .brand-panel * { box-sizing: border-box; }
+.brand-panel {
+  margin: 0;
+  padding: 0 clamp(1rem, 5vw, 4rem) 3rem;
+  background: var(--brand-canvas);
+  color: var(--brand-text);
+  font: 1rem/1.55 var(--sans);
+}
+.brand-panel__header, .brand-panel main { width: min(100%, 66rem); margin-inline: auto; }
+.brand-panel__header { min-height: 4.6rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; border-bottom: 1px solid var(--land-line); }
+.brand-panel__identity { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.brand-panel__identity [data-brand-name] { overflow-wrap: anywhere; }
+.brand-panel main { display: grid; grid-template-columns: minmax(13rem,.65fr) minmax(0,1fr); gap: clamp(1rem,5vw,4.4rem); padding-top: clamp(1.5rem,6vw,5rem); }
+.brand-panel h1 { margin: 0; font-size: clamp(2.35rem,5vw,4rem); font-weight: 560; line-height: 1.05; letter-spacing: -.045em; }
+.brand-panel p { color: var(--land-muted); }
+.brand-panel form { display: grid; gap: 1rem; padding: clamp(1rem,3vw,1.9rem); border: 1px solid var(--land-line); border-radius: .85rem; background: var(--land-surface); }
+.brand-panel label { display: grid; gap: .35rem; min-width: 0; font-size: .88rem; }
+.brand-panel :is(input, select, textarea) { width: 100%; min-width: 0; padding: .6rem; color: var(--brand-text); background: var(--brand-canvas); border: 1px solid var(--land-line); border-radius: .35rem; font: inherit; }
+.brand-panel textarea { resize: vertical; }
+.brand-panel input[type="color"] { height: 2.8rem; padding: .2rem; }
+.brand-panel__colors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.brand-panel__logo { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.brand-panel__logo label { flex-basis: 100%; }
+.brand-panel__logo img { display: block; width: 7rem; height: 3.5rem; object-fit: contain; background: var(--fft-paper); border-radius: .3rem; }
+.brand-panel a { color: var(--brand-highlight); text-underline-offset: .2em; }
+.brand-panel button { min-height: 2.75rem; padding: .4rem .7rem; color: var(--brand-text); background: var(--brand-canvas); border: 1px solid var(--land-line); border-radius: .35rem; font: inherit; cursor: pointer; }
+.brand-panel button[type="submit"] { background: var(--brand-accent); color: var(--brand-on-accent); border-color: var(--brand-accent); }
+.brand-panel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.brand-panel :focus-visible { outline: 2px solid var(--brand-highlight); outline-offset: 3px; }
+.brand-panel #message { margin: 0; font-size: .84rem; }
+.brand-panel #message:empty { display: none; }
+.brand-team {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(13rem, .65fr) minmax(0, 1fr);
+  gap: clamp(1rem, 5vw, 4.4rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--land-line);
+}
+.brand-team h2 { margin: 0; font-size: clamp(1.75rem, 3.3vw, 2.55rem); letter-spacing: -.035em; }
+.brand-team header button { margin-top: .65rem; }
+.brand-team #team-message { font-size: .85rem; }
+.brand-team form > fieldset { display: grid; gap: .9rem; margin: 0; padding: 0; min-width: 0; border: 0; }
+.brand-team form > fieldset > legend { padding: 0 0 .8rem; font-weight: 650; }
+.brand-team form > fieldset > button { justify-self: start; }
+.team-link-fields { display: grid; min-width: 0; gap: .65rem; border: 1px solid var(--land-line); border-radius: .45rem; }
+.brand-contact-links { display: grid; gap: .65rem; }
+.brand-team .team-check { display: flex; align-items: center; gap: .55rem; min-height: 2rem; }
+.brand-team input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--brand-accent); }
+.team-photo-edit { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.team-photo-edit label { flex-basis: 100%; }
+.team-photo-edit img { width: 6rem; height: 4rem; object-fit: cover; border-radius: .4rem; }
+.brand-panel button:disabled { opacity: .52; cursor: default; }
+@media (max-width: 700px) { .brand-panel main, .brand-team { grid-template-columns: minmax(0, 1fr); } }

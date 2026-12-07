@@ -1,0 +1,93 @@
+:root {
+  color-scheme: dark;
+  --navy: #14213d;
+  --burgundy: #7a1f2b;
+  --white: #ffffff;
+  --warm: #f5f3ef;
+  --ink: #0a1326;
+  --muted: #d3d9e5;
+  --rose: #eac8cc;
+  --rule: rgb(245 243 239 / 23%);
+  --control-surface: rgb(10 19 38 / 52%);
+  --button-radius: 999px;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --gutter: clamp(1.5rem, 5.6vw, 6rem);
+  --control-size: 2.875rem;
+  --content-max: 91rem;
+  --fade-duration: 1080ms;
+  --fade-ease: cubic-bezier(.37, 0, .34, 1);
+  --entry-duration: 550ms;
+  --entry-lead: 95ms;
+  --entry-step: 78ms;
+  --photo-reveal-duration: 210ms;
+  --photo-ease: cubic-bezier(.36, 0, .64, 1);
+  --control-duration: 180ms;
+  --ease-out: cubic-bezier(.21, .7, .24, 1);
+}
+
+/* FFT Blue Titanium */
+:root {
+  --fft-obsidian: #080f19;
+  --fft-ocean: #142d49;
+  --fft-blue: #2563eb;
+  --fft-petrol: #12575c;
+  --fft-teal: #359b9f;
+  --fft-light-titanium: #9bc4c6;
+  --fft-paper: #f2f5f4;
+  --fft-titanium: var(--fft-obsidian);
+  --fft-graphite: color-mix(in srgb, var(--fft-ocean) 84%, var(--fft-obsidian));
+  --fft-petrol-grey: color-mix(in srgb, var(--fft-ocean) 82%, var(--fft-light-titanium));
+  --fft-signal: var(--fft-blue);
+  --fft-metal: color-mix(in srgb, var(--fft-light-titanium) 56%, var(--fft-paper));
+  --fft-ice: var(--fft-light-titanium);
+  --provisional-dark: var(--fft-titanium);
+  --provisional-accent: var(--fft-signal);
+  --brand-dark: var(--provisional-dark);
+  --brand-accent: var(--provisional-accent);
+  --brand-highlight: var(--fft-light-titanium);
+  --brand-text: var(--fft-paper);
+  --brand-on-accent: #fff;
+  --brand-canvas: color-mix(in srgb, var(--brand-dark) 34%, var(--provisional-dark));
+
+  --land-blue: var(--fft-ocean);
+  --land-steel: var(--fft-graphite);
+  --land-light: var(--fft-paper);
+  --land-light-ink: var(--fft-titanium);
+  --land-light-muted: var(--fft-petrol-grey);
+  --land-muted: var(--fft-metal);
+  --land-shadow-ink: var(--fft-obsidian);
+  --land-surface: color-mix(in srgb, var(--brand-canvas) 76%, var(--land-blue));
+  --land-raised: color-mix(in srgb, var(--brand-canvas) 65%, var(--land-steel));
+  --land-line: color-mix(in srgb, var(--brand-text) 20%, transparent);
+  --land-line-strong: color-mix(in srgb, var(--brand-text) 43%, transparent);
+  --land-line-light: color-mix(in srgb, var(--land-light-ink) 27%, transparent);
+  --land-halo: color-mix(in srgb, var(--brand-highlight) 15%, transparent);
+  --land-shadow: 0 22px 60px color-mix(in srgb, var(--land-shadow-ink) 42%, transparent);
+
+  --editorial: Georgia, "Times New Roman", serif;
+  --mono: "Cascadia Mono", "IBM Plex Mono", Consolas, monospace;
+  --land-max: 91rem;
+  --land-gutter: clamp(1.125rem, 5vw, 5.25rem);
+  --land-section-space: clamp(4.75rem, 9vw, 10rem);
+  --land-gap: clamp(1.125rem, 3.5vw, 3.5rem);
+  --land-small: .875rem;
+  --land-body: clamp(1rem, 1.4vw, 1.18rem);
+  --land-heading: clamp(2.65rem, 6.45vw, 7rem);
+  --land-radius: .4rem;
+  --rule-width: 1px;
+  --hero-header-size: 5.25rem;
+  --hero-footer-size: 3.5rem;
+
+  --motion-fast: 190ms;
+  --motion-medium: 430ms;
+  --motion-slow: 820ms;
+  --motion-spatial: 950ms;
+  --motion-step: 55ms;
+  --motion-diagram-service: 1100ms;
+  --motion-diagram-infra: 1800ms;
+  --motion-ease: cubic-bezier(.2, .68, .23, 1);
+  --motion-camera: cubic-bezier(.2, .75, .15, 1);
+  --layer-nav: 10;
+  --layer-skip: 11;
+}

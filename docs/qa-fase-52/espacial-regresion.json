@@ -1,0 +1,173 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "resolutions": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "mobile": false,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": false
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": false
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mobile": false,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": false
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "mobile": false,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": false
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "mobile": true,
+      "spatialOverflow": 0,
+      "landing": {
+        "overflow": 0,
+        "overlap": false,
+        "mobile": true
+      }
+    }
+  ],
+  "checks": [
+    "Nueve resoluciones con los seis destinos y la cabecera de la landing",
+    "Enlaces directos, inspección, giro, anterior/siguiente, flechas, Escape, mapa e historial",
+    "Tres perfiles, prioridad de movimiento reducido, lectura lineal y eventos simulados de pérdida/restauración de Canvas",
+    "Entrada desde soluciones, salida después de navegar y restauración de píxel y foco. Recursos gráficos aislados de la landing",
+    "Entrada desde menú móvil, toque emulado en VPS y retorno al foco de menú",
+    "Mapa original, Banner Studio, 7 pistas de timeline, búsqueda temporal y persistencia IndexedDB",
+    "Identidad guardada desde su formulario y compartida por ambas modalidades",
+    "Seis destinos con navegación por anclas y contenido lineal con JavaScript deshabilitado",
+    "Sesión prolongada, cancelación al ocultar documento (evento simulado) y liberación real en pagehide"
+  ],
+  "errors": [],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8253)",
+  "features": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+  },
+  "return": {
+    "start": 2915,
+    "end": 2915,
+    "focus": "universo-soluciones"
+  },
+  "prolonged": {
+    "visits": 137,
+    "duration": 60015,
+    "overall": {
+      "frames": 3601,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 17,
+      "max": 18.6
+    },
+    "moving": {
+      "frames": 3287,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 17,
+      "max": 18.6
+    },
+    "longTasks": [],
+    "maxFrames": 1,
+    "idleFrames": 0,
+    "canvas": 1,
+    "memory": {
+      "before": {
+        "documents": 1,
+        "nodes": 624,
+        "jsEventListeners": 16,
+        "heap": 1429848
+      },
+      "after": {
+        "documents": 1,
+        "nodes": 618,
+        "jsEventListeners": 16,
+        "heap": 1614140
+      }
+    }
+  }
+}

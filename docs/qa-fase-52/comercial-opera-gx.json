@@ -1,0 +1,178 @@
+{
+  "matrix": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "banners": [
+        "orbital-software.webp",
+        "orbital-infraestructura.webp",
+        "orbital-colegios.webp",
+        "orbital-barrios.webp",
+        "orbital-ventas.webp",
+        "orbital-capacitacion.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "banners": [
+        "orbital-software.webp",
+        "orbital-infraestructura.webp",
+        "orbital-colegios.webp",
+        "orbital-barrios.webp",
+        "orbital-ventas.webp",
+        "orbital-capacitacion.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "banners": [
+        "orbital-software.webp",
+        "orbital-infraestructura.webp",
+        "orbital-colegios.webp",
+        "orbital-barrios.webp",
+        "orbital-ventas.webp",
+        "orbital-capacitacion.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "banners": [
+        "orbital-software-tablet.webp",
+        "orbital-infraestructura-tablet.webp",
+        "orbital-colegios-tablet.webp",
+        "orbital-barrios-tablet.webp",
+        "orbital-ventas-tablet.webp",
+        "orbital-capacitacion-tablet.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "banners": [
+        "orbital-software-tablet.webp",
+        "orbital-infraestructura-tablet.webp",
+        "orbital-colegios-tablet.webp",
+        "orbital-barrios-tablet.webp",
+        "orbital-ventas-tablet.webp",
+        "orbital-capacitacion-tablet.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "banners": [
+        "orbital-software-mobile.webp",
+        "orbital-infraestructura-mobile.webp",
+        "orbital-colegios-mobile.webp",
+        "orbital-barrios-mobile.webp",
+        "orbital-ventas-mobile.webp",
+        "orbital-capacitacion-mobile.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "banners": [
+        "orbital-software-mobile.webp",
+        "orbital-infraestructura-mobile.webp",
+        "orbital-colegios-mobile.webp",
+        "orbital-barrios-mobile.webp",
+        "orbital-ventas-mobile.webp",
+        "orbital-capacitacion-mobile.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "banners": [
+        "orbital-software-mobile.webp",
+        "orbital-infraestructura-mobile.webp",
+        "orbital-colegios-mobile.webp",
+        "orbital-barrios-mobile.webp",
+        "orbital-ventas-mobile.webp",
+        "orbital-capacitacion-mobile.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "banners": [
+        "orbital-software-mobile.webp",
+        "orbital-infraestructura-mobile.webp",
+        "orbital-colegios-mobile.webp",
+        "orbital-barrios-mobile.webp",
+        "orbital-ventas-mobile.webp",
+        "orbital-capacitacion-mobile.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "banners": [
+        "orbital-software-mobile.webp",
+        "orbital-infraestructura-mobile.webp",
+        "orbital-colegios-mobile.webp",
+        "orbital-barrios-mobile.webp",
+        "orbital-ventas-mobile.webp",
+        "orbital-capacitacion-mobile.webp"
+      ],
+      "cards": [
+        6,
+        4
+      ]
+    }
+  ],
+  "checks": [
+    "Los seis banners, recursos responsivos, rectángulos de cabecera, CTA, seis servicios y cuatro tarjetas en diez tamaños",
+    "Deslizamiento táctil del carrusel y acceso móvil a Portafolio con foco",
+    "Flechas con vuelta circular, teclado, CTA de seis banners, borrador preservado y consulta con nombre oficial",
+    "Enlaces del portafolio y regreso a la misma posición y foco desde el universo y dos laboratorios",
+    "Edición y publicación local desde Studio, siete pistas, lectura tras recarga y ambas demostraciones",
+    "Avance automático y pausa manual del catálogo comercial con movimiento normal",
+    "Almacenamiento orbital, relectura, multimedia, identidad y ajustes preservados",
+    "Almacenamiento legacy, relectura, multimedia, identidad y ajustes preservados",
+    "Almacenamiento personalizado, relectura, multimedia, identidad y ajustes preservados"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "browser": "Chrome/157.0.8103.79"
+}

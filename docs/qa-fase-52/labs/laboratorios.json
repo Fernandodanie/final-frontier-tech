@@ -1,0 +1,155 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "checks": [
+    "Los cuatro laboratorios en nueve resoluciones y sin desbordamiento horizontal",
+    "Software con validación, alta, edición, indicadores, consulta vacía, filtros, orden, cancelación y borrado",
+    "Infraestructura con ajustes de las cuatro entradas, reparto, caída, recuperación y todos los nodos fuera",
+    "Automatización con ejecución completa y por pasos, pausa, aprobación, dos fallos, recuperación, omisión y cancelación al cambiar de módulo",
+    "Diseño con cambios reales de tamaño, comparación, aspecto, selección interactiva, movimiento y restauración; historial y aislamiento",
+    "Tres perfiles, prioridad al movimiento reducido y contrastes de texto en identidad provisional y las tres paletas de muestra",
+    "Entrada desde Soluciones y el universo, retorno por historial al píxel y al destino, gráficos aislados",
+    "Contacto existente preseleccionado, resumen voluntario, consulta local y FAQ",
+    "Persistencia de nombre y acento dinámicos, toque emulado y activación por teclado",
+    "Contenido informativo de los cuatro laboratorios con JavaScript deshabilitado",
+    "Sesión prolongada con alternancia, un temporizador activo, pausa al simular ocultamiento y limpieza durante la salida real"
+  ],
+  "errors": [],
+  "resolutions": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "views": {
+        "software": 0,
+        "infraestructura": 0,
+        "automatizacion": 0,
+        "diseno": 0
+      }
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8253)",
+  "compositing": "enabled",
+  "contrast": {
+    "text": 15.5,
+    "muted": 10.12,
+    "primary": 8.94,
+    "mineral": 11.31,
+    "terracotta": 9.82,
+    "deep": 13.26
+  },
+  "origin": {
+    "landing": [
+      2142,
+      2142
+    ],
+    "spatial": "vps"
+  },
+  "session": {
+    "visits": 82,
+    "interactions": 145,
+    "duration": 60004,
+    "fps": 60,
+    "p95": 17.2,
+    "max": 18.6,
+    "longTasks": [],
+    "maxTimers": 1,
+    "maxFrames": 0,
+    "idle": {
+      "timers": 0,
+      "frames": 0
+    },
+    "memory": {
+      "before": {
+        "documents": 1,
+        "nodes": 508,
+        "jsEventListeners": 18,
+        "heap": 1078792
+      },
+      "after": {
+        "documents": 1,
+        "nodes": 508,
+        "jsEventListeners": 18,
+        "heap": 1256856
+      }
+    }
+  }
+}

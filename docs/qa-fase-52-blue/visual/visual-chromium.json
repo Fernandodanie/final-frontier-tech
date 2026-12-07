@@ -1,0 +1,1231 @@
+{
+  "browser": {
+    "Browser": "Chrome/158.0.8127.108",
+    "File-Path-Style": "windows",
+    "Protocol-Version": "1.3",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "V8-Version": "15.8.62.84",
+    "WebKit-Version": "537.36 (@5ff9b21a37fbc784561076fb23670ae4694bb605)",
+    "webSocketDebuggerUrl": "ws://127.0.0.1:9264/devtools/browser/c7263d2c-cc12-47c9-a05b-f7a5371a0499"
+  },
+  "matrix": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": ""
+        },
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 900,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": ""
+        },
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "chapters": [
+        {
+          "id": "capacidades",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "01 · Capacidades"
+        },
+        {
+          "id": "problema",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "proceso",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "06 · Proceso"
+        },
+        {
+          "id": "confianza",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "07 · Portafolio"
+        },
+        {
+          "id": "quienes-somos",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "08 · Quiénes somos"
+        },
+        {
+          "id": "preguntas",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "09 · Preguntas"
+        },
+        {
+          "id": "contacto",
+          "header": 68,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    }
+  ],
+  "zoom": [
+    {
+      "zoom": 80,
+      "width": 1707,
+      "height": 960,
+      "views": [
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "zoom": 90,
+      "width": 1517,
+      "height": 853,
+      "views": [
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "zoom": 100,
+      "width": 1366,
+      "height": 768,
+      "views": [
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "zoom": 110,
+      "width": 1241,
+      "height": 698,
+      "views": [
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "zoom": 125,
+      "width": 1092,
+      "height": 614,
+      "views": [
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "zoom": 150,
+      "width": 910,
+      "height": 512,
+      "views": [
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    },
+    {
+      "zoom": 200,
+      "width": 683,
+      "height": 384,
+      "views": [
+        {
+          "id": "problema",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "02 · El desafío"
+        },
+        {
+          "id": "soluciones",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "03 · Soluciones"
+        },
+        {
+          "id": "infraestructura",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "04 · Infraestructura"
+        },
+        {
+          "id": "beneficios",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "05 · Beneficios"
+        },
+        {
+          "id": "contacto",
+          "header": 84,
+          "overflow": 0,
+          "collisions": [],
+          "chapter": "10 · Contacto"
+        }
+      ]
+    }
+  ],
+  "identity": [
+    "Inicio nuevo FFT sin escritura de configuración",
+    "Migración de registro previo, correo conservado, recarga habitual y completa",
+    "Perfil personalizado y logo conservados, segunda pestaña y aplicación explícita del preset con contacto intacto"
+  ],
+  "errors": [],
+  "checks": [
+    "Rectángulos de cabecera, navegación, áreas táctiles, portada y exhibiciones en resoluciones y escalas de zoom CSS",
+    "Marca común y recursos de portada verificados en landing, universo, cuatro laboratorios, Studio y visor"
+  ]
+}

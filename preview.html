@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <title data-brand-title="Vista previa de banner">Final Frontier Tech · Vista previa de banner</title>
+  <link rel="icon" type="image/webp" href="assets/images/fft-orbita.webp">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/brand.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <style>
+    html, body { margin: 0; background: var(--ink); }
+    .preview-watermark { display:none !important; }
+    .preview-controls, .hero__arrows { pointer-events:none; }
+    .banner-preview .hero__controls { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .banner-preview .hero__arrows { position: static; gap: .35rem; }
+    html[data-static-editor] .masthead__access { pointer-events:none; }
+    /* Estilos sutiles de marca de agua para el visor de prueba */
+    .preview-watermark {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 10;
+      padding: 0.25rem 0.65rem;
+      background: rgb(10 19 38 / 75%);
+      border: 1px solid rgb(245 243 239 / 20%);
+      border-radius: 999px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="banner-preview">
+  <div class="cover">
+    <div class="preview-watermark" aria-hidden="true">Vista previa en tiempo real</div>
+    <div class="hero__backdrops" id="preview-fondos" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="masthead__inner">
+        <div class="identity">
+          <span class="identity__mark brand-mark" data-brand-mark aria-hidden="true"><img src="assets/images/fft-orbita.webp" width="264" height="132" alt="" decoding="async"></span>
+          <div class="identity__details">
+            <span><span data-brand-name>Final Frontier Tech</span></span>
+            <span class="identity__campus">Software · Infraestructura</span>
+          </div>
+        </div>
+        <button class="masthead__access" type="button" data-destination="#acceder">
+          <span class="masthead__access-icon" aria-hidden="true"></span>
+          <span class="masthead__access-label">Acceder</span>
+        </button>
+        <p class="masthead__feedback" role="status"></p>
+      </div>
+    </header>
+
+    <main class="hero" id="preview-hero" aria-label="Vista previa de banner" aria-roledescription="carrusel" tabindex="0">
+      <div class="hero__stage">
+        <div class="hero__slides" aria-live="off">
+          <section class="slide hero__fallback">
+            <div class="slide__content">
+              <p class="slide__subtitle">Ingeniería de software</p>
+              <h1 class="slide__title">Vista previa de banner</h1>
+              <p class="slide__description">Complete los datos en el formulario para observar la vista previa.</p>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="hero__controls preview-controls" aria-hidden="true" inert>
+        <p class="hero__counter">01 <span> / 06</span></p>
+        <div class="hero__indicators"><div class="indicator"><progress max="1" value="0.5"></progress></div><div class="indicator"><progress max="1" value="0"></progress></div></div>
+        <div class="hero__arrows" aria-hidden="true" inert>
+          <button class="icon-button hero__previous" type="button" aria-label="Banner anterior">
+            <span class="chevron chevron--previous" aria-hidden="true"></span>
+          </button>
+          <button class="icon-button hero__next" type="button" aria-label="Banner siguiente">
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="hero__media-error" role="status" data-media-status hidden></p>
+      <p class="visually-hidden" role="status" data-carousel-status></p>
+    </main>
+  </div>
+
+  <template id="slide-template">
+    <section class="slide" hidden inert>
+      <div class="slide__content">
+        <p class="slide__subtitle" data-enter></p>
+        <h1 class="slide__title" data-enter></h1>
+        <p class="slide__description" data-enter></p>
+        <div class="slide__action" data-enter>
+          <div class="slide__buttons"></div>
+          <p class="slide__feedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="backdrop-template">
+    <div class="backdrop">
+      <div class="backdrop__scene">
+        <div class="backdrop__fallback">
+          <div class="backdrop__grid"></div>
+          <div class="backdrop__art">
+            <span class="backdrop__orbit"></span>
+            <span class="backdrop__orbit backdrop__orbit--inner"></span>
+            <span class="backdrop__plane"></span>
+          </div>
+        </div>
+      </div>
+      <div class="backdrop__shade"></div>
+    </div>
+  </template>
+
+  <script type="module">
+    import { Carousel } from "./js/carousel.js";
+    import { banners as sampleBanners } from "./js/banners.data.js";
+
+    let currentCarousel = null;
+
+    /**
+     * Actualiza la vista previa con los datos del banner proporcionados por el panel.
+     * Reutiliza exactamente la clase Carousel del carrusel público.
+     */
+    window.updatePreview = function(bannerData, options = {}) {
+      if (currentCarousel) {
+        currentCarousel.destroy();
+        currentCarousel = null;
+      }
+
+      document.documentElement.toggleAttribute("data-static-editor",
+        Boolean(options.interactiveLayers && (!options.transport || options.transport.mode === "compose")));
+      const hero = document.querySelector("#preview-hero");
+      const backdrops = document.querySelector("#preview-fondos");
+
+      if (!bannerData) return;
+
+      const preparedBanner = {
+        active: true,
+        order: 1,
+        ...bannerData
+      };
+
+      const reference = options.compare ? sampleBanners.find(banner => banner.id !== preparedBanner.id) : null;
+      const scenes = reference ? [
+        { ...reference, order: 1, cinematic: { transition: preparedBanner.cinematic?.transition } },
+        { ...preparedBanner, order: 2 },
+      ] : [preparedBanner];
+      currentCarousel = new Carousel(hero, scenes, {
+        autoplay: false,
+        preview: true,
+        interactiveLayers: Boolean(options.interactiveLayers),
+        cleanView: Boolean(options.cleanView || (options.transport && options.transport.mode !== "compose")),
+        showGrid: Boolean(options.showGrid),
+        showGuides: Boolean(options.showGuides),
+        snapEnabled: options.snapEnabled !== false,
+        backdrops: backdrops,
+        selectedLayerId: options.selectedLayerId || null,
+        onTime: detail => {
+          if (window.parent !== window) window.parent.postMessage({ type: "SCENE_TIME", version: options.sceneVersion, ...detail }, location.origin);
+        },
+        onSelectLayer: (layerId) => {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "LAYER_SELECTED", layerId }, location.origin);
+          }
+        },
+        onUpdateLayer: (layerId, patch, committed, device) => {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "LAYER_UPDATED", layerId, patch, committed, device }, location.origin);
+          }
+        },
+      });
+      if (reference) {
+        const carousel = currentCarousel;
+        carousel.select(1, false).then(() => {
+          if (carousel === currentCarousel) carousel.setTransport("play", 0);
+        });
+      } else if (options.transport?.mode && options.transport.mode !== "compose") {
+        currentCarousel.setTransport(options.transport.mode, options.transport.time);
+      }
+      const notify = () => { if(window.parent!==window)window.parent.postMessage({type:'LAYER_GEOMETRY_READY'},location.origin); };
+      requestAnimationFrame(notify);
+      document.fonts.ready.then(notify);
+      currentCarousel.entries[0]?.media?.ready?.then(notify);
+    };
+    window.getLayerGeometry = function(id) {
+      if(!id)return null;
+      const el=[...document.querySelectorAll('.slide:not([hidden]) [data-layer-id]')].find(n=>n.dataset.layerId===id);
+      if(!el)return null;
+      if(el._layerGeometry)return {...el._layerGeometry};
+      return {x:parseFloat(el.style.getPropertyValue('--layer-x')),y:parseFloat(el.style.getPropertyValue('--layer-y')),widthPct:parseFloat(el.style.getPropertyValue('--layer-width'))};
+    };
+
+    window.selectLayer = function(id) {
+      if (!currentCarousel) return;
+      currentCarousel.selectedLayerId=id;
+      document.querySelectorAll('.slide [data-layer-id]').forEach(el=>el.classList.toggle('is-selected',el.dataset.layerId===id));
+    };
+    window.getCompositionWarnings = function() {
+      const slide=document.querySelector('.slide:not([hidden])');
+      const canvas=document.querySelector('.cover');
+      if(!slide||!canvas)return null;
+      const bounds=canvas.getBoundingClientRect();
+      const nodes=[...slide.querySelectorAll('[data-layer-id]')].filter(el=>!el.closest('[hidden]')&&el.getBoundingClientRect().width>0);
+      const name=el=>el.querySelector('.banner-graphic-layer__hud')?.textContent.split(' · ')[0]||el.dataset.layerId;
+      const r=el=>el.getBoundingClientRect();
+      const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>5&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>5;
+      const warnings=[];
+      const protectedNodes=[...document.querySelectorAll('.masthead__inner,.hero__controls,.hero__arrows .icon-button')];
+      for(const el of nodes){
+        const box=r(el);
+        if(box.left<bounds.left-2||box.right>bounds.right+2||box.top<bounds.top-2||box.bottom>bounds.bottom+2)warnings.push(`«${name(el)}» sale del área visible.`);
+        if(protectedNodes.some(n=>overlaps(box,r(n))))warnings.push(`«${name(el)}» interfiere con la cabecera o navegación.`);
+        if(el.classList.contains('banner-graphic-layer')){
+          if(nodes.some(n=>n!==el&&n.classList.contains('banner-structural-layer')&&overlaps(box,r(n))))warnings.push(`«${name(el)}» se superpone a texto o botones.`);
+        }
+      }
+      return [...new Set(warnings)];
+    };
+
+    /**
+     * Reinicia y reproduce la animación completa de entrada, movimiento ambiental y transición del banner.
+     */
+    window.replayAnimation = () => currentCarousel?.setTransport("play", 0);
+    window.controlScene = (mode, time) => currentCarousel?.setTransport(mode, time);
+
+    // Notificar a la ventana principal que el visor está listo
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "PREVIEW_READY" }, location.origin);
+      }
+    });
+  </script>
+<script type="module" src="js/brand.js"></script>
+</body>
+</html>

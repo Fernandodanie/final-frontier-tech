@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "heap": 1251600,
+    "nodes": 1301,
+    "listeners": 64
+  },
+  "checkpoints": [
+    {
+      "heap": 1428668,
+      "nodes": 1303,
+      "listeners": 64
+    },
+    {
+      "heap": 1502476,
+      "nodes": 1313,
+      "listeners": 64
+    },
+    {
+      "heap": 1525820,
+      "nodes": 1320,
+      "listeners": 66
+    },
+    {
+      "heap": 1537160,
+      "nodes": 1313,
+      "listeners": 64
+    }
+  ],
+  "collected": {
+    "heap": 1532064,
+    "nodes": 1313,
+    "listeners": 64
+  },
+  "total": {
+    "duration": 61,
+    "visits": 48,
+    "maxFrames": 1,
+    "maxTimers": 1,
+    "maxCanvas": 1,
+    "maxSlides": 2,
+    "maxNearby": 6,
+    "pending": {
+      "frames": 0,
+      "timers": 0
+    },
+    "live": 1,
+    "heroPlaying": "false",
+    "quality": "balanced"
+  }
+}

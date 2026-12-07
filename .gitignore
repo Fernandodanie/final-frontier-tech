@@ -1,0 +1,35 @@
+# Dependencies and build/cache artifacts
+node_modules/
+.cache/
+coverage/
+tmp/
+
+# Environment variables, secrets and local tunnel/TLS credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+.cloudflared/
+
+# Logs, temporary files and diagnostic scripts
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+*.swo
+*~
+dbg-*.mjs
+playwright-report/
+test-results/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,1281 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8253)",
+  "device": [
+    "NVIDIA GeForce GTX 1050 Ti",
+    "Intel(R) HD Graphics 4600",
+    "Microsoft Basic Render Driver"
+  ],
+  "features": {
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled",
+    "webgl": "enabled"
+  },
+  "viewportScale": 1,
+  "catalog": "comercial",
+  "repetitions": 3,
+  "diagnostic": false,
+  "desktopHeroOnly": false,
+  "measurements": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "static",
+      "iteration": 1,
+      "frames": 98,
+      "p95": 17,
+      "duration": 1608,
+      "fps": 60.9,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.01919,
+        "TaskDuration": 0.09048
+      },
+      "collectedHeap": {
+        "before": 1196888,
+        "after": 1198500
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 98,
+          "ms": 0.95
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 98,
+          "ms": 0.3
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 1,
+          "ms": 0.14
+        },
+        "commit": {
+          "events": 100,
+          "ms": 15.38
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "static",
+      "iteration": 2,
+      "frames": 98,
+      "p95": 17.1,
+      "duration": 1606,
+      "fps": 61,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.01944,
+        "TaskDuration": 0.08922
+      },
+      "collectedHeap": {
+        "before": 1200040,
+        "after": 1200716
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 98,
+          "ms": 1.08
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 98,
+          "ms": 0.4
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 98,
+          "ms": 17.64
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "static",
+      "iteration": 3,
+      "frames": 98,
+      "p95": 17,
+      "duration": 1607,
+      "fps": 61,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.01857,
+        "TaskDuration": 0.0779
+      },
+      "collectedHeap": {
+        "before": 1200212,
+        "after": 1200888
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 98,
+          "ms": 1.1
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 98,
+          "ms": 0.37
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 98,
+          "ms": 13.38
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "hero",
+      "iteration": 1,
+      "frames": 97,
+      "p95": 17.1,
+      "duration": 1605,
+      "fps": 60.4,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 80,
+        "RecalcStyleCount": 239,
+        "LayoutDuration": 0.04531,
+        "RecalcStyleDuration": 0.15278,
+        "ScriptDuration": 0.10491,
+        "TaskDuration": 0.682
+      },
+      "collectedHeap": {
+        "before": 1404740,
+        "after": 1504424
+      },
+      "trace": {
+        "styles": {
+          "events": 132,
+          "ms": 99.93
+        },
+        "layout": {
+          "events": 45,
+          "ms": 22.03
+        },
+        "prePaint": {
+          "events": 127,
+          "ms": 24.93
+        },
+        "paint": {
+          "events": 107,
+          "ms": 12.52
+        },
+        "layers": {
+          "events": 126,
+          "ms": 42.31
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 408,
+          "ms": 48.93
+        },
+        "commit": {
+          "events": 126,
+          "ms": 41.49
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "hero",
+      "iteration": 2,
+      "frames": 97,
+      "p95": 17.2,
+      "duration": 1609,
+      "fps": 60.3,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 74,
+        "RecalcStyleCount": 221,
+        "LayoutDuration": 0.03507,
+        "RecalcStyleDuration": 0.14413,
+        "ScriptDuration": 0.09729,
+        "TaskDuration": 0.61995
+      },
+      "collectedHeap": {
+        "before": 1413184,
+        "after": 1504752
+      },
+      "trace": {
+        "styles": {
+          "events": 130,
+          "ms": 105.74
+        },
+        "layout": {
+          "events": 43,
+          "ms": 18.62
+        },
+        "prePaint": {
+          "events": 125,
+          "ms": 25.11
+        },
+        "paint": {
+          "events": 157,
+          "ms": 14.19
+        },
+        "layers": {
+          "events": 124,
+          "ms": 38.52
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 437,
+          "ms": 43.51
+        },
+        "commit": {
+          "events": 124,
+          "ms": 34.78
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "hero",
+      "iteration": 3,
+      "frames": 97,
+      "p95": 17.1,
+      "duration": 1606,
+      "fps": 60.4,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 65,
+        "RecalcStyleCount": 193,
+        "LayoutDuration": 0.03156,
+        "RecalcStyleDuration": 0.12174,
+        "ScriptDuration": 0.08319,
+        "TaskDuration": 0.54557
+      },
+      "collectedHeap": {
+        "before": 1369160,
+        "after": 1504556
+      },
+      "trace": {
+        "styles": {
+          "events": 111,
+          "ms": 83.75
+        },
+        "layout": {
+          "events": 38,
+          "ms": 16.83
+        },
+        "prePaint": {
+          "events": 106,
+          "ms": 23.04
+        },
+        "paint": {
+          "events": 91,
+          "ms": 9.66
+        },
+        "layers": {
+          "events": 105,
+          "ms": 33.8
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 374,
+          "ms": 37.32
+        },
+        "commit": {
+          "events": 105,
+          "ms": 29.23
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "scroll",
+      "iteration": 1,
+      "frames": 193,
+      "p95": 17.1,
+      "duration": 3207,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 157,
+        "RecalcStyleCount": 512,
+        "LayoutDuration": 0.04718,
+        "RecalcStyleDuration": 0.32524,
+        "ScriptDuration": 0.10695,
+        "TaskDuration": 1.08927
+      },
+      "collectedHeap": {
+        "before": 1369156,
+        "after": 1401360
+      },
+      "trace": {
+        "styles": {
+          "events": 503,
+          "ms": 321.09
+        },
+        "layout": {
+          "events": 156,
+          "ms": 43.94
+        },
+        "prePaint": {
+          "events": 197,
+          "ms": 56.95
+        },
+        "paint": {
+          "events": 474,
+          "ms": 142.86
+        },
+        "layers": {
+          "events": 197,
+          "ms": 80.16
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 791,
+          "ms": 318.85
+        },
+        "commit": {
+          "events": 198,
+          "ms": 66.21
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "scroll",
+      "iteration": 2,
+      "frames": 193,
+      "p95": 17,
+      "duration": 3207,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 158,
+        "RecalcStyleCount": 512,
+        "LayoutDuration": 0.04686,
+        "RecalcStyleDuration": 0.32654,
+        "ScriptDuration": 0.10896,
+        "TaskDuration": 1.06627
+      },
+      "collectedHeap": {
+        "before": 1369192,
+        "after": 1401360
+      },
+      "trace": {
+        "styles": {
+          "events": 505,
+          "ms": 324.46
+        },
+        "layout": {
+          "events": 157,
+          "ms": 43.65
+        },
+        "prePaint": {
+          "events": 198,
+          "ms": 59.72
+        },
+        "paint": {
+          "events": 477,
+          "ms": 136.87
+        },
+        "layers": {
+          "events": 198,
+          "ms": 76.04
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 796,
+          "ms": 205.62
+        },
+        "commit": {
+          "events": 199,
+          "ms": 63
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "mode": "scroll",
+      "iteration": 3,
+      "frames": 193,
+      "p95": 17.1,
+      "duration": 3204,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 1600,
+        "height": 900,
+        "src": "orbital-software.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 160,
+        "RecalcStyleCount": 511,
+        "LayoutDuration": 0.04203,
+        "RecalcStyleDuration": 0.32604,
+        "ScriptDuration": 0.10356,
+        "TaskDuration": 1.03868
+      },
+      "collectedHeap": {
+        "before": 1380708,
+        "after": 1401360
+      },
+      "trace": {
+        "styles": {
+          "events": 504,
+          "ms": 323.31
+        },
+        "layout": {
+          "events": 160,
+          "ms": 39.33
+        },
+        "prePaint": {
+          "events": 197,
+          "ms": 52.06
+        },
+        "paint": {
+          "events": 478,
+          "ms": 132.49
+        },
+        "layers": {
+          "events": 197,
+          "ms": 74.97
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 795,
+          "ms": 210.4
+        },
+        "commit": {
+          "events": 198,
+          "ms": 61.45
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "static",
+      "iteration": 1,
+      "frames": 97,
+      "p95": 17,
+      "duration": 1602,
+      "fps": 60.6,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.02257,
+        "TaskDuration": 0.09252
+      },
+      "collectedHeap": {
+        "before": 1277116,
+        "after": 1277792
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 97,
+          "ms": 1.67
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 97,
+          "ms": 0.61
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 97,
+          "ms": 15.64
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "static",
+      "iteration": 2,
+      "frames": 97,
+      "p95": 17,
+      "duration": 1607,
+      "fps": 60.4,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.02135,
+        "TaskDuration": 0.09452
+      },
+      "collectedHeap": {
+        "before": 1271692,
+        "after": 1272368
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 97,
+          "ms": 1.86
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 97,
+          "ms": 0.35
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 97,
+          "ms": 18.79
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "static",
+      "iteration": 3,
+      "frames": 97,
+      "p95": 17,
+      "duration": 1608,
+      "fps": 60.3,
+      "longTasks": [],
+      "maxRaf": 0,
+      "maxCanvas": 0,
+      "maxVisible": 1,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "reduced",
+      "scrollQuality": "reduced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "ScriptDuration": 0.02293,
+        "TaskDuration": 0.10371
+      },
+      "collectedHeap": {
+        "before": 1277116,
+        "after": 1277792
+      },
+      "trace": {
+        "styles": {
+          "events": 0,
+          "ms": 0
+        },
+        "layout": {
+          "events": 0,
+          "ms": 0
+        },
+        "prePaint": {
+          "events": 97,
+          "ms": 1.66
+        },
+        "paint": {
+          "events": 0,
+          "ms": 0
+        },
+        "layers": {
+          "events": 97,
+          "ms": 0.36
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 0,
+          "ms": 0
+        },
+        "commit": {
+          "events": 97,
+          "ms": 22.35
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "hero",
+      "iteration": 1,
+      "frames": 97,
+      "p95": 17.4,
+      "duration": 1607,
+      "fps": 60.3,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 57,
+        "RecalcStyleCount": 176,
+        "LayoutDuration": 0.02963,
+        "RecalcStyleDuration": 0.11114,
+        "ScriptDuration": 0.08456,
+        "TaskDuration": 0.48668
+      },
+      "collectedHeap": {
+        "before": 1368352,
+        "after": 1505784
+      },
+      "trace": {
+        "styles": {
+          "events": 110,
+          "ms": 84.13
+        },
+        "layout": {
+          "events": 35,
+          "ms": 17.84
+        },
+        "prePaint": {
+          "events": 106,
+          "ms": 21.14
+        },
+        "paint": {
+          "events": 93,
+          "ms": 10.27
+        },
+        "layers": {
+          "events": 105,
+          "ms": 32.3
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 379,
+          "ms": 31.83
+        },
+        "commit": {
+          "events": 105,
+          "ms": 31.83
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "hero",
+      "iteration": 2,
+      "frames": 97,
+      "p95": 17,
+      "duration": 1603,
+      "fps": 60.5,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 60,
+        "RecalcStyleCount": 190,
+        "LayoutDuration": 0.02569,
+        "RecalcStyleDuration": 0.11436,
+        "ScriptDuration": 0.07816,
+        "TaskDuration": 0.52055
+      },
+      "collectedHeap": {
+        "before": 1369952,
+        "after": 1505732
+      },
+      "trace": {
+        "styles": {
+          "events": 109,
+          "ms": 69.44
+        },
+        "layout": {
+          "events": 34,
+          "ms": 13.45
+        },
+        "prePaint": {
+          "events": 105,
+          "ms": 19.49
+        },
+        "paint": {
+          "events": 86,
+          "ms": 10.42
+        },
+        "layers": {
+          "events": 104,
+          "ms": 30.51
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 373,
+          "ms": 24.59
+        },
+        "commit": {
+          "events": 104,
+          "ms": 36.32
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "hero",
+      "iteration": 3,
+      "frames": 97,
+      "p95": 17.3,
+      "duration": 1605,
+      "fps": 60.4,
+      "longTasks": [],
+      "maxRaf": 1,
+      "maxCanvas": 1,
+      "maxVisible": 2,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 1,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 58,
+        "RecalcStyleCount": 181,
+        "LayoutDuration": 0.02327,
+        "RecalcStyleDuration": 0.10284,
+        "ScriptDuration": 0.07095,
+        "TaskDuration": 0.47761
+      },
+      "collectedHeap": {
+        "before": 1379608,
+        "after": 1509276
+      },
+      "trace": {
+        "styles": {
+          "events": 108,
+          "ms": 73.89
+        },
+        "layout": {
+          "events": 33,
+          "ms": 13.46
+        },
+        "prePaint": {
+          "events": 104,
+          "ms": 21.64
+        },
+        "paint": {
+          "events": 84,
+          "ms": 10.1
+        },
+        "layers": {
+          "events": 103,
+          "ms": 30.86
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 372,
+          "ms": 18.95
+        },
+        "commit": {
+          "events": 103,
+          "ms": 36.37
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "scroll",
+      "iteration": 1,
+      "frames": 194,
+      "p95": 17.3,
+      "duration": 3215,
+      "fps": 60.3,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 57,
+        "RecalcStyleCount": 505,
+        "LayoutDuration": 0.0128,
+        "RecalcStyleDuration": 0.24589,
+        "ScriptDuration": 0.09191,
+        "TaskDuration": 0.79116
+      },
+      "collectedHeap": {
+        "before": 1369960,
+        "after": 1385940
+      },
+      "trace": {
+        "styles": {
+          "events": 498,
+          "ms": 243.23
+        },
+        "layout": {
+          "events": 56,
+          "ms": 11.61
+        },
+        "prePaint": {
+          "events": 197,
+          "ms": 40.61
+        },
+        "paint": {
+          "events": 200,
+          "ms": 72.56
+        },
+        "layers": {
+          "events": 197,
+          "ms": 47.85
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 497,
+          "ms": 88.67
+        },
+        "commit": {
+          "events": 198,
+          "ms": 61.35
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "scroll",
+      "iteration": 2,
+      "frames": 193,
+      "p95": 16.9,
+      "duration": 3205,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 55,
+        "RecalcStyleCount": 504,
+        "LayoutDuration": 0.01318,
+        "RecalcStyleDuration": 0.268,
+        "ScriptDuration": 0.09734,
+        "TaskDuration": 0.83981
+      },
+      "collectedHeap": {
+        "before": 1395568,
+        "after": 1405980
+      },
+      "trace": {
+        "styles": {
+          "events": 497,
+          "ms": 264.96
+        },
+        "layout": {
+          "events": 55,
+          "ms": 12.26
+        },
+        "prePaint": {
+          "events": 196,
+          "ms": 41.3
+        },
+        "paint": {
+          "events": 198,
+          "ms": 72.1
+        },
+        "layers": {
+          "events": 196,
+          "ms": 51.1
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 487,
+          "ms": 53.06
+        },
+        "commit": {
+          "events": 197,
+          "ms": 65.66
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "mode": "scroll",
+      "iteration": 3,
+      "frames": 193,
+      "p95": 16.9,
+      "duration": 3205,
+      "fps": 60.2,
+      "longTasks": [],
+      "maxRaf": 2,
+      "maxCanvas": 1,
+      "maxVisible": 1,
+      "source": {
+        "width": 640,
+        "height": 752,
+        "src": "orbital-software-mobile.webp"
+      },
+      "finalRaf": 0,
+      "sceneQuality": "balanced",
+      "scrollQuality": "balanced",
+      "visibility": "visible",
+      "performance": {
+        "LayoutCount": 57,
+        "RecalcStyleCount": 506,
+        "LayoutDuration": 0.01485,
+        "RecalcStyleDuration": 0.28004,
+        "ScriptDuration": 0.11124,
+        "TaskDuration": 0.87915
+      },
+      "collectedHeap": {
+        "before": 1374416,
+        "after": 1405968
+      },
+      "trace": {
+        "styles": {
+          "events": 498,
+          "ms": 277.37
+        },
+        "layout": {
+          "events": 57,
+          "ms": 13.95
+        },
+        "prePaint": {
+          "events": 197,
+          "ms": 45.09
+        },
+        "paint": {
+          "events": 198,
+          "ms": 68.91
+        },
+        "layers": {
+          "events": 197,
+          "ms": 45.26
+        },
+        "composite": {
+          "events": 0,
+          "ms": 0
+        },
+        "raster": {
+          "events": 489,
+          "ms": 31.1
+        },
+        "commit": {
+          "events": 198,
+          "ms": 61.04
+        }
+      }
+    }
+  ]
+}
