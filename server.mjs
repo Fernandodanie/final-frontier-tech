@@ -16,6 +16,7 @@ const INTERNAL_ONLY_PREFIXES = new Set([
   'js/admin.js', 'js/brand-panel.js', 'js/team-panel.js', 'js/scene-studio.js', 'js/action-editor.js',
   'js/framing-editor.js', 'js/design-system-showcase.js', 'js/image-comparison.js',
   'js/image-converter.js', 'js/svg-publication.js',
+  'js/media/prep-cropper.js', 'js/media/vtracer-runner.js',
 ]);
 const RANGE_TYPES = new Set(['video/webm', 'video/mp4']);
 const VALID_MODES = new Set(['development', 'public']);
@@ -86,7 +87,9 @@ function publicType(segments, mode = 'development') {
     segment.startsWith('.') || /(?:^|[._-])(?:env|credentials?|secrets?|private|tokens?|passwords?)(?:[._-]|$)/i.test(segment))) return null;
   if (mode === 'public') {
     const rel = segments.join('/');
-    if (INTERNAL_ONLY_PREFIXES.has(rel) || (segments[0] === 'vendor' && segments[1] === 'vtracer')) return null;
+    if (INTERNAL_ONLY_PREFIXES.has(rel) ||
+        (segments[0] === 'js' && segments[1] === 'admin') ||
+        (segments[0] === 'vendor' && segments[1] === 'vtracer')) return null;
   }
   const extension = path.extname(segments.at(-1)).toLowerCase();
   return extension !== '.html' && Object.hasOwn(types, extension) ? types[extension] : null;

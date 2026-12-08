@@ -60,4 +60,7 @@ js/design-system-showcase.js
 js/image-comparison.js
 js/image-converter.js
 js/svg-publication.js
+js/admin
+js/media/prep-cropper.js
+js/media/vtracer-runner.js
 vendor/vtracer

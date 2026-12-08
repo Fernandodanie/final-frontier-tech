@@ -69,6 +69,8 @@ test('Public server mode serves /healthz and public routes while blocking admin/
       '/js/image-converter.js',
       '/js/image-comparison.js',
       '/js/svg-publication.js',
+      '/js/admin/admin-state.js',
+      '/js/media/vtracer-runner.js',
       '/vendor/vtracer/dist/vtracer_bg.wasm',
       '/archive/INDEX.md',
       '/package.json',
