@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { openTestBrowser, wait } from './browser-cdp.mjs';
-import { AUTOMATION_STAGES, PRODUCT_STAGES, TECHNOLOGY_ECOSYSTEM } from '../js/technology-experience-data.js';
+import { AUTOMATION_STAGES, PRODUCT_STAGES, TECHNOLOGY_ECOSYSTEM } from '../../../js/technology-experience-data.js';
 
 const port = Number(process.argv[2] ?? 9264);
 const output = process.argv[3];

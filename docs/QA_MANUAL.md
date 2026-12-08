@@ -47,14 +47,14 @@ Durante un scroll automatizado de 2,4 segundos se registraron 82 cuadros a 1440 
 | `preview.html`, `brand.html` | Carga de estilos compartidos en el visor e icono neutro en la configuración de identidad. |
 | `js/landing.js`, `js/brand.js` | Navegación y foco, revelados, proceso, contacto y aplicación de marca. |
 | `README.md`, `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md` | Instrucciones y estado de continuidad. |
-| `docs/qa-fase-1/` | Capturas del prototipo y del rediseño obtenidas en Chromium. |
+| `archive/2026-12-08/qa-fases/qa-fase-1/` | Capturas del prototipo y del rediseño obtenidas en Chromium. |
 
 ## Capturas
 
-- Escritorio [antes](qa-fase-1/antes-escritorio.png) y [después](qa-fase-1/despues-escritorio.png).
-- Móvil [antes](qa-fase-1/antes-movil.png) y [después](qa-fase-1/despues-movil.png).
-- Página completa [antes](qa-fase-1/antes-pagina.png) y [después](qa-fase-1/despues-pagina.png).
-- Vistas específicas [infraestructura](qa-fase-1/despues-infraestructura.png), [menú](qa-fase-1/despues-menu.png), [mapa](qa-fase-1/despues-mapa.png) y [editor con datos de prueba](qa-fase-1/despues-editor.png).
+- Escritorio [antes](../archive/2026-12-08/qa-fases/qa-fase-1/antes-escritorio.png) y [después](../archive/2026-12-08/qa-fases/qa-fase-1/despues-escritorio.png).
+- Móvil [antes](../archive/2026-12-08/qa-fases/qa-fase-1/antes-movil.png) y [después](../archive/2026-12-08/qa-fases/qa-fase-1/despues-movil.png).
+- Página completa [antes](../archive/2026-12-08/qa-fases/qa-fase-1/antes-pagina.png) y [después](../archive/2026-12-08/qa-fases/qa-fase-1/despues-pagina.png).
+- Vistas específicas [infraestructura](../archive/2026-12-08/qa-fases/qa-fase-1/despues-infraestructura.png), [menú](../archive/2026-12-08/qa-fases/qa-fase-1/despues-menu.png), [mapa](../archive/2026-12-08/qa-fases/qa-fase-1/despues-mapa.png) y [editor con datos de prueba](../archive/2026-12-08/qa-fases/qa-fase-1/despues-editor.png).
 
 ## Verificaciones pendientes
 
@@ -128,13 +128,13 @@ La referencia estática de escritorio con movimiento reducido registró 19 cuadr
 | `js/admin.js`, `js/banner-layers.js`, `js/banners.repository.js` | Integración del editor, historial, capas decorativas y persistencia compatible. |
 | `js/scene-studio.js`, `css/scene-studio.css`, `css/scene.css` | Nuevos controles, inspector, timeline y presentación compartida. |
 | `admin.html`, `preview.html`, `index.html` | Panel integrado, enlace de demostración, enlace con el visor y botón público de pausa. |
-| `tests/scene.test.mjs`, `docs/qa-fase-2/` | Pruebas nuevas y capturas de validación. |
+| `tests/scene.test.mjs`, `archive/2026-12-08/qa-fases/qa-fase-2/` | Pruebas nuevas y capturas de validación. |
 | `README.md`, `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md` | Instrucciones, campos persistidos, arquitectura y resultados. |
 
 ### Capturas y alcance pendiente
 
-- [Escritorio](qa-fase-2/escena-escritorio.png) · [Profundidad](qa-fase-2/profundidad-escritorio.png) · [Editorial](qa-fase-2/editorial-escritorio.png) · [Móvil](qa-fase-2/escena-movil.png)
-- [Editor](qa-fase-2/editor.png) · [Timeline con visor](qa-fase-2/timeline.png) · [Timeline móvil](qa-fase-2/timeline-movil.png) · [Video en el editor](qa-fase-2/editor-video.png)
+- [Escritorio](../archive/2026-12-08/qa-fases/qa-fase-2/escena-escritorio.png) · [Profundidad](../archive/2026-12-08/qa-fases/qa-fase-2/profundidad-escritorio.png) · [Editorial](../archive/2026-12-08/qa-fases/qa-fase-2/editorial-escritorio.png) · [Móvil](../archive/2026-12-08/qa-fases/qa-fase-2/escena-movil.png)
+- [Editor](../archive/2026-12-08/qa-fases/qa-fase-2/editor.png) · [Timeline con visor](../archive/2026-12-08/qa-fases/qa-fase-2/timeline.png) · [Timeline móvil](../archive/2026-12-08/qa-fases/qa-fase-2/timeline-movil.png) · [Video en el editor](../archive/2026-12-08/qa-fases/qa-fase-2/editor-video.png)
 
 Quedan por verificar Safari y Firefox en hardware físico, los códecs MP4 y la apertura del gestor de correo del sistema. Los nueve WebP existentes y la base local de uso habitual se conservaron.
 
@@ -171,10 +171,10 @@ La primera optimización se midió antes de activar los capítulos. Al retirar l
 Para reproducir el protocolo, abre Chromium en un perfil de pruebas con DevTools en loopback y ejecuta el script con Node 22 o superior. El primer parámetro es el puerto y el segundo es el archivo JSON de salida.
 
 ```powershell
-node tests/scroll-benchmark.mjs 9243 docs/qa-fase-3/medicion.json
+node tests/scroll-benchmark.mjs 9243 archive/2026-12-08/qa-fases/qa-fase-3/medicion.json
 ```
 
-[Base por software](qa-fase-3/antes-software.json) · [Base con GPU](qa-fase-3/antes-grafica.json) · [Portada optimizada antes de los capítulos](qa-fase-3/portada-optimizada-software.json) · [Resultado por software](qa-fase-3/despues-software.json) · [Resultado con GPU](qa-fase-3/despues-grafica.json)
+[Base por software](../archive/2026-12-08/qa-fases/qa-fase-3/antes-software.json) · [Base con GPU](../archive/2026-12-08/qa-fases/qa-fase-3/antes-grafica.json) · [Portada optimizada antes de los capítulos](../archive/2026-12-08/qa-fases/qa-fase-3/portada-optimizada-software.json) · [Resultado por software](../archive/2026-12-08/qa-fases/qa-fase-3/despues-software.json) · [Resultado con GPU](../archive/2026-12-08/qa-fases/qa-fase-3/despues-grafica.json)
 
 ### Comparación final
 
@@ -189,7 +189,7 @@ Medianas de tres repeticiones. Cada celda muestra FPS y el intervalo p95 antes y
 
 En las transiciones finales se observó como máximo un Canvas y no se registraron tareas largas en la serie. En escritorio por software, aislar los efectos por capítulo redujo la mediana acumulada de raster durante el scroll, de 2.416 ms en la primera iteración a 994 ms en la final. En esa misma comparación, estilos pasó de 407 a 180 ms. El scroll final realiza más trabajo gráfico que el de la Fase 2 y conserva un p95 de 16,8 ms en esa vista.
 
-La sesión prolongada con GPU realizó 48 visitas a secciones en 60 s programados, con cambios de banner al regresar a la portada. Registró un máximo observado de un callback `requestAnimationFrame`, un temporizador, un Canvas y dos diapositivas visibles. Al quedar en contacto, la portada se detuvo y quedaron cero callbacks y temporizadores pendientes. Los listeners fueron 64 antes y después. El heap tras GC pasó de 1.251.600 a 1.532.064 bytes y el contador de nodos de 1.301 a 1.313. La muestra permite comprobar la limpieza al quedar en reposo; el comportamiento del heap en sesiones más largas sigue pendiente. [Sesión prolongada](qa-fase-3/sesion-grafica.json)
+La sesión prolongada con GPU realizó 48 visitas a secciones en 60 s programados, con cambios de banner al regresar a la portada. Registró un máximo observado de un callback `requestAnimationFrame`, un temporizador, un Canvas y dos diapositivas visibles. Al quedar en contacto, la portada se detuvo y quedaron cero callbacks y temporizadores pendientes. Los listeners fueron 64 antes y después. El heap tras GC pasó de 1.251.600 a 1.532.064 bytes y el contador de nodos de 1.301 a 1.313. La muestra permite comprobar la limpieza al quedar en reposo; el comportamiento del heap en sesiones más largas sigue pendiente. [Sesión prolongada](../archive/2026-12-08/qa-fases/qa-fase-3/sesion-grafica.json)
 
 ### Verificaciones de la landing
 
@@ -207,11 +207,11 @@ La sesión prolongada con GPU realizó 48 visitas a secciones en 60 s programado
 | `js/scroll-chapters.js`, `js/scroll-engine.js`, `js/motion-quality.js` | Configuración de capítulos, coordinación del desplazamiento y calidad adaptativa compartida. |
 | `js/main.js`, `js/carousel.js`, `js/scene-motion.js`, `js/scene-presentation.js`, `css/scene.css` | Coordinación con la portada, muestreo y optimizaciones de las transiciones. |
 | `tests/scroll.test.mjs`, `tests/scroll-benchmark.mjs` | Cobertura de progreso, biblioteca, degradación, calidad y protocolo reproducible. |
-| `README.md`, `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md`, `docs/qa-fase-3/` | Continuidad, informe, resultados de traza y capturas. |
+| `README.md`, `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md`, `archive/2026-12-08/qa-fases/qa-fase-3/` | Continuidad, informe, resultados de traza y capturas. |
 
-- [Portada escritorio](qa-fase-3/portada-escritorio.png) · [Problema](qa-fase-3/problema-escritorio.png) · [Soluciones](qa-fase-3/soluciones-escritorio.png) · [Infraestructura](qa-fase-3/infraestructura-escritorio.png)
-- [Beneficios](qa-fase-3/beneficios-escritorio.png) · [Proceso](qa-fase-3/proceso-escritorio.png) · [Portada móvil](qa-fase-3/portada-movil.png) · [Infraestructura móvil](qa-fase-3/infraestructura-movil.png) · [Banner Studio](qa-fase-3/banner-studio.png)
-- [Landing completa](qa-fase-3/landing-completa.png)
+- [Portada escritorio](../archive/2026-12-08/qa-fases/qa-fase-3/portada-escritorio.png) · [Problema](../archive/2026-12-08/qa-fases/qa-fase-3/problema-escritorio.png) · [Soluciones](../archive/2026-12-08/qa-fases/qa-fase-3/soluciones-escritorio.png) · [Infraestructura](../archive/2026-12-08/qa-fases/qa-fase-3/infraestructura-escritorio.png)
+- [Beneficios](../archive/2026-12-08/qa-fases/qa-fase-3/beneficios-escritorio.png) · [Proceso](../archive/2026-12-08/qa-fases/qa-fase-3/proceso-escritorio.png) · [Portada móvil](../archive/2026-12-08/qa-fases/qa-fase-3/portada-movil.png) · [Infraestructura móvil](../archive/2026-12-08/qa-fases/qa-fase-3/infraestructura-movil.png) · [Banner Studio](../archive/2026-12-08/qa-fases/qa-fase-3/banner-studio.png)
+- [Landing completa](../archive/2026-12-08/qa-fases/qa-fase-3/landing-completa.png)
 
 La validación de rendimiento corresponde a este equipo y Chromium. Quedan por comprobar Safari, Firefox y dispositivos móviles físicos. La continuación del apartado 14 requiere el texto restante del brief.
 
@@ -254,7 +254,7 @@ Mediciones ejecutadas con el mismo script `tests/scroll-benchmark.mjs` (3 repeti
 *\*Nota técnica sobre Software 1440 px en cambio de banner*: `carousel.js`, `scene-motion.js`, `scene-presentation.js` y `scene-atmosphere.js` no fueron modificados en Fase 3.1. Algunas trazas registraron menos tiempo acumulado de estilos y rasterización que en Fase 3.0, aunque varió entre repeticiones. Esas trazas no aíslan la causa de los 22,2 FPS. La Fase 4 repite el ensayo y mide dos tratamientos por separado. En GPU y en móvil emulado (390 px, tanto GPU como software) la serie de Fase 3.1 registró aproximadamente 60 FPS, 16,8 ms p95 y **0 tareas largas**. [Repetición de Fase 4](#qa-y-entrega-de-fase-4)
 
 - **Sesión prolongada con GPU (60,2 s)**: 61 visitas a capítulos con cambios de banner al volver a portada. Máximos observados: **1 `requestAnimationFrame`**, **0 temporizadores**, **1 Canvas**, **2 diapositivas**. Al reposar en `#contacto`: **0 callbacks `requestAnimationFrame`** y **0 temporizadores pendientes**. Listeners DOM: **102 antes y 102 después** (sin fugas). Nodos: 1.486 → 1.488. Heap tras GC: 1.308.576 → 1.492.120 bytes.
-- Trazas guardadas: [GPU 3.1](qa-fase-3/fase31-grafica.json) · [Software 3.1](qa-fase-3/fase31-software.json) · [Sesión 60 s 3.1](qa-fase-3/fase31-sesion-grafica.json)
+- Trazas guardadas: [GPU 3.1](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-grafica.json) · [Software 3.1](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-software.json) · [Sesión 60 s 3.1](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-sesion-grafica.json)
 
 ### Archivos modificados y capturas de Fase 3.1
 
@@ -266,11 +266,11 @@ Mediciones ejecutadas con el mismo script `tests/scroll-benchmark.mjs` (3 repeti
 | `js/scroll-chapters.js` | Metadatos `code`/`label`, mapa `CHAPTER_MAP`, sticky editorial en `#beneficios` y función `infraPlaneForProgress()`. |
 | `js/scroll-engine.js`, `js/landing.js` | Sincronización de planos VPS, restauración en recarga/historial, retorno fiable a `#portada`, adaptación de superficie, spotlights/magnéticos bajo un único `AbortController`. |
 | `tests/scroll.test.mjs` | 3 pruebas nuevas (21 en total). |
-| `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md`, `docs/qa-fase-3/` | Documentación de continuidad, resultados de rendimiento y capturas de Fase 3.1. |
+| `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md`, `archive/2026-12-08/qa-fases/qa-fase-3/` | Documentación de continuidad, resultados de rendimiento y capturas de Fase 3.1. |
 
 Capturas de Fase 3.1:
-- Escritorio: [Portada](qa-fase-3/fase31-portada-escritorio.png) · [Soluciones](qa-fase-3/fase31-soluciones-escritorio.png) · [Infraestructura](qa-fase-3/fase31-infraestructura-escritorio.png) · [Beneficios](qa-fase-3/fase31-beneficios-escritorio.png) · [Transparencia](qa-fase-3/fase31-transparencia-escritorio.png) · [Cierre](qa-fase-3/fase31-cierre-escritorio.png) · [Footer](qa-fase-3/fase31-footer-escritorio.png)
-- Móvil (390 px): [Portada](qa-fase-3/fase31-portada-movil.png) · [Infraestructura](qa-fase-3/fase31-infraestructura-movil.png) · [Cierre](qa-fase-3/fase31-cierre-movil.png) · [Footer](qa-fase-3/fase31-footer-movil.png)
+- Escritorio: [Portada](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-portada-escritorio.png) · [Soluciones](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-soluciones-escritorio.png) · [Infraestructura](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-infraestructura-escritorio.png) · [Beneficios](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-beneficios-escritorio.png) · [Transparencia](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-transparencia-escritorio.png) · [Cierre](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-cierre-escritorio.png) · [Footer](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-footer-escritorio.png)
+- Móvil (390 px): [Portada](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-portada-movil.png) · [Infraestructura](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-infraestructura-movil.png) · [Cierre](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-cierre-movil.png) · [Footer](../archive/2026-12-08/qa-fases/qa-fase-3/fase31-footer-movil.png)
 
 Limitaciones pendientes: comprobación en dispositivos físicos reales, Safari y Firefox, apertura real del gestor de correo del sistema y validación con códecs MP4 en hardware físico. Fase 3 completada; no se ha iniciado la Fase 4.
 
@@ -282,17 +282,17 @@ La experiencia es opcional y se sirve desde el mismo proyecto y origen que la la
 
 | Destino | Representación conceptual | Escritorio | Móvil |
 | --- | --- | --- | --- |
-| Mapa general | Seis plataformas conectadas sobre una retícula en perspectiva | [1440 px](qa-fase-4/mapa-1440.webp) | [390 px](qa-fase-4/mapa-390.webp) |
-| Centro de operaciones | Torre principal, antena, estaciones y rutas de conexión | [1440 px](qa-fase-4/centro-1440.webp) | [390 px](qa-fase-4/centro-390.webp) |
-| Desarrollo de software | Capas de aplicación, componentes y almacenamiento | [1440 px](qa-fase-4/software-1440.webp) | [390 px](qa-fase-4/software-390.webp) |
-| Infraestructura VPS | Racks y planos de aplicación, red y operación | [1440 px](qa-fase-4/vps-1440.webp) | [390 px](qa-fase-4/vps-390.webp) |
-| Integración y automatización | Nodos de origen, un proceso central y destinos conectados | [1440 px](qa-fase-4/automatizacion-1440.webp) | [390 px](qa-fase-4/automatizacion-390.webp) |
-| Diseño digital y experiencia | De la estructura al prototipo y a la interfaz | [1440 px](qa-fase-4/diseno-1440.webp) | [390 px](qa-fase-4/diseno-390.webp) |
-| Proceso de trabajo | Cuatro módulos de Descubrimiento, Diseño, Construcción y Despliegue | [1440 px](qa-fase-4/proceso-1440.webp) | [390 px](qa-fase-4/proceso-390.webp) |
+| Mapa general | Seis plataformas conectadas sobre una retícula en perspectiva | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-4/mapa-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-4/mapa-390.webp) |
+| Centro de operaciones | Torre principal, antena, estaciones y rutas de conexión | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-4/centro-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-4/centro-390.webp) |
+| Desarrollo de software | Capas de aplicación, componentes y almacenamiento | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-4/software-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-4/software-390.webp) |
+| Infraestructura VPS | Racks y planos de aplicación, red y operación | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-4/vps-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-4/vps-390.webp) |
+| Integración y automatización | Nodos de origen, un proceso central y destinos conectados | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-4/automatizacion-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-4/automatizacion-390.webp) |
+| Diseño digital y experiencia | De la estructura al prototipo y a la interfaz | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-4/diseno-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-4/diseno-390.webp) |
+| Proceso de trabajo | Cuatro módulos de Descubrimiento, Diseño, Construcción y Despliegue | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-4/proceso-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-4/proceso-390.webp) |
 
 El mapa, el selector de destinos y las flechas permiten moverse en cualquier orden. Los destinos de servicio incluyen capacidades desplegables asociadas a puntos del modelo, una consulta contextual y un enlace a la sección de la landing. El botón Girar vista ofrece tres perspectivas. El arrastre y el pellizco se evaluaron como alternativas para cambiar la vista, con el coste de competir con el desplazamiento táctil y de requerir gestos adicionales. Los controles de mapa y destino admiten teclado, lector de pantalla y toque.
 
-El video recorre los seis destinos y vuelve al mapa. Se grabó directamente en Chromium, a 1280 × 850, con una duración de 11,75 s y codificación H.264 a 24 FPS. [Video del recorrido](qa-fase-4/recorrido.mp4)
+El video recorre los seis destinos y vuelve al mapa. Se grabó directamente en Chromium, a 1280 × 850, con una duración de 11,75 s y codificación H.264 a 24 FPS. [Video del recorrido](../archive/2026-12-08/qa-fases/qa-fase-4/recorrido.mp4)
 
 ### Arquitectura y archivos
 
@@ -315,7 +315,7 @@ La cámara interpola posición, distancia, inclinación y orientación con un ar
 | `index.html`, `css/landing.css`, `js/landing.js`, `js/brand.js`, `server.mjs` | Entradas y anclas comerciales, retorno con foco, logo provisional y ruta estática. |
 | `assets/images/fft-orbita.webp` | Versión de 264 × 132 del logotipo adjunto. 5.246 bytes, cargados en la cabecera espacial. |
 | `tests/spatial.test.mjs`, `tests/spatial-browser.mjs`, `tests/browser-cdp.mjs`, `tests/scroll-benchmark.mjs` | Pruebas, captura de vistas, recorrido de navegador y comparaciones de rendimiento. |
-| `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md`, `docs/qa-fase-4/` | Continuidad, protocolo y evidencias. |
+| `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md`, `archive/2026-12-08/qa-fases/qa-fase-4/` | Continuidad, protocolo y evidencias. |
 
 La implementación usa APIs nativas de JavaScript, Canvas 2D y CSS, sin nuevas dependencias de ejecución. Los recursos gráficos se cargan en la ruta de la experiencia. La comprobación de red de la landing no registró el renderizador, las geometrías ni el logotipo espacial.
 
@@ -331,7 +331,7 @@ La implementación usa APIs nativas de JavaScript, Canvas 2D y CSS, sin nuevas d
 | Regresión de fases anteriores | El mapa del Proceso abrió y respondió a las flechas. Banner Studio cargó tres banners y siete pistas del timeline. Se verificaron el cabezal, la persistencia IndexedDB y el nombre y colores configurados en ambas rutas. El logo guardado sustituyó al provisional y al quitarlo se recuperó el recurso FFT. |
 | Consola y recursos | **0 errores** en los recorridos de Chromium. Máximo de un callback de la aplicación, cero en reposo o al simular el ocultamiento. La salida real registró Canvas de 1 × 1 y cero callbacks. |
 
-[Resultados de navegador por software](qa-fase-4/qa-navegador.json) · [Resultados con GTX 1050 Ti](qa-fase-4/qa-navegador-gpu.json)
+[Resultados de navegador por software](../archive/2026-12-08/qa-fases/qa-fase-4/qa-navegador.json) · [Resultados con GTX 1050 Ti](../archive/2026-12-08/qa-fases/qa-fase-4/qa-navegador-gpu.json)
 
 ### Rendimiento de la landing
 
@@ -344,32 +344,32 @@ Se midió la base de Fase 3.1 antes de conectar la experiencia, y luego la landi
 
 Las repeticiones previas del cambio de portada a 1440 px dieron 38,5, 39,3 y 39,4 FPS. Las finales dieron 41,6, 41,7 y 42,1 FPS. Ninguna reprodujo los 22,2 FPS históricos. El p95 fue 33,4 ms en las seis repeticiones. La serie histórica usó Chromium 158. El único evento de tarea larga de las series completas fue de 64 ms en un desplazamiento móvil de la base.
 
-Una repetición adicional en **Chrome 158.0.8127.108**, la versión del registro histórico, confirmó el mismo Microsoft Basic Render Driver con rasterización y composición por software. Dio **47,9, 45,6 y 45,2 FPS**, con p95 de 33,4 ms de mediana y cero tareas largas. La mediana de 45,6 FPS quedó cerca de los 44,6 FPS de Fase 3.0. [Tres repeticiones en Chrome 158 por software](qa-fase-4/portada-chrome158-software.json)
+Una repetición adicional en **Chrome 158.0.8127.108**, la versión del registro histórico, confirmó el mismo Microsoft Basic Render Driver con rasterización y composición por software. Dio **47,9, 45,6 y 45,2 FPS**, con p95 de 33,4 ms de mediana y cero tareas largas. La mediana de 45,6 FPS quedó cerca de los 44,6 FPS de Fase 3.0. [Tres repeticiones en Chrome 158 por software](../archive/2026-12-08/qa-fases/qa-fase-4/portada-chrome158-software.json)
 
 Se hicieron tres repeticiones adicionales por tratamiento a 1440 px, intercalando el control y las dos intervenciones CSS temporales. El control dio **41,6 FPS** y 297,55 ms de raster acumulado. Ocultar la atmósfera manteniendo su lógica activa dio **44,3 FPS** y 292,55 ms. Desactivar la animación de zoom de la imagen dio **47,2 FPS** y 803,65 ms. El p95 mediano fue 33,4 ms en los tres tratamientos y hubo cero tareas largas. La prueba vincula ambos tratamientos visuales a la cadencia observada en esta sesión. El zoom alteró también el trabajo de raster, de modo que la diferencia de FPS por sí sola no aísla una causa para el resultado histórico. Se conservaron los tratamientos de portada en el producto.
 
-[Base software](qa-fase-4/landing-antes-software.json) · [Diagnóstico](qa-fase-4/landing-diagnostico-software.json) · [Landing final software](qa-fase-4/landing-despues-software.json)
+[Base software](../archive/2026-12-08/qa-fases/qa-fase-4/landing-antes-software.json) · [Diagnóstico](../archive/2026-12-08/qa-fases/qa-fase-4/landing-diagnostico-software.json) · [Landing final software](../archive/2026-12-08/qa-fases/qa-fase-4/landing-despues-software.json)
 
-La landing final se midió también con Chrome 158 y GTX 1050 Ti. Las medianas de cambio de portada fueron **60,4 FPS** a 1440 px y **60,2 FPS** a 390 px. En desplazamiento completo se obtuvieron **60,1 y 60,2 FPS**, respectivamente. El p95 mediano fue de 16,8 ms en los cuatro casos, con cero tareas largas. [Landing final con GPU](qa-fase-4/landing-final-gpu.json)
+La landing final se midió también con Chrome 158 y GTX 1050 Ti. Las medianas de cambio de portada fueron **60,4 FPS** a 1440 px y **60,2 FPS** a 390 px. En desplazamiento completo se obtuvieron **60,1 y 60,2 FPS**, respectivamente. El p95 mediano fue de 16,8 ms en los cuatro casos, con cero tareas largas. [Landing final con GPU](../archive/2026-12-08/qa-fases/qa-fase-4/landing-final-gpu.json)
 
 ### Rendimiento del universo
 
 La sesión final por software de **60,011 s** a 1440 × 900 con Cinematic Ultra registró 137 selecciones, incluidas transiciones interrumpidas. Se midieron **59,5 FPS** tanto en todo el recorrido como con la cámara en movimiento. Los intervalos durante el movimiento fueron 16,7 ms de mediana, 16,8 ms p95 y 33,4 ms de máximo. Se observaron cero tareas largas. El pico fue de un Canvas y un callback pendiente. Tras detenerse, quedaron cero callbacks pendientes.
 
-Después de solicitar recolección de basura, los listeners DOM se mantuvieron en 14, los nodos pasaron de 602 a 596 y el heap de 1.352.924 a 1.535.096 bytes. Esta sesión comprueba el ciclo de vida en una muestra de un minuto. [Tiempos, contadores y memoria](qa-fase-4/qa-navegador.json)
+Después de solicitar recolección de basura, los listeners DOM se mantuvieron en 14, los nodos pasaron de 602 a 596 y el heap de 1.352.924 a 1.535.096 bytes. Esta sesión comprueba el ciclo de vida en una muestra de un minuto. [Tiempos, contadores y memoria](../archive/2026-12-08/qa-fases/qa-fase-4/qa-navegador.json)
 
-La repetición con Chrome 158.0.8127.108 y GTX 1050 Ti confirmó composición y rasterización aceleradas. En 60,015 s y 137 selecciones registró **60,0 FPS** tanto en todo el recorrido como durante los vuelos, 16,8 ms p95 y 34,4 ms de máximo. Hubo cero tareas largas, un Canvas, un callback pendiente como máximo y cero en reposo. Los contadores agregados del proceso registraron 12 documentos y 464 listeners antes y después. Los nodos pasaron de 10.543 a 10.537 y el heap, de 4.539.528 a 4.722.820 bytes tras solicitar recolección. [Tiempos, contadores y memoria con GPU](qa-fase-4/qa-navegador-gpu.json)
+La repetición con Chrome 158.0.8127.108 y GTX 1050 Ti confirmó composición y rasterización aceleradas. En 60,015 s y 137 selecciones registró **60,0 FPS** tanto en todo el recorrido como durante los vuelos, 16,8 ms p95 y 34,4 ms de máximo. Hubo cero tareas largas, un Canvas, un callback pendiente como máximo y cero en reposo. Los contadores agregados del proceso registraron 12 documentos y 464 listeners antes y después. Los nodos pasaron de 10.543 a 10.537 y el heap, de 4.539.528 a 4.722.820 bytes tras solicitar recolección. [Tiempos, contadores y memoria con GPU](../archive/2026-12-08/qa-fases/qa-fase-4/qa-navegador-gpu.json)
 
 Las pruebas se pueden repetir con Node 24 y Chromium exponiendo DevTools en el puerto 9243, un perfil aislado y el servidor del proyecto activo en el puerto 5500.
 
 ```powershell
 npm.cmd test
-node tests/scroll-benchmark.mjs 9243 docs/qa-fase-4/landing-despues-software.json
-node tests/scroll-benchmark.mjs 9243 docs/qa-fase-4/landing-diagnostico-software.json diagnostico
-node tests/spatial-browser.mjs 9243 docs/qa-fase-4
-node tests/scroll-benchmark.mjs 9245 docs/qa-fase-4/landing-final-gpu.json
-node tests/spatial-browser.mjs 9245 docs/qa-fase-4 1 qa-navegador-gpu.json
-node tests/scroll-benchmark.mjs 9246 docs/qa-fase-4/portada-chrome158-software.json portada
+node tests/scroll-benchmark.mjs 9243 archive/2026-12-08/qa-fases/qa-fase-4/landing-despues-software.json
+node tests/scroll-benchmark.mjs 9243 archive/2026-12-08/qa-fases/qa-fase-4/landing-diagnostico-software.json diagnostico
+node tests/spatial-browser.mjs 9243 archive/2026-12-08/qa-fases/qa-fase-4
+node tests/scroll-benchmark.mjs 9245 archive/2026-12-08/qa-fases/qa-fase-4/landing-final-gpu.json
+node tests/spatial-browser.mjs 9245 archive/2026-12-08/qa-fases/qa-fase-4 1 qa-navegador-gpu.json
+node tests/scroll-benchmark.mjs 9246 archive/2026-12-08/qa-fases/qa-fase-4/portada-chrome158-software.json portada
 ```
 
 Queda pendiente comprobar Safari, Firefox, el tacto en dispositivos físicos y sesiones de memoria considerablemente más largas. El comportamiento ante pérdida del contexto se validó con eventos simulados.
@@ -380,10 +380,10 @@ FFT Technology Labs está disponible en el servidor local. Desde la landing se a
 
 | Laboratorio | Interacción | Escritorio | Móvil |
 | --- | --- | --- | --- |
-| [Software](http://localhost:5500/labs.html#software) | Bandeja ficticia, búsqueda, filtros, orden, creación, edición, borrado confirmado y restauración. | [1440 px](qa-fase-5/software-1440.webp) | [390 px](qa-fase-5/software-390.webp) |
-| [Infraestructura](http://localhost:5500/labs.html#infraestructura) | Ajuste de demanda, capacidad, nodos y reparto. Fallo, redistribución y recuperación. | [1440 px](qa-fase-5/infraestructura-1440.webp) | [390 px](qa-fase-5/infraestructura-390.webp) |
-| [Automatización](http://localhost:5500/labs.html#automatizacion) | Ejecución completa y por pasos, pausa, aprobación, fallos recuperables y omisión condicional. | [1440 px](qa-fase-5/automatizacion-1440.webp) | [390 px](qa-fase-5/automatizacion-390.webp) |
-| [Diseño digital](http://localhost:5500/labs.html#diseno) | Comparación, tres tamaños, tres paletas, tipografía, composición, estados de selección y movimiento. | [1440 px](qa-fase-5/diseno-1440.webp) | [390 px](qa-fase-5/diseno-390.webp) |
+| [Software](http://localhost:5500/labs.html#software) | Bandeja ficticia, búsqueda, filtros, orden, creación, edición, borrado confirmado y restauración. | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-5/software-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-5/software-390.webp) |
+| [Infraestructura](http://localhost:5500/labs.html#infraestructura) | Ajuste de demanda, capacidad, nodos y reparto. Fallo, redistribución y recuperación. | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-5/infraestructura-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-5/infraestructura-390.webp) |
+| [Automatización](http://localhost:5500/labs.html#automatizacion) | Ejecución completa y por pasos, pausa, aprobación, fallos recuperables y omisión condicional. | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-5/automatizacion-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-5/automatizacion-390.webp) |
+| [Diseño digital](http://localhost:5500/labs.html#diseno) | Comparación, tres tamaños, tres paletas, tipografía, composición, estados de selección y movimiento. | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-5/diseno-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-5/diseno-390.webp) |
 
 ### Arquitectura y modelo
 
@@ -403,7 +403,7 @@ Automatización distingue una espera humana, dos fallos recuperables y la omisi�
 | `js/labs/automation.js`, `js/labs/workflow-data.js` | Diagrama, eventos y estados del flujo. |
 | `js/labs/design.js` | Muestra de diseño, comparación y controles de interfaz. |
 | `index.html`, `experience.html`, `css/landing.css`, `css/spatial.css`, `js/landing.js`, `js/brand.js`, `server.mjs` | Accesos, CTA local, respaldo de identidad y ruta estática. |
-| `tests/labs.test.mjs`, `tests/labs-browser.mjs`, `docs/qa-fase-5/` | Pruebas, capturas, trazas e informes. |
+| `tests/labs.test.mjs`, `tests/labs-browser.mjs`, `archive/2026-12-08/qa-fases/qa-fase-5/` | Pruebas, capturas, trazas e informes. |
 
 La paleta Orbital — Arctic Titanium se usa como respaldo en los laboratorios. Los valores guardados en Identidad tienen prioridad. El logotipo usa el recurso anterior con su geometría intacta. El CTA de consulta utiliza códigos de laboratorio permitidos, preselecciona el servicio y permite incorporar voluntariamente un resumen general, sin transportar datos de los registros, entradas de la simulación ni preferencias del prototipo.
 
@@ -416,9 +416,9 @@ Se usó Chrome 158.0.8127.108 con NVIDIA GeForce GTX 1050 Ti. Los ensayos se hic
 | 1440 × 900 | 60,8 → 60,6 FPS · 16,9 → 16,8 ms | 60,2 → 60,3 FPS · 16,8 → 16,8 ms | 58,9 → 60,3 FPS · 16,9 → 16,8 ms |
 | 390 × 844 | 60,2 → 60,3 FPS · 16,8 → 16,8 ms | 60,3 → 60,3 FPS · 16,8 → 16,8 ms | 60,1 → 60,2 FPS · 16,8 → 16,8 ms |
 
-Ninguna serie reportó tareas largas. La base tuvo una primera repetición más lenta en varios modos, visible en la traza cruda. [Landing base](qa-fase-5/landing-antes.json) · [Landing con accesos](qa-fase-5/landing-despues.json)
+Ninguna serie reportó tareas largas. La base tuvo una primera repetición más lenta en varios modos, visible en la traza cruda. [Landing base](../archive/2026-12-08/qa-fases/qa-fase-5/landing-antes.json) · [Landing con accesos](../archive/2026-12-08/qa-fases/qa-fase-5/landing-despues.json)
 
-En el universo, las sesiones de aproximadamente 60 s tuvieron 137 selecciones cada una. La cámara mantuvo **60,0 FPS**, p95 de 16,8 ms, cero tareas largas, un máximo de un cuadro pendiente y cero en reposo antes y después. El recorrido de navegador espacial también ejecutó mapa original, nueve resoluciones, seis destinos, carga de banners, siete pistas del timeline, IndexedDB e identidad. [Universo base](qa-fase-5/espacial-antes.json) · [Universo con accesos](qa-fase-5/espacial-despues.json)
+En el universo, las sesiones de aproximadamente 60 s tuvieron 137 selecciones cada una. La cámara mantuvo **60,0 FPS**, p95 de 16,8 ms, cero tareas largas, un máximo de un cuadro pendiente y cero en reposo antes y después. El recorrido de navegador espacial también ejecutó mapa original, nueve resoluciones, seis destinos, carga de banners, siete pistas del timeline, IndexedDB e identidad. [Universo base](../archive/2026-12-08/qa-fases/qa-fase-5/espacial-antes.json) · [Universo con accesos](../archive/2026-12-08/qa-fases/qa-fase-5/espacial-despues.json)
 
 ### Validación y ajustes
 
@@ -437,22 +437,22 @@ Durante QA se corrigió un selector de Diseño que confundía atributos de los c
 
 La sesión final en Chrome con GTX 1050 Ti duró **60,002 s**. La prueba realizó **82 cambios de laboratorio y 145 interacciones**. Registró **60,0 FPS** de cadencia de navegador, **16,8 ms p95**, **17,4 ms máximo** y cero tareas largas. El único temporizador observado perteneció al flujo de Automatización. La aplicación no tuvo cuadros `requestAnimationFrame` propios. En reposo, al simular ocultamiento y al salir de la ruta quedaron cero temporizadores y cero cuadros propios pendientes.
 
-Los contadores agregados del navegador registraron siete documentos, 2.874 nodos y 106 listeners antes y después. Con recolección solicitada, el heap pasó de 2.664.792 a 2.849.672 bytes. La muestra mide el ciclo de vida durante un minuto. [Informe de operaciones, contraste, retornos y rendimiento](qa-fase-5/laboratorios.json)
+Los contadores agregados del navegador registraron siete documentos, 2.874 nodos y 106 listeners antes y después. Con recolección solicitada, el heap pasó de 2.664.792 a 2.849.672 bytes. La muestra mide el ciclo de vida durante un minuto. [Informe de operaciones, contraste, retornos y rendimiento](../archive/2026-12-08/qa-fases/qa-fase-5/laboratorios.json)
 
 Las pruebas se reproducen con Node 24, el servidor en el puerto 5500 y Chrome con DevTools en el puerto 9255. Se ejecutan en serie sobre un perfil aislado.
 
 ```powershell
 npm.cmd test
-node tests/scroll-benchmark.mjs 9255 docs/qa-fase-5/landing-despues.json
-node tests/spatial-browser.mjs 9255 docs/qa-fase-5 1 espacial-despues.json
-node tests/labs-browser.mjs 9255 docs/qa-fase-5
+node tests/scroll-benchmark.mjs 9255 archive/2026-12-08/qa-fases/qa-fase-5/landing-despues.json
+node tests/spatial-browser.mjs 9255 archive/2026-12-08/qa-fases/qa-fase-5 1 espacial-despues.json
+node tests/labs-browser.mjs 9255 archive/2026-12-08/qa-fases/qa-fase-5
 ```
 
 Queda pendiente comprobar Safari, Firefox, dispositivos físicos y sesiones de memoria considerablemente más largas.
 
 ## QA y entrega de Fase 5.1
 
-El servidor de loopback entrega el contenido de Tech Landing Studio. El cuerpo HTTP de `/js/brand.js` coincidía con el archivo local y la respuesta incluía `Cache-Control: no-store`. El proyecto no registra un service worker. En un contexto nuevo, la versión inicial mostraba el nombre antiguo, `[ T ]` y el acento `#d2f99c`. El HTML, el CSS y los valores por defecto de `brand.js` todavía definían esa identidad. Los laboratorios eran la única ruta con respaldo ártico específico. La imagen por defecto solo se insertaba en los contenedores que la declaraban. [Diagnóstico inicial](qa-fase-51/diagnostico-antes.json)
+El servidor de loopback entrega el contenido de Tech Landing Studio. El cuerpo HTTP de `/js/brand.js` coincidía con el archivo local y la respuesta incluía `Cache-Control: no-store`. El proyecto no registra un service worker. En un contexto nuevo, la versión inicial mostraba el nombre antiguo, `[ T ]` y el acento `#d2f99c`. El HTML, el CSS y los valores por defecto de `brand.js` todavía definían esa identidad. Los laboratorios eran la única ruta con respaldo ártico específico. La imagen por defecto solo se insertaba en los contenedores que la declaraban. [Diagnóstico inicial](../archive/2026-12-08/qa-fases/qa-fase-51/diagnostico-antes.json)
 
 ### Identidad y cabecera
 
@@ -460,22 +460,22 @@ El preset común usa Final Frontier Tech, el mismo WebP del logotipo y los diez 
 
 La migración compara los cuatro campos visuales completos del preset previo en registros sin versión explícita. Aplica la versión 2 una sola vez y conserva correo y campos adicionales. Los perfiles parciales y los personalizados mantienen los valores presentes. Cargar Arctic Titanium en Identidad permite reemplazar voluntariamente el perfil visual después de guardar y conservar el canal de contacto.
 
-Antes, la cuadrícula centraba los enlaces y colocaba el capítulo junto al nombre en una fila sin límite efectivo de anchura. A 1280 px, la intersección entre el indicador y «Soluciones» llegó a **762,5 px²**. A 1024 px también intersecaba el nombre. Ahora el capítulo tiene una línea propia dentro de la zona de marca. El observador de tamaño mantiene el espacio de anclas y sticky alineado con la cabecera. El regreso de los laboratorios comparte la restauración de posición y foco que usa el universo. En el visor, las flechas pasaron de la zona del título a la banda de controles. [Rectángulos anteriores](qa-fase-51/colisiones-antes.json) · [Antes a 1280 px](qa-fase-51/antes-colision.webp) · [Después a 1280 px](qa-fase-51/despues-colision.webp)
+Antes, la cuadrícula centraba los enlaces y colocaba el capítulo junto al nombre en una fila sin límite efectivo de anchura. A 1280 px, la intersección entre el indicador y «Soluciones» llegó a **762,5 px²**. A 1024 px también intersecaba el nombre. Ahora el capítulo tiene una línea propia dentro de la zona de marca. El observador de tamaño mantiene el espacio de anclas y sticky alineado con la cabecera. El regreso de los laboratorios comparte la restauración de posición y foco que usa el universo. En el visor, las flechas pasaron de la zona del título a la banda de controles. [Rectángulos anteriores](../archive/2026-12-08/qa-fases/qa-fase-51/colisiones-antes.json) · [Antes a 1280 px](../archive/2026-12-08/qa-fases/qa-fase-51/antes-colision.webp) · [Después a 1280 px](../archive/2026-12-08/qa-fases/qa-fase-51/despues-colision.webp)
 
 ### Capturas y revisión
 
 | Vista | Evidencia |
 | --- | --- |
-| Portada anterior y tres variantes | [Antes](qa-fase-51/antes-portada.webp) · [Software](qa-fase-51/portada-software.webp) · [Infraestructura](qa-fase-51/portada-infraestructura.webp) · [Automatización](qa-fase-51/portada-automatizacion.webp) |
-| Capítulos y cabecera | [Capacidades](qa-fase-51/cabecera-01.webp) · [Desafío](qa-fase-51/cabecera-02.webp) · [Soluciones](qa-fase-51/cabecera-03.webp) · [VPS](qa-fase-51/cabecera-04.webp) · [Beneficios](qa-fase-51/cabecera-05.webp) · [Proceso](qa-fase-51/cabecera-06.webp) · [Transparencia](qa-fase-51/cabecera-07.webp) · [FAQ](qa-fase-51/cabecera-08.webp) · [Contacto](qa-fase-51/cabecera-09.webp) |
-| Detalles y cierre | [Integración y diseño](qa-fase-51/servicios-automatizacion-diseno.webp) · [VPS interactivo](qa-fase-51/vps-1366-interactivo.webp) · [Footer](qa-fase-51/footer.webp) |
-| Móvil | [Antes](qa-fase-51/antes-390.webp) · [Portada](qa-fase-51/portada-390.webp) · [Menú](qa-fase-51/menu-390.webp) · [VPS](qa-fase-51/vps-390-interactivo.webp) · [Contacto](qa-fase-51/contacto-390.webp) |
-| Universo y laboratorios | [Universo](qa-fase-51/universo.webp) · [Software](qa-fase-51/software.webp) · [Infraestructura](qa-fase-51/vps.webp) · [Automatización](qa-fase-51/flujo.webp) · [Diseño](qa-fase-51/diseno.webp) |
-| Administración | [Studio](qa-fase-51/studio.webp) · [Biblioteca](qa-fase-51/biblioteca.webp) · [Timeline](qa-fase-51/timeline.webp) · [Visor](qa-fase-51/visor.webp) · [Identidad](qa-fase-51/identidad.webp) |
+| Portada anterior y tres variantes | [Antes](../archive/2026-12-08/qa-fases/qa-fase-51/antes-portada.webp) · [Software](../archive/2026-12-08/qa-fases/qa-fase-51/portada-software.webp) · [Infraestructura](../archive/2026-12-08/qa-fases/qa-fase-51/portada-infraestructura.webp) · [Automatización](../archive/2026-12-08/qa-fases/qa-fase-51/portada-automatizacion.webp) |
+| Capítulos y cabecera | [Capacidades](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-01.webp) · [Desafío](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-02.webp) · [Soluciones](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-03.webp) · [VPS](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-04.webp) · [Beneficios](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-05.webp) · [Proceso](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-06.webp) · [Transparencia](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-07.webp) · [FAQ](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-08.webp) · [Contacto](../archive/2026-12-08/qa-fases/qa-fase-51/cabecera-09.webp) |
+| Detalles y cierre | [Integración y diseño](../archive/2026-12-08/qa-fases/qa-fase-51/servicios-automatizacion-diseno.webp) · [VPS interactivo](../archive/2026-12-08/qa-fases/qa-fase-51/vps-1366-interactivo.webp) · [Footer](../archive/2026-12-08/qa-fases/qa-fase-51/footer.webp) |
+| Móvil | [Antes](../archive/2026-12-08/qa-fases/qa-fase-51/antes-390.webp) · [Portada](../archive/2026-12-08/qa-fases/qa-fase-51/portada-390.webp) · [Menú](../archive/2026-12-08/qa-fases/qa-fase-51/menu-390.webp) · [VPS](../archive/2026-12-08/qa-fases/qa-fase-51/vps-390-interactivo.webp) · [Contacto](../archive/2026-12-08/qa-fases/qa-fase-51/contacto-390.webp) |
+| Universo y laboratorios | [Universo](../archive/2026-12-08/qa-fases/qa-fase-51/universo.webp) · [Software](../archive/2026-12-08/qa-fases/qa-fase-51/software.webp) · [Infraestructura](../archive/2026-12-08/qa-fases/qa-fase-51/vps.webp) · [Automatización](../archive/2026-12-08/qa-fases/qa-fase-51/flujo.webp) · [Diseño](../archive/2026-12-08/qa-fases/qa-fase-51/diseno.webp) |
+| Administración | [Studio](../archive/2026-12-08/qa-fases/qa-fase-51/studio.webp) · [Biblioteca](../archive/2026-12-08/qa-fases/qa-fase-51/biblioteca.webp) · [Timeline](../archive/2026-12-08/qa-fases/qa-fase-51/timeline.webp) · [Visor](../archive/2026-12-08/qa-fases/qa-fase-51/visor.webp) · [Identidad](../archive/2026-12-08/qa-fases/qa-fase-51/identidad.webp) |
 
 Los títulos tienen un espaciado más abierto y conservan los acentos editoriales. Soluciones muestra una arquitectura en capas, racks con materiales y cables, una red con terminales y una muestra de diseño en dos dispositivos. La figura VPS conserva sus tres planos y usa biseles, ventilación y rutas vectoriales. Beneficios pasa por una retícula de titanio claro y el formulario usa una superficie petróleo con foco visible.
 
-Se comprobó la selección VPS por teclado y toque emulado. Durante el tramo sticky de 1280 × 720, 1366 × 768 y 1920 × 900 la figura completa quedó bajo la cabecera y dentro del área visible. Se comprobó el trazado de energía en 160 intervalos, sin cruces con los rectángulos de las tres etiquetas. [Geometría del capítulo VPS](qa-fase-51/vps-geometria.json)
+Se comprobó la selección VPS por teclado y toque emulado. Durante el tramo sticky de 1280 × 720, 1366 × 768 y 1920 × 900 la figura completa quedó bajo la cabecera y dentro del área visible. Se comprobó el trazado de energía en 160 intervalos, sin cruces con los rectángulos de las tres etiquetas. [Geometría del capítulo VPS](../archive/2026-12-08/qa-fases/qa-fase-51/vps-geometria.json)
 
 ### Recursos cinematográficos
 
@@ -499,30 +499,30 @@ Las tres indicaciones pidieron formato panorámico 16:9, las referencias Arctic 
 | Identidad | `js/brand-settings.js`, `js/brand.js`, `js/brand-panel.js`, `brand.html`, `css/brand-panel.css`, `css/brand.css`, `css/variables.css` y las plantillas con marca. |
 | Portada y servicios | `index.html`, `css/landing.css`, `css/scroll.css`, `css/hero.css`, `js/landing.js`, `js/spatial-navigation.js`, `js/banners.data.js`, `js/banners.repository.js` y las nueve imágenes WebP. |
 | Universo, laboratorios y Studio | `css/spatial.css`, `js/spatial-destinations.js`, `js/spatial-experience.js`, `css/labs.css`, `js/labs.js`, `css/admin.css`, `css/styles.css`, `css/scene-studio.css`, `js/image-media.js` y `preview.html`. |
-| QA y continuidad | `tests/visual.test.mjs`, `tests/visual-browser.mjs`, `tests/vps-layout-browser.mjs`, `tests/spatial-browser.mjs`, `tests/labs-browser.mjs`, `docs/qa-fase-51/` y los documentos de continuidad y QA. |
+| QA y continuidad | `tests/visual.test.mjs`, `tests/visual-browser.mjs`, `tests/vps-layout-browser.mjs`, `tests/spatial-browser.mjs`, `tests/labs-browser.mjs`, `archive/2026-12-08/qa-fases/qa-fase-51/` y los documentos de continuidad y QA. |
 
 ### Rendimiento de la landing
 
-Se repitió el protocolo de Fase 5 en Chrome 158 con GTX 1050 Ti, DPR 1, tres repeticiones por modo y ensayos en serie. Las medianas del cambio de banner fueron **60,3 → 60,2 FPS** a 1440 y 390 px. En el desplazamiento completo se obtuvieron **60,3 → 60,2 FPS** a 1440 px y **60,2 → 60,3 FPS** a 390 px. El intervalo p95 de actividad quedó entre **16,8 y 16,9 ms** y se registraron cero tareas largas. [Base de Fase 5](qa-fase-5/landing-despues.json) · [Serie de Fase 5.1](qa-fase-51/landing-rendimiento.json)
+Se repitió el protocolo de Fase 5 en Chrome 158 con GTX 1050 Ti, DPR 1, tres repeticiones por modo y ensayos en serie. Las medianas del cambio de banner fueron **60,3 → 60,2 FPS** a 1440 y 390 px. En el desplazamiento completo se obtuvieron **60,3 → 60,2 FPS** a 1440 px y **60,2 → 60,3 FPS** a 390 px. El intervalo p95 de actividad quedó entre **16,8 y 16,9 ms** y se registraron cero tareas largas. [Base de Fase 5](../archive/2026-12-08/qa-fases/qa-fase-5/landing-despues.json) · [Serie de Fase 5.1](../archive/2026-12-08/qa-fases/qa-fase-51/landing-rendimiento.json)
 
 ### Resultados de regresión
 
 | Verificación | Resultado |
 | --- | --- |
 | Suite unitaria | **35/35**. Incluye 31 heredadas y cuatro de migración, preservación de personalizaciones, recurso gráfico común y resolución segura de arte de portada. |
-| Chromium y Opera GX | Chromium 158 comprobó **12 resoluciones** y Opera GX 140 comprobó **4**. Ambos ejecutaron las siete escalas de zoom, del 80 % al 200 %, con viewport CSS y DPR equivalentes. Las intersecciones y el desbordamiento horizontal fueron cero en las comprobaciones. [Chromium](qa-fase-51/visual-chromium.json) · [Opera GX](qa-fase-51/visual-opera-gx.json) · [Captura de Opera GX](qa-fase-51/opera-gx-cabecera-04.webp) |
+| Chromium y Opera GX | Chromium 158 comprobó **12 resoluciones** y Opera GX 140 comprobó **4**. Ambos ejecutaron las siete escalas de zoom, del 80 % al 200 %, con viewport CSS y DPR equivalentes. Las intersecciones y el desbordamiento horizontal fueron cero en las comprobaciones. [Chromium](../archive/2026-12-08/qa-fases/qa-fase-51/visual-chromium.json) · [Opera GX](../archive/2026-12-08/qa-fases/qa-fase-51/visual-opera-gx.json) · [Captura de Opera GX](../archive/2026-12-08/qa-fases/qa-fase-51/opera-gx-cabecera-04.webp) |
 | Identidad | Perfil nuevo, registro heredado, perfil personalizado con nombre largo, logo y colores, nueva pestaña, recarga normal y completa. Aplicar el preset requiere guardar y conserva el correo. |
 | Studio | Se verificaron tres banners, tres variantes Orbital seleccionables, siete pistas, cabezal funcional y persistencia IndexedDB. El relleno institucional se comprobó con un lienzo de 32 × 16 que conservó el original y devolvió un lienzo de 32 × 32 con fondo obsidiana. |
-| Universo | 137 selecciones en 60 s y **60,0 FPS** durante los movimientos, p95 de **16,9 ms**, un cuadro pendiente como máximo y cero en reposo. Se verificaron los seis destinos, los tres perfiles y el retorno a 2938 px con foco. [Regresión espacial](qa-fase-51/espacial-regresion.json) |
-| Laboratorios | 82 cambios y 145 interacciones en 60 s, **60,0 FPS**, p95 de **16,8 ms**, un temporizador como máximo y cero cuadros propios. Tras corregir el retorno, Soluciones recuperó exactamente 2233 px. También se verificaron nueve resoluciones y el retorno a VPS. [Regresión de laboratorios](qa-fase-51/laboratorios.json) |
+| Universo | 137 selecciones en 60 s y **60,0 FPS** durante los movimientos, p95 de **16,9 ms**, un cuadro pendiente como máximo y cero en reposo. Se verificaron los seis destinos, los tres perfiles y el retorno a 2938 px con foco. [Regresión espacial](../archive/2026-12-08/qa-fases/qa-fase-51/espacial-regresion.json) |
+| Laboratorios | 82 cambios y 145 interacciones en 60 s, **60,0 FPS**, p95 de **16,8 ms**, un temporizador como máximo y cero cuadros propios. Tras corregir el retorno, Soluciones recuperó exactamente 2233 px. También se verificaron nueve resoluciones y el retorno a VPS. [Regresión de laboratorios](../archive/2026-12-08/qa-fases/qa-fase-51/laboratorios.json) |
 
 Los recorridos registrados terminaron con cero errores de consola y cero tareas largas en las sesiones medidas. Para repetirlos, usar Node 24 y Chromium u Opera GX con DevTools en loopback sobre el puerto indicado en cada script.
 
 ```powershell
 npm.cmd test
-node tests/visual-browser.mjs 9261 docs/qa-fase-51 chromium
-node tests/visual-browser.mjs 9262 docs/qa-fase-51 opera-gx
-node tests/vps-layout-browser.mjs 9261 docs/qa-fase-51
+node tests/visual-browser.mjs 9261 archive/2026-12-08/qa-fases/qa-fase-51 chromium
+node tests/visual-browser.mjs 9262 archive/2026-12-08/qa-fases/qa-fase-51 opera-gx
+node tests/vps-layout-browser.mjs 9261 archive/2026-12-08/qa-fases/qa-fase-51
 ```
 
 Se intentó abrir la landing en el perfil habitual de Opera GX. La sesión de trabajo no pudo observar esa ventana ni confirmar la apertura. La prueba automatizada de Opera GX se hizo en un perfil de QA con almacenamiento persistente entre recargas. Quedan pendientes la comprobación visual en el perfil habitual, Safari, Firefox, dispositivos físicos y la aprobación visual del usuario.
@@ -535,16 +535,16 @@ La portada comercial y el portafolio se presentan en el servidor local. [Landing
 
 | Orden | Servicio | Escritorio | Móvil |
 | --- | --- | --- | --- |
-| 1 | Sistemas web a medida | [1440 px](qa-fase-52/banner-1-1440.webp) | [390 px](qa-fase-52/banner-1-390.webp) |
-| 2 | Alojamiento de sistemas web con dominio y hosting | [1440 px](qa-fase-52/banner-2-1440.webp) | [390 px](qa-fase-52/banner-2-390.webp) |
-| 3 | Sistema web de incidencias para colegios | [1440 px](qa-fase-52/banner-3-1440.webp) | [390 px](qa-fase-52/banner-3-390.webp) |
-| 4 | Sistema web de incidencias para barrios. Próximamente: videovigilancia | [1440 px](qa-fase-52/banner-4-1440.webp) | [390 px](qa-fase-52/banner-4-390.webp) |
-| 5 | Venta automatizada por redes sociales | [1440 px](qa-fase-52/banner-5-1440.webp) | [390 px](qa-fase-52/banner-5-390.webp) |
-| 6 | Capacitación a empresas para mejorar el rendimiento apoyado por inteligencia artificial | [1440 px](qa-fase-52/banner-6-1440.webp) | [390 px](qa-fase-52/banner-6-390.webp) |
+| 1 | Sistemas web a medida | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-1-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-1-390.webp) |
+| 2 | Alojamiento de sistemas web con dominio y hosting | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-2-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-2-390.webp) |
+| 3 | Sistema web de incidencias para colegios | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-3-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-3-390.webp) |
+| 4 | Sistema web de incidencias para barrios. Próximamente: videovigilancia | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-4-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-4-390.webp) |
+| 5 | Venta automatizada por redes sociales | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-5-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-5-390.webp) |
+| 6 | Capacitación a empresas para mejorar el rendimiento apoyado por inteligencia artificial | [1440 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-6-1440.webp) | [390 px](../archive/2026-12-08/qa-fases/qa-fase-52/banner-6-390.webp) |
 
-El CTA principal de cada escena selecciona su servicio en Contacto. Cuatro escenas incluyen una segunda acción hacia la ficha o la arquitectura. En móvil, los seis indicadores ocupan una fila propia. La ficha comercial de alojamiento describe dominio, hosting y acompañamiento según alcance. La portada de barrios anuncia la videovigilancia como futura. [Soluciones](qa-fase-52/soluciones-1440.webp) · [Incidencias vecinales, ventas y capacitación](qa-fase-52/soluciones-barrios-1440.webp) · [Contacto](qa-fase-52/contacto-1440.webp) · [Menú móvil](qa-fase-52/menu-390.webp)
+El CTA principal de cada escena selecciona su servicio en Contacto. Cuatro escenas incluyen una segunda acción hacia la ficha o la arquitectura. En móvil, los seis indicadores ocupan una fila propia. La ficha comercial de alojamiento describe dominio, hosting y acompañamiento según alcance. La portada de barrios anuncia la videovigilancia como futura. [Soluciones](../archive/2026-12-08/qa-fases/qa-fase-52/soluciones-1440.webp) · [Incidencias vecinales, ventas y capacitación](../archive/2026-12-08/qa-fases/qa-fase-52/soluciones-barrios-1440.webp) · [Contacto](../archive/2026-12-08/qa-fases/qa-fase-52/contacto-1440.webp) · [Menú móvil](../archive/2026-12-08/qa-fases/qa-fase-52/menu-390.webp)
 
-El inicio de fábrica usa el conjunto comercial. La primera apertura de un perfil con las tres escenas anteriores exactas, en orden, adopta el catálogo y registra la inicialización en una transacción IndexedDB. Los registros personalizados, el orden y los estados válidos se conservan. Desde Studio, el botón **Añadir banners faltantes** agrega solo los identificadores comerciales ausentes. La versión de IndexedDB sigue en 2. Las imágenes, las opciones del carrusel y la identidad con su correo conservan las claves anteriores. `/?cinematic=comercial` carga el conjunto de referencia y `/?cinematic=demo` carga las tres configuraciones históricas. [Studio y catálogo](qa-fase-52/studio-1440.webp) · [Timeline](qa-fase-52/studio-timeline-1440.webp)
+El inicio de fábrica usa el conjunto comercial. La primera apertura de un perfil con las tres escenas anteriores exactas, en orden, adopta el catálogo y registra la inicialización en una transacción IndexedDB. Los registros personalizados, el orden y los estados válidos se conservan. Desde Studio, el botón **Añadir banners faltantes** agrega solo los identificadores comerciales ausentes. La versión de IndexedDB sigue en 2. Las imágenes, las opciones del carrusel y la identidad con su correo conservan las claves anteriores. `/?cinematic=comercial` carga el conjunto de referencia y `/?cinematic=demo` carga las tres configuraciones históricas. [Studio y catálogo](../archive/2026-12-08/qa-fases/qa-fase-52/studio-1440.webp) · [Timeline](../archive/2026-12-08/qa-fases/qa-fase-52/studio-timeline-1440.webp)
 
 ### Portafolio
 
@@ -555,7 +555,7 @@ El inicio de fábrica usa el conjunto comercial. La primera apertura de un perfi
 | Bandeja de solicitudes | Demo interactiva | Software Engineering Lab con registros ficticios. |
 | Flujo de aprobación | Demo interactiva | Automation & Integration Lab con escenarios y registro de eventos. |
 
-Las cuatro vistas previas son capturas de las herramientas y se sirven desde `assets/images/portfolio/`. El acceso queda en la cabecera, el menú móvil, el índice, el pie y el centro del universo. Los accesos interactivos recuperan el foco y el desplazamiento de la ficha al volver. [Portafolio en escritorio](qa-fase-52/portafolio-1440.webp) · [Demos](qa-fase-52/portafolio-demos-1440.webp) · [Portafolio móvil](qa-fase-52/portafolio-390.webp)
+Las cuatro vistas previas son capturas de las herramientas y se sirven desde `assets/images/portfolio/`. El acceso queda en la cabecera, el menú móvil, el índice, el pie y el centro del universo. Los accesos interactivos recuperan el foco y el desplazamiento de la ficha al volver. [Portafolio en escritorio](../archive/2026-12-08/qa-fases/qa-fase-52/portafolio-1440.webp) · [Demos](../archive/2026-12-08/qa-fases/qa-fase-52/portafolio-demos-1440.webp) · [Portafolio móvil](../archive/2026-12-08/qa-fases/qa-fase-52/portafolio-390.webp)
 
 ### Recursos y decisiones visuales
 
@@ -581,20 +581,20 @@ Las indicaciones compartieron un encuadre 16:9, sujeto a la derecha compatible c
 | Portada y Studio | `js/banners.data.js`, `js/banners.repository.js`, `js/main.js`, `js/carousel.js`, `admin.html`, `js/admin.js`, `css/admin.css`. |
 | Destinos | `experience.html`, `labs.html`, `js/spatial-navigation.js`, `js/lab-catalog.js`, `js/labs.js`. |
 | Recursos | Doce variantes nuevas `assets/images/orbital-*.webp` y cuatro vistas en `assets/images/portfolio/`. |
-| Validación | `tests/commercial.test.mjs`, `tests/commercial-browser.mjs`, ajustes de las suites heredadas y `docs/qa-fase-52/`. |
+| Validación | `tests/commercial.test.mjs`, `tests/commercial-browser.mjs`, ajustes de las suites heredadas y `archive/2026-12-08/qa-fases/qa-fase-52/`. |
 
 ### Verificación
 
 | Prueba | Resultado |
 | --- | --- |
 | Suite unitaria y sintaxis | **39/39** aprobadas, incluidas 35 heredadas y cuatro de catálogo, anuncio vecinal, adopción y portafolio. Sintaxis verificada en 57 archivos JavaScript. |
-| Portada y portafolio | Chrome 158 y Opera GX con Chromium 157 verificaron los seis banners y las tarjetas a 1920, 1440, 1280, 1024, 768, 430, 390, 360 y 320 px. A 320 px se usaron dos alturas, 740 y 568 px. Se midieron intersecciones entre títulos, CTA, controles, cabecera y tarjetas, además del ancho de página. Se probaron teclado, deslizamiento táctil, avance automático y pausa. Cero errores de consola y recursos fallidos. [Chrome](qa-fase-52/comercial-chromium.json) · [Opera GX](qa-fase-52/comercial-opera-gx.json) |
+| Portada y portafolio | Chrome 158 y Opera GX con Chromium 157 verificaron los seis banners y las tarjetas a 1920, 1440, 1280, 1024, 768, 430, 390, 360 y 320 px. A 320 px se usaron dos alturas, 740 y 568 px. Se midieron intersecciones entre títulos, CTA, controles, cabecera y tarjetas, además del ancho de página. Se probaron teclado, deslizamiento táctil, avance automático y pausa. Cero errores de consola y recursos fallidos. [Chrome](../archive/2026-12-08/qa-fases/qa-fase-52/comercial-chromium.json) · [Opera GX](../archive/2026-12-08/qa-fases/qa-fase-52/comercial-opera-gx.json) |
 | CTA y contacto | Selección desde los seis banners, enlaces secundarios, conservación del borrador, resumen opcional de laboratorio y nombre comercial completo en la consulta preparada. Se verificaron salida y retorno de los tres accesos del portafolio a otras vistas. |
 | Studio y persistencia | Edición y publicación local de un banner comercial, siete pistas de la escena, lectura tras recarga y demostraciones de tres y seis escenas. Pruebas aisladas de IndexedDB con catálogo previo original, catálogo Orbital y perfil personalizado. Se verificaron adición idempotente, ajustes, medios, identidad y correo guardado. |
-| Regresión visual y VPS | 12 resoluciones, siete escalas CSS equivalentes de zoom y medidas de cabecera en Chromium. Tres tamaños de escritorio y un tamaño móvil para el esquema VPS. [Visual](qa-fase-52/visual/visual-chromium.json) · [VPS](qa-fase-52/vps-geometria.json) |
-| Universo y laboratorios | Se recorrieron seis destinos y se ejecutaron las operaciones de los cuatro módulos. Ambas sesiones de 60 s sostuvieron 60 FPS, con p95 de 17,0 ms en el universo y 17,2 ms en laboratorios. Cero errores de consola y tareas largas. [Universo](qa-fase-52/espacial-regresion.json) · [Laboratorios](qa-fase-52/labs/laboratorios.json) |
+| Regresión visual y VPS | 12 resoluciones, siete escalas CSS equivalentes de zoom y medidas de cabecera en Chromium. Tres tamaños de escritorio y un tamaño móvil para el esquema VPS. [Visual](../archive/2026-12-08/qa-fases/qa-fase-52/visual/visual-chromium.json) · [VPS](../archive/2026-12-08/qa-fases/qa-fase-52/vps-geometria.json) |
+| Universo y laboratorios | Se recorrieron seis destinos y se ejecutaron las operaciones de los cuatro módulos. Ambas sesiones de 60 s sostuvieron 60 FPS, con p95 de 17,0 ms en el universo y 17,2 ms en laboratorios. Cero errores de consola y tareas largas. [Universo](../archive/2026-12-08/qa-fases/qa-fase-52/espacial-regresion.json) · [Laboratorios](../archive/2026-12-08/qa-fases/qa-fase-52/labs/laboratorios.json) |
 
-La serie de rendimiento usó Chrome 158, GTX 1050 Ti, DPR 1 y tres repeticiones por modo, en serie. La tabla registra medianas de FPS y p95 en milisegundos. [Fase 5.1](qa-fase-51/landing-rendimiento.json) · [Fase 5.2](qa-fase-52/landing-rendimiento.json)
+La serie de rendimiento usó Chrome 158, GTX 1050 Ti, DPR 1 y tres repeticiones por modo, en serie. La tabla registra medianas de FPS y p95 en milisegundos. [Fase 5.1](../archive/2026-12-08/qa-fases/qa-fase-51/landing-rendimiento.json) · [Fase 5.2](../archive/2026-12-08/qa-fases/qa-fase-52/landing-rendimiento.json)
 
 | Vista | Estática | Cambio de banner | Scroll completo |
 | --- | --- | --- | --- |
@@ -609,13 +609,13 @@ Usar Node 24 con el servidor local en el puerto 5500 y cada navegador de prueba 
 
 ```powershell
 npm.cmd test
-node tests/commercial-browser.mjs 9264 docs/qa-fase-52 chromium
-node tests/commercial-browser.mjs 9265 docs/qa-fase-52 opera-gx --solo-informe
-node tests/visual-browser.mjs 9264 docs/qa-fase-52/visual chromium
-node tests/vps-layout-browser.mjs 9264 docs/qa-fase-52
-node tests/scroll-benchmark.mjs 9264 docs/qa-fase-52/landing-rendimiento.json comercial
-node tests/spatial-browser.mjs 9264 docs/qa-fase-52 1 espacial-regresion.json
-node tests/labs-browser.mjs 9264 docs/qa-fase-52/labs 60
+node tests/commercial-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52 chromium
+node tests/commercial-browser.mjs 9265 archive/2026-12-08/qa-fases/qa-fase-52 opera-gx --solo-informe
+node tests/visual-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52/visual chromium
+node tests/vps-layout-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52
+node tests/scroll-benchmark.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52/landing-rendimiento.json comercial
+node tests/spatial-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52 1 espacial-regresion.json
+node tests/labs-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52/labs 60
 ```
 
 El sitio opera en loopback. La consulta genera texto local y ofrece abrir el correo cuando se configura un destinatario. El portafolio inicial presenta herramientas propias, prototipos y demos con datos ficticios. Quedan pendientes la inspección en el perfil habitual, pruebas en dispositivos físicos, Safari y Firefox, y la aprobación visual requerida para continuar.
@@ -657,30 +657,30 @@ Ambas referencias organizan su oferta con liderazgo visual de un mensaje princip
 | Identidad | `css/variables.css`, `js/brand-settings.js`, `js/brand.js`, `brand.html`, `css/brand-panel.css` y los metadatos de las vistas. |
 | Interfaz pública | `index.html`, `css/landing.css`, `css/scene.css`, `js/carousel.js`, `js/scroll-chapters.js`, `js/landing.js`, `js/technology-carousel.js`, `css/spatial.css`, `css/labs.css`. |
 | Redes, equipo y portafolio | `assets/images/social-icons.svg`, `assets/images/portfolio/{infraestructura,diseno}.webp`, `js/social-channels.js`, `js/team-data.js`, `js/team.js`, `js/team-panel.js`, `js/banners.repository.js`, `js/spatial-navigation.js`. |
-| Validación | `tests/blue-titanium.test.mjs`, `tests/blue-titanium-browser.mjs`, pruebas heredadas adaptadas y `docs/qa-fase-52-blue/`. |
+| Validación | `tests/blue-titanium.test.mjs`, `tests/blue-titanium-browser.mjs`, pruebas heredadas adaptadas y `archive/2026-12-08/qa-fases/qa-fase-52-blue/`. |
 
 ### Capturas
 
 | Recorrido | Evidencia |
 | --- | --- |
-| Portada y capacidades | [Portada escritorio](qa-fase-52-blue/portada-blue-1440.webp) · [Portada móvil](qa-fase-52-blue/portada-blue-390.webp) · [Dos fichas](qa-fase-52-blue/tecnologia-1440.webp) · [Vista móvil](qa-fase-52-blue/tecnologia-390.webp) |
-| Equipo | [Escritorio](qa-fase-52-blue/quienes-somos-1440.webp) · [Móvil](qa-fase-52-blue/quienes-somos-390.webp) · [Edición local](qa-fase-52-blue/editor-equipo-1440.webp) |
-| Canales sociales | [Contacto](qa-fase-52-blue/redes-contacto-1440.webp) · [Pie](qa-fase-52-blue/pie-1440.webp) · [Menú móvil](qa-fase-52-blue/menu-social-390.webp) |
-| Portafolio y Studio | [Portafolio](qa-fase-52-blue/portafolio-1440.webp) · [Demos de gestión y automatización](qa-fase-52-blue/portafolio-demos-1440.webp) · [Demos de infraestructura y diseño](qa-fase-52-blue/portafolio-infra-diseno-1440.webp) · [Studio](qa-fase-52-blue/studio-1440.webp) · [Timeline](qa-fase-52-blue/studio-timeline-1440.webp) |
-| Universo y laboratorios | [Universo](qa-fase-52-blue/visual/universo.webp) · [Software](qa-fase-52-blue/labs/software-1440.webp) · [Infraestructura](qa-fase-52-blue/labs/infraestructura-1440.webp) · [Automatización](qa-fase-52-blue/labs/automatizacion-1440.webp) · [Diseño](qa-fase-52-blue/labs/diseno-1440.webp) |
+| Portada y capacidades | [Portada escritorio](../archive/2026-12-08/qa-fases/qa-fase-52-blue/portada-blue-1440.webp) · [Portada móvil](../archive/2026-12-08/qa-fases/qa-fase-52-blue/portada-blue-390.webp) · [Dos fichas](../archive/2026-12-08/qa-fases/qa-fase-52-blue/tecnologia-1440.webp) · [Vista móvil](../archive/2026-12-08/qa-fases/qa-fase-52-blue/tecnologia-390.webp) |
+| Equipo | [Escritorio](../archive/2026-12-08/qa-fases/qa-fase-52-blue/quienes-somos-1440.webp) · [Móvil](../archive/2026-12-08/qa-fases/qa-fase-52-blue/quienes-somos-390.webp) · [Edición local](../archive/2026-12-08/qa-fases/qa-fase-52-blue/editor-equipo-1440.webp) |
+| Canales sociales | [Contacto](../archive/2026-12-08/qa-fases/qa-fase-52-blue/redes-contacto-1440.webp) · [Pie](../archive/2026-12-08/qa-fases/qa-fase-52-blue/pie-1440.webp) · [Menú móvil](../archive/2026-12-08/qa-fases/qa-fase-52-blue/menu-social-390.webp) |
+| Portafolio y Studio | [Portafolio](../archive/2026-12-08/qa-fases/qa-fase-52-blue/portafolio-1440.webp) · [Demos de gestión y automatización](../archive/2026-12-08/qa-fases/qa-fase-52-blue/portafolio-demos-1440.webp) · [Demos de infraestructura y diseño](../archive/2026-12-08/qa-fases/qa-fase-52-blue/portafolio-infra-diseno-1440.webp) · [Studio](../archive/2026-12-08/qa-fases/qa-fase-52-blue/studio-1440.webp) · [Timeline](../archive/2026-12-08/qa-fases/qa-fase-52-blue/studio-timeline-1440.webp) |
+| Universo y laboratorios | [Universo](../archive/2026-12-08/qa-fases/qa-fase-52-blue/visual/universo.webp) · [Software](../archive/2026-12-08/qa-fases/qa-fase-52-blue/labs/software-1440.webp) · [Infraestructura](../archive/2026-12-08/qa-fases/qa-fase-52-blue/labs/infraestructura-1440.webp) · [Automatización](../archive/2026-12-08/qa-fases/qa-fase-52-blue/labs/automatizacion-1440.webp) · [Diseño](../archive/2026-12-08/qa-fases/qa-fase-52-blue/labs/diseno-1440.webp) |
 
 ### Resultados
 
 | Prueba | Resultado |
 | --- | --- |
 | Suite y sintaxis | **42/42** aprobadas, incluidas tres pruebas nuevas. Se comprobaron 64 archivos JavaScript. |
-| Blue Titanium | Chrome 158 y Opera GX con Chromium 157 comprobaron siete tamaños entre 320 y 1440 px. Se verificaron el preset, el carrusel de capacidades y su gesto táctil, el contador oculto, los iconos, los avisos sociales, su área de toque y los perfiles provisionales. Se midieron intersecciones de controles y cabecera. Ambos recorridos terminaron con cero errores de consola y cero recursos fallidos. [Chrome](qa-fase-52-blue/blue-titanium.json) · [Opera GX](qa-fase-52-blue/blue-titanium-opera-gx.json) |
+| Blue Titanium | Chrome 158 y Opera GX con Chromium 157 comprobaron siete tamaños entre 320 y 1440 px. Se verificaron el preset, el carrusel de capacidades y su gesto táctil, el contador oculto, los iconos, los avisos sociales, su área de toque y los perfiles provisionales. Se midieron intersecciones de controles y cabecera. Ambos recorridos terminaron con cero errores de consola y cero recursos fallidos. [Chrome](../archive/2026-12-08/qa-fases/qa-fase-52-blue/blue-titanium.json) · [Opera GX](../archive/2026-12-08/qa-fases/qa-fase-52-blue/blue-titanium-opera-gx.json) |
 | Editor de equipo | Alta, cambio de orden, visibilidad, foto WebP, enlaces HTTPS, actualización en otra pestaña y recarga en el mismo navegador. La identidad personalizada, los banners y las opciones de portada conservaron sus valores en los ensayos. |
-| Portada y portafolio | En diez tamaños se cargaron los seis banners, las seis fichas y sus recursos. Se ejecutaron flechas, teclado, deslizamiento, autoplay, pausa, CTA, contacto e historial. Se verificó Studio con una edición real y siete pistas de timeline. [Informe comercial](qa-fase-52-blue/comercial-chromium.json) |
-| Cabecera y regresión | Chrome verificó 12 resoluciones y siete escalas CSS de zoom, incluidas geometría, anclas, preset e identidad personalizada. También se verificó el esquema VPS en tres tamaños de escritorio y uno móvil. [Visual](qa-fase-52-blue/visual/visual-chromium.json) · [Geometría VPS](qa-fase-52-blue/vps-geometria.json) |
-| Universo y laboratorios | Se verificaron los seis destinos y las operaciones de los cuatro laboratorios. Las sesiones de 60 segundos registraron 59,9 y 59,5 FPS respectivamente, con p95 de 16,8 ms en ambas. [Universo](qa-fase-52-blue/espacial-regresion.json) · [Laboratorios](qa-fase-52-blue/labs/laboratorios.json) |
+| Portada y portafolio | En diez tamaños se cargaron los seis banners, las seis fichas y sus recursos. Se ejecutaron flechas, teclado, deslizamiento, autoplay, pausa, CTA, contacto e historial. Se verificó Studio con una edición real y siete pistas de timeline. [Informe comercial](../archive/2026-12-08/qa-fases/qa-fase-52-blue/comercial-chromium.json) |
+| Cabecera y regresión | Chrome verificó 12 resoluciones y siete escalas CSS de zoom, incluidas geometría, anclas, preset e identidad personalizada. También se verificó el esquema VPS en tres tamaños de escritorio y uno móvil. [Visual](../archive/2026-12-08/qa-fases/qa-fase-52-blue/visual/visual-chromium.json) · [Geometría VPS](../archive/2026-12-08/qa-fases/qa-fase-52-blue/vps-geometria.json) |
+| Universo y laboratorios | Se verificaron los seis destinos y las operaciones de los cuatro laboratorios. Las sesiones de 60 segundos registraron 59,9 y 59,5 FPS respectivamente, con p95 de 16,8 ms en ambas. [Universo](../archive/2026-12-08/qa-fases/qa-fase-52-blue/espacial-regresion.json) · [Laboratorios](../archive/2026-12-08/qa-fases/qa-fase-52-blue/labs/laboratorios.json) |
 
-La GTX 1050 Ti procesó las 18 repeticiones de la serie final de landing con cero tareas largas. El p95 individual estuvo entre 16,8 y 17,7 ms. La tabla compara las medianas del catálogo anterior y su evolución Blue Titanium. [Informe de rendimiento](qa-fase-52-blue/landing-rendimiento.json)
+La GTX 1050 Ti procesó las 18 repeticiones de la serie final de landing con cero tareas largas. El p95 individual estuvo entre 16,8 y 17,7 ms. La tabla compara las medianas del catálogo anterior y su evolución Blue Titanium. [Informe de rendimiento](../archive/2026-12-08/qa-fases/qa-fase-52-blue/landing-rendimiento.json)
 
 | Pantalla | Cambio de banner | Scroll completo |
 | --- | --- | --- |
@@ -689,14 +689,14 @@ La GTX 1050 Ti procesó las 18 repeticiones de la serie final de landing con cer
 
 ```powershell
 npm.cmd test
-node tests/blue-titanium-browser.mjs 9264 docs/qa-fase-52-blue
-node tests/blue-titanium-browser.mjs 9265 docs/qa-fase-52-blue opera-gx --solo-informe
-node tests/commercial-browser.mjs 9264 docs/qa-fase-52-blue chromium
-node tests/visual-browser.mjs 9264 docs/qa-fase-52-blue/visual chromium
-node tests/vps-layout-browser.mjs 9264 docs/qa-fase-52-blue
-node tests/spatial-browser.mjs 9264 docs/qa-fase-52-blue 1 espacial-regresion.json
-node tests/labs-browser.mjs 9264 docs/qa-fase-52-blue/labs 60
-node tests/scroll-benchmark.mjs 9264 docs/qa-fase-52-blue/landing-rendimiento.json comercial
+node tests/blue-titanium-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52-blue
+node tests/blue-titanium-browser.mjs 9265 archive/2026-12-08/qa-fases/qa-fase-52-blue opera-gx --solo-informe
+node tests/commercial-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52-blue chromium
+node tests/visual-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52-blue/visual chromium
+node tests/vps-layout-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52-blue
+node tests/spatial-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52-blue 1 espacial-regresion.json
+node tests/labs-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52-blue/labs 60
+node tests/scroll-benchmark.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-52-blue/landing-rendimiento.json comercial
 ```
 
 Las fichas reales y las URL sociales oficiales quedan pendientes de confirmación. La edición se guarda por navegador y origen en el sitio local. Queda pendiente la revisión en el perfil habitual y en dispositivos físicos, Safari y Firefox.
@@ -723,10 +723,10 @@ Reproducción con Node 24, el servidor en el puerto 5500 y Chrome de prueba con 
 
 ```powershell
 npm.cmd test
-node tests/express-browser.mjs 9264 docs/qa-fase-53
+node tests/express-browser.mjs 9264 archive/2026-12-08/qa-fases/qa-fase-53
 ```
 
-[Informe dirigido](qa-fase-53/express.json) · [Portada y cabecera](qa-fase-53/portada-1440.webp) · [Equipo en escritorio](qa-fase-53/equipo-1440.webp) · [Equipo en móvil](qa-fase-53/equipo-390.webp)
+[Informe dirigido](../archive/2026-12-08/qa-fases/qa-fase-53/express.json) · [Portada y cabecera](../archive/2026-12-08/qa-fases/qa-fase-53/portada-1440.webp) · [Equipo en escritorio](../archive/2026-12-08/qa-fases/qa-fase-53/equipo-1440.webp) · [Equipo en móvil](../archive/2026-12-08/qa-fases/qa-fase-53/equipo-390.webp)
 
 ## Fase 5.4 · Refinamiento de carruseles y composición visual
 
@@ -752,14 +752,14 @@ Refinamiento focalizado sobre la landing de Final Frontier Tech conservando inta
 
 ### Evidencias y capturas (Fase 5.4)
 
-- Escritorio `1440×900`: [Capacidades](qa-fase-54/capacidades-1440x900.webp) · [Soluciones](qa-fase-54/soluciones-1440x900.webp) · [Contacto](qa-fase-54/contacto-1440x900.webp)
-- Escritorio `1366×768`: [Capacidades](qa-fase-54/capacidades-1366x768.webp) · [Soluciones](qa-fase-54/soluciones-1366x768.webp) · [Contacto](qa-fase-54/contacto-1366x768.webp)
-- Móvil `390×844`: [Capacidades](qa-fase-54/capacidades-390.webp) · [Soluciones](qa-fase-54/soluciones-390.webp) · [Contacto](qa-fase-54/contacto-390.webp)
-- Informe JSON: [qa-54.json](qa-fase-54/qa-54.json)
+- Escritorio `1440×900`: [Capacidades](../archive/2026-12-08/qa-fases/qa-fase-54/capacidades-1440x900.webp) · [Soluciones](../archive/2026-12-08/qa-fases/qa-fase-54/soluciones-1440x900.webp) · [Contacto](../archive/2026-12-08/qa-fases/qa-fase-54/contacto-1440x900.webp)
+- Escritorio `1366×768`: [Capacidades](../archive/2026-12-08/qa-fases/qa-fase-54/capacidades-1366x768.webp) · [Soluciones](../archive/2026-12-08/qa-fases/qa-fase-54/soluciones-1366x768.webp) · [Contacto](../archive/2026-12-08/qa-fases/qa-fase-54/contacto-1366x768.webp)
+- Móvil `390×844`: [Capacidades](../archive/2026-12-08/qa-fases/qa-fase-54/capacidades-390.webp) · [Soluciones](../archive/2026-12-08/qa-fases/qa-fase-54/soluciones-390.webp) · [Contacto](../archive/2026-12-08/qa-fases/qa-fase-54/contacto-390.webp)
+- Informe JSON: [qa-54.json](../archive/2026-12-08/qa-fases/qa-fase-54/qa-54.json)
 
 ### Archivos modificados
 
-- `js/technology-carousel.js`, `js/landing.js`, `index.html`, `css/landing.css`, `css/scroll.css`, `tests/blue-titanium.test.mjs`, `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md` y `docs/qa-fase-54/`.
+- `js/technology-carousel.js`, `js/landing.js`, `index.html`, `css/landing.css`, `css/scroll.css`, `tests/blue-titanium.test.mjs`, `docs/CONTEXTO_NUEVO_CHAT.md`, `docs/QA_MANUAL.md` y `archive/2026-12-08/qa-fases/qa-fase-54/`.
 
 ## Fase 6.0 · Infraestructura modular y portafolio cinematográfico
 

@@ -111,3 +111,8 @@ export function buildConsultationSummary({
   lines.push('', clean(mensaje));
   return lines.join('\n');
 }
+
+export function createDemoReferenceCode(seed = Date.now()) {
+  const numeric = Math.abs(Math.trunc(Number(seed) || 0)) % 9000 + 1000;
+  return `FFT-DEMO-${numeric}`;
+}

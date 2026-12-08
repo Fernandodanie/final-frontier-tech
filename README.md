@@ -62,7 +62,7 @@ npm test
 ```
 
 - Fase 7.1: **66/66 pruebas unitarias aprobadas**, contenedor `fft-landing` construido y verificado localmente en estado `healthy` sobre `127.0.0.1:8310` (`~13,6 MiB` RAM), QA de navegador en sesión limpia sin errores y `git diff --check` limpio. [Guía de despliegue VPS](docs/DEPLOYMENT_VPS.md) · [Historial y protocolos de QA](docs/QA_MANUAL.md)
-- Las evidencias históricas de `docs/qa-*` suman 34,4 MB, aproximadamente el 92 % de los 37,5 MB de los archivos visibles del proyecto, fuera de `.git`. Se conservan para la presentación. La optimización del tamaño queda para una fase posterior.
+- Las evidencias históricas de QA y los scripts manuales de navegador se conservan ordenados y fechados en [archive/INDEX.md](archive/INDEX.md) (excluidos de la imagen Docker).
 
 ## Estructura del repositorio
 
@@ -84,9 +84,10 @@ css/                   Tokens Blue Titanium y estilos por vista
 js/                    Motores de portada, scroll, carruseles, Quick Explorer, Smart Consultation, universo, labs y Studio
 assets/images/         Logotipo FFT, variantes WebP comerciales/Orbital, capturas de portafolio e iconos sociales
 vendor/                Anime.js 4.5.0 (MIT) y conversor local WebP/SVG vtracer (MIT)
-tests/                 Pruebas unitarias y guiones reproducibles de QA en navegador
-docs/                  Continuidad, estructura de referencia y registros QA
-server.mjs             Servidor HTTP local sin dependencias
+tests/                 14 suites automatizadas (`npm test`)
+docs/                  Continuidad, guía VPS, estructura de referencia y registro QA
+archive/               Archivo histórico fechado (evidencias QA por fase y scripts manuales) con `INDEX.md`
+server.mjs             Servidor HTTP local/público sin dependencias (`npm start` / `npm run start:public`)
 package.json           Scripts start y test
 Iniciar_Windows.bat    Acceso rápido en Windows
 ```

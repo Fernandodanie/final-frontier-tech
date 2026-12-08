@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { openTestBrowser, wait } from './browser-cdp.mjs';
-import { COMMERCIAL_SERVICES } from '../js/commercial-services.js';
+import { COMMERCIAL_SERVICES } from '../../../js/commercial-services.js';
 
 const port = Number(process.argv[2] || 9264);
-const output = process.argv[3] || 'docs/qa-fase-53';
+const output = process.argv[3] || 'archive/2026-12-08/qa-fases/qa-fase-53';
 const origin = 'http://localhost:5500';
 const client = await openTestBrowser(port);
 const { page } = client;

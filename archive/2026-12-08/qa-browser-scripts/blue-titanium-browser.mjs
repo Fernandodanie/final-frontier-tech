@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { connect, openTestBrowser, wait } from './browser-cdp.mjs';
 
 const port = Number(process.argv[2] || 9264);
-const output = process.argv[3] || 'docs/qa-fase-52-blue';
+const output = process.argv[3] || 'archive/2026-12-08/qa-fases/qa-fase-52-blue';
 const engine = process.argv[4] || '';
 const capture = !process.argv.includes('--solo-informe');
 const origin = 'http://localhost:5500';

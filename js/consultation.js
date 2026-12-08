@@ -7,6 +7,7 @@ import {
   CONTACT_CHANNELS,
   PROJECT_STAGES,
   buildConsultationSummary,
+  createDemoReferenceCode,
   findConsultationNeed,
 } from './consultation-data.js';
 import { contactEmail } from './contact-channels.js';
@@ -33,6 +34,8 @@ export function initSmartConsultation(scrollToElement) {
   const status = document.querySelector('#contact-status');
   const note = document.querySelector('#contact-note');
   const copyBtn = document.querySelector('#copy-contact');
+  const simulateBtn = document.querySelector('#simulate-contact');
+  const downloadBtn = document.querySelector('#download-contact');
   const serviceField = form.elements.servicio;
   const stageField = form.elements.estado;
   const timelineField = form.elements.plazo;
@@ -50,6 +53,18 @@ export function initSmartConsultation(scrollToElement) {
   let currentStep = 1;
   let referenceLabel = '';
   let stepAnimation = null;
+  let demoTimer = 0;
+  const simulateDefaultLabel = simulateBtn?.textContent ?? 'Simular envío (Demo)';
+
+  function resetDemoSimulation() {
+    if (!demoTimer) return;
+    clearTimeout(demoTimer);
+    demoTimer = 0;
+    if (simulateBtn) {
+      simulateBtn.disabled = false;
+      simulateBtn.textContent = simulateDefaultLabel;
+    }
+  }
 
   const needButtons = new Map();
   if (needGrid) {
@@ -153,6 +168,7 @@ export function initSmartConsultation(scrollToElement) {
   }
 
   function goToStep(step, { animate = true, focus = false } = {}) {
+    resetDemoSimulation();
     const next = Math.max(1, Math.min(3, step));
     currentStep = next;
     form.dataset.consultationStep = String(next);
@@ -361,6 +377,46 @@ export function initSmartConsultation(scrollToElement) {
       selection.addRange(range);
       status.textContent = 'Selecciona y copia el texto manualmente. La consulta todavía no se ha enviado.';
     }
+  });
+
+  // shortcut: demo submission lives only in sessionStorage; replace with POST /api/consultations when backend exists
+  simulateBtn?.addEventListener('click', () => {
+    if (!text.textContent.trim() || simulateBtn.disabled) return;
+    simulateBtn.disabled = true;
+    simulateBtn.textContent = 'Simulando envío…';
+    status.textContent = 'Registrando solicitud de prueba en el navegador…';
+    const complete = () => {
+      demoTimer = 0;
+      const code = createDemoReferenceCode();
+      try {
+        const parsed = JSON.parse(sessionStorage.getItem('fft_demo_consultations_v1') || '[]');
+        const stored = Array.isArray(parsed) ? parsed : [];
+        stored.push({ code, at: new Date().toISOString(), summary: text.textContent });
+        sessionStorage.setItem('fft_demo_consultations_v1', JSON.stringify(stored.slice(-10)));
+      } catch { /* Private browsing may disable sessionStorage. */ }
+      simulateBtn.disabled = false;
+      simulateBtn.textContent = simulateDefaultLabel;
+      status.textContent = `Envío simulado en modo prototipo · Código ${code}. (No se envió ningún correo real; puedes copiar o descargar el resumen).`;
+    };
+    resetDemoSimulation();
+    if (reduced.matches) complete();
+    else {
+      simulateBtn.disabled = true;
+      simulateBtn.textContent = 'Simulando envío…';
+      demoTimer = setTimeout(complete, 420);
+    }
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!text.textContent.trim()) return;
+    const blob = new Blob([text.textContent + '\n'], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'consulta-fft-demo.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = 'Resumen descargado como consulta-fft-demo.txt (modo prototipo).';
   });
 
   syncNeedSelection();

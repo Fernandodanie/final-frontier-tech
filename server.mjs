@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { createReadStream } from 'node:fs';
 import { open, realpath } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -10,6 +11,13 @@ const INTERNAL_PAGES = new Set(['admin.html', 'preview.html', 'brand.html', 'des
 const DEV_PAGES = new Set([...PUBLIC_PAGES, ...INTERNAL_PAGES]);
 const DIRECTORIES = new Set(['css', 'js', 'assets', 'vendor']);
 const DESIGN_SYSTEM_ASSETS = new Set(['fft-tokens.css', 'fft-components.css', 'fft-components.js', 'fft-design-tokens.json']);
+const INTERNAL_ONLY_PREFIXES = new Set([
+  'css/admin.css', 'css/brand-panel.css', 'css/scene-studio.css', 'css/design-system-showcase.css',
+  'js/admin.js', 'js/brand-panel.js', 'js/team-panel.js', 'js/scene-studio.js', 'js/action-editor.js',
+  'js/framing-editor.js', 'js/design-system-showcase.js', 'js/image-comparison.js',
+  'js/image-converter.js', 'js/svg-publication.js',
+]);
+const RANGE_TYPES = new Set(['video/webm', 'video/mp4']);
 const VALID_MODES = new Set(['development', 'public']);
 
 const types = {
@@ -21,12 +29,19 @@ const types = {
   '.woff2': 'font/woff2', '.json': 'application/json',
 };
 
-const headers = {
-  'Cache-Control': 'no-store',
-  'Referrer-Policy': 'same-origin',
-  'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'SAMEORIGIN',
-};
+function securityHeaders(mode = 'development') {
+  const isPublic = mode === 'public';
+  const csp = isPublic
+    ? "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    : "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+  return {
+    'Content-Security-Policy': csp,
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'Referrer-Policy': 'same-origin',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': isPublic ? 'DENY' : 'SAMEORIGIN',
+  };
+}
 
 export function parseServerConfig(env = process.env) {
   const rawMode = (env.APP_MODE ?? 'development').trim().toLowerCase();
@@ -51,7 +66,8 @@ export function parseServerConfig(env = process.env) {
 export function sanitizePublicLandingHtml(html) {
   return html
     .replace(/^[ \t]*<a\b[^>]*\bdata-local-admin\b[^>]*>[\s\S]*?<\/a>[ \t]*\r?\n?/gm, '')
-    .replace('<span class="footer-heading">Herramientas locales</span>', '<span class="footer-heading">Navegación</span>');
+    .replace('<span class="footer-heading">Herramientas locales</span>', '<span class="footer-heading">Navegación</span>')
+    .replace('<small>Final Frontier Tech · Vista de presentación local</small>', '<small>Final Frontier Tech · Prototipo comercial</small>');
 }
 
 function segmentIsValid(segment) {
@@ -68,6 +84,10 @@ function publicType(segments, mode = 'development') {
   }
   if (!DIRECTORIES.has(segments[0]) || segments.some(segment =>
     segment.startsWith('.') || /(?:^|[._-])(?:env|credentials?|secrets?|private|tokens?|passwords?)(?:[._-]|$)/i.test(segment))) return null;
+  if (mode === 'public') {
+    const rel = segments.join('/');
+    if (INTERNAL_ONLY_PREFIXES.has(rel) || (segments[0] === 'vendor' && segments[1] === 'vtracer')) return null;
+  }
   const extension = path.extname(segments.at(-1)).toLowerCase();
   return extension !== '.html' && Object.hasOwn(types, extension) ? types[extension] : null;
 }
@@ -93,37 +113,112 @@ export async function resolvePublicRequest(authorizedRoot, segments, { mode = 'd
   return { canonical, type };
 }
 
-function respond(req, res, status, message, extra = {}) {
-  res.writeHead(status, { ...headers, 'Content-Type': 'text/plain; charset=utf-8', ...extra });
+function parseByteRange(header, size) {
+  if (typeof header !== 'string' || !size) return null;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!match || (!match[1] && !match[2])) return null;
+  let start;
+  let end;
+  if (!match[1]) {
+    const suffix = Number(match[2]);
+    if (!Number.isSafeInteger(suffix) || suffix <= 0) return 'invalid';
+    start = Math.max(0, size - suffix);
+    end = size - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+    if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= size || end < start) return 'invalid';
+  }
+  return { start, end };
+}
+
+function etagMatches(header, etag) {
+  if (typeof header !== 'string' || !etag) return false;
+  return header.split(',').some(tag => {
+    const token = tag.trim();
+    return token === '*' || token === etag || token.replace(/^W\//, '') === etag.replace(/^W\//, '');
+  });
+}
+
+function respond(req, res, status, message, extra = {}, mode = 'development') {
+  res.writeHead(status, {
+    ...securityHeaders(mode),
+    'Cache-Control': 'no-store',
+    'Content-Type': 'text/plain; charset=utf-8',
+    ...extra,
+  });
   res.end(req.method === 'HEAD' ? undefined : message);
 }
 
 export function createAppServer({ authorizedRoot = root, mode = 'development' } = {}) {
-  return http.createServer(async (req, res) => {
+  const baseHeaders = securityHeaders(mode);
+  const server = http.createServer(async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
-      return respond(req, res, 405, 'Método no permitido', { Allow: 'GET, HEAD' });
+      return respond(req, res, 405, 'Método no permitido', { Allow: 'GET, HEAD' }, mode);
     }
 
     const rawPath = (req.url || '/').split('?', 1)[0];
     if (rawPath === '/healthz') {
-      return respond(req, res, 200, 'ok\n');
+      return respond(req, res, 200, 'ok\n', {}, mode);
     }
 
     let segments;
     try {
       segments = requestSegments(req.url || '/');
     } catch {
-      return respond(req, res, 400, 'Ruta inválida');
+      return respond(req, res, 400, 'Ruta inválida', {}, mode);
     }
     let file;
     try {
       const resolved = await resolvePublicRequest(authorizedRoot, segments, { mode });
-      if (!resolved) return respond(req, res, 404, 'No encontrado');
+      if (!resolved) return respond(req, res, 404, 'No encontrado', {}, mode);
       const { canonical, type } = resolved;
       file = await open(canonical, 'r');
       const info = await file.stat();
-      if (!info.isFile()) return respond(req, res, 404, 'No encontrado');
+      if (!info.isFile()) return respond(req, res, 404, 'No encontrado', {}, mode);
+      const isHtml = type.startsWith('text/html');
       const isPublicLanding = mode === 'public' && segments.length === 1 && segments[0] === 'index.html';
+      const cacheControl = mode === 'public'
+        ? (isHtml ? 'no-cache' : 'public, max-age=3600')
+        : 'no-store';
+      const etag = mode === 'public' ? `W/"${isPublicLanding ? 'p' : 'r'}-${info.size}-${Math.trunc(info.mtimeMs)}"` : null;
+
+      if (etag && etagMatches(req.headers['if-none-match'], etag) && !req.headers.range) {
+        res.writeHead(304, { ...baseHeaders, 'Cache-Control': cacheControl, ETag: etag });
+        return res.end();
+      }
+
+      if (RANGE_TYPES.has(type) && req.headers.range) {
+        const range = parseByteRange(req.headers.range, info.size);
+        if (range === 'invalid') {
+          return respond(req, res, 416, 'Rango no válido', { 'Content-Range': `bytes */${info.size}` }, mode);
+        }
+        if (range) {
+          const chunkLength = range.end - range.start + 1;
+          const rangeHeaders = {
+            ...baseHeaders,
+            'Cache-Control': cacheControl,
+            ...(etag ? { ETag: etag } : {}),
+            'Accept-Ranges': 'bytes',
+            'Content-Type': type,
+            'Content-Range': `bytes ${range.start}-${range.end}/${info.size}`,
+            'Content-Length': chunkLength,
+          };
+          if (req.method === 'HEAD') {
+            res.writeHead(206, rangeHeaders);
+            return res.end();
+          }
+          await file.close();
+          file = null;
+          res.writeHead(206, rangeHeaders);
+          const stream = createReadStream(canonical, { start: range.start, end: range.end });
+          res.on('close', () => { if (!stream.destroyed) stream.destroy(); });
+          stream.on('error', () => { if (!res.destroyed) res.destroy(); });
+          stream.pipe(res);
+          return;
+        }
+      }
+
       let data;
       if (isPublicLanding) {
         const html = sanitizePublicLandingHtml(await file.readFile('utf8'));
@@ -132,19 +227,32 @@ export function createAppServer({ authorizedRoot = root, mode = 'development' } 
         data = await file.readFile();
       }
       const length = data ? data.length : info.size;
-      res.writeHead(200, { ...headers, 'Content-Type': type, 'Content-Length': length });
+      const responseHeaders = {
+        ...baseHeaders,
+        'Cache-Control': cacheControl,
+        ...(etag ? { ETag: etag } : {}),
+        ...(RANGE_TYPES.has(type) ? { 'Accept-Ranges': 'bytes' } : {}),
+        'Content-Type': type,
+        'Content-Length': length,
+      };
+      res.writeHead(200, responseHeaders);
       res.end(req.method === 'HEAD' ? undefined : data);
     } catch (error) {
       const missing = ['ENOENT', 'ENOTDIR', 'EACCES', 'EPERM', 'ELOOP'].includes(error.code);
-      respond(req, res, missing ? 404 : 500, missing ? 'No encontrado' : 'Error al leer el recurso');
+      respond(req, res, missing ? 404 : 500, missing ? 'No encontrado' : 'Error al leer el recurso', {}, mode);
     } finally {
       await file?.close().catch(() => {});
     }
   });
+  server.requestTimeout = 15_000;
+  server.headersTimeout = 10_000;
+  server.keepAliveTimeout = 5_000;
+  return server;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const config = parseServerConfig(process.env);
+  const cliEnv = process.argv.includes('--public') ? { ...process.env, APP_MODE: 'public' } : process.env;
+  const config = parseServerConfig(cliEnv);
   const server = createAppServer({ authorizedRoot: root, mode: config.mode });
 
   server.on('error', error => {

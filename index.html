@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f19">
   <meta name="description" content="Sistemas web a medida, dominio y hosting, gestión de incidencias, venta automatizada y capacitación empresarial en IA.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Final Frontier Tech · Soluciones tecnológicas">
+  <meta property="og:description" content="Sistemas web a medida, dominio y hosting, gestión de incidencias, venta automatizada y capacitación empresarial en IA.">
+  <meta property="og:image" content="assets/images/orbital-software.webp">
   <title data-brand-title="Soluciones tecnológicas">Final Frontier Tech · Soluciones tecnológicas</title>
   <link rel="icon" type="image/webp" href="assets/images/fft-orbita.webp">
   <link rel="stylesheet" href="css/variables.css">
@@ -854,10 +858,12 @@
             <dl class="consult-review" data-consultation-review aria-label="Resumen estructurado de la consulta"></dl>
             <div id="contact-result" hidden>
               <pre id="contact-text"></pre>
-              <p class="consult-honest-note">Esta consulta se prepara localmente y todavía no se envía automáticamente. Puedes copiar el resumen para compartirlo por tu canal preferido.</p>
+              <p class="consult-honest-note">Prototipo interactivo: puedes simular el envío en modo demo, copiar o descargar el resumen (sin envío real a backend todavía).</p>
               <div class="land-actions">
                 <button class="land-btn ghost" type="button" data-consultation-prev="2"><span aria-hidden="true">←</span> Editar datos</button>
-                <button class="land-btn" type="button" id="copy-contact">Copiar consulta</button>
+                <button class="land-btn" type="button" id="simulate-contact">Simular envío (Demo)</button>
+                <button class="land-btn ghost" type="button" id="copy-contact">Copiar consulta</button>
+                <button class="land-btn ghost" type="button" id="download-contact">Descargar (.txt)</button>
                 <a class="land-btn ghost" id="send-contact" hidden>Abrir correo</a>
               </div>
             </div>
@@ -866,14 +872,14 @@
         </form>
         <div class="contact-channels">
           <dl class="contact-details" aria-label="Datos de contacto">
-            <div><dt>Correo</dt><dd data-contact-email>contacto@ejemplo.invalid · Ejemplo</dd></div>
-            <div><dt>WhatsApp</dt><dd data-contact-whatsapp>Por confirmar</dd></div>
-            <div><dt>Horario</dt><dd data-contact-hours>Lun.–vie., 09:00–17:00 · Ejemplo</dd></div>
+            <div><dt>Correo</dt><dd data-contact-email>contacto@finalfrontier.tech (demo)</dd></div>
+            <div><dt>WhatsApp</dt><dd data-contact-whatsapp>Canal demo interactivo</dd></div>
+            <div><dt>Horario</dt><dd data-contact-hours>Lun.–vie., 09:00–17:00 (referencia)</dd></div>
           </dl>
           <aside class="contact-social" id="canales-sociales" tabindex="-1" aria-labelledby="contact-social-title">
             <h3 id="contact-social-title">Canales sociales</h3>
             <ul class="social-links" data-social-channels aria-label="Canales sociales de FFT"></ul>
-            <p data-social-status role="status">Perfiles oficiales por anunciar.</p>
+            <p data-social-status role="status">Canales en modo prototipo · Selecciona cualquiera para ver su vista previa.</p>
           </aside>
         </div>
       </div>

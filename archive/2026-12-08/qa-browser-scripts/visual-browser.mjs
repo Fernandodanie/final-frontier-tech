@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { connect, openTestBrowser, wait } from './browser-cdp.mjs';
 
 const port = Number(process.argv[2] || 9261);
-const dir = process.argv[3] || 'docs/qa-fase-51';
+const dir = process.argv[3] || 'archive/2026-12-08/qa-fases/qa-fase-51';
 const browserName = process.argv[4] || 'chromium';
 const base = 'http://localhost:5500';
 const chapters = ['capacidades','problema','soluciones','infraestructura','beneficios','proceso','confianza','quienes-somos','preguntas','contacto'];

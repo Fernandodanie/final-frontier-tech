@@ -18,10 +18,12 @@ export function initSocialChannels() {
         ? (phone ? 'https://wa.me/' + phone.slice(1) : '')
         : profileUrl(channel, brand.social?.[channel.id]),
     ]));
-    document.querySelector('[data-contact-email]').textContent = email || 'contacto@ejemplo.invalid · Ejemplo';
-    document.querySelector('[data-contact-whatsapp]').textContent = phone || 'Por confirmar';
-    document.querySelector('[data-contact-hours]').textContent = hours || 'Lun.–vie., 09:00–17:00 · Ejemplo';
-    status.textContent = [...hrefs.values()].every(Boolean) ? 'Canales de FFT.' : 'Perfiles oficiales por anunciar.';
+    document.querySelector('[data-contact-email]').textContent = email || 'contacto@finalfrontier.tech (demo)';
+    document.querySelector('[data-contact-whatsapp]').textContent = phone || 'Canal demo interactivo';
+    document.querySelector('[data-contact-hours]').textContent = hours || 'Lun.–vie., 09:00–17:00 (referencia)';
+    status.textContent = [...hrefs.values()].every(Boolean)
+      ? 'Canales de FFT.'
+      : 'Canales en modo prototipo · Selecciona cualquiera para ver su vista previa.';
 
     for (const list of lists) {
       const entries = list.dataset.socialChannels === 'compact' ? contactNetworks.filter(channel => channel.compact) : contactNetworks;
@@ -33,7 +35,7 @@ export function initSocialChannels() {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = href || '#canales-sociales';
-    const label = href ? channel.name : channel.name + ' · Canal por anunciar';
+    const label = href ? channel.name : channel.name + ' · Vista previa (prototipo)';
     link.setAttribute('aria-label', label);
     link.title = label;
     link.dataset.channel = channel.id;
@@ -43,7 +45,13 @@ export function initSocialChannels() {
     } else {
       link.addEventListener('click', event => {
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        status.textContent = channel.name + ' · Canal oficial por anunciar.';
+        const cta = document.createElement('a');
+        cta.href = '#contact-form';
+        cta.textContent = 'Probar consulta demo ↗';
+        status.replaceChildren(
+          document.createTextNode(`${channel.name} (modo prototipo): aquí enlazará el canal oficial de FFT. `),
+          cta,
+        );
         link.closest('dialog')?.close('selected');
       });
     }

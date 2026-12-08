@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { openTestBrowser, wait } from './browser-cdp.mjs';
 
-const output = process.argv[3] || 'docs/qa-fase-51';
+const output = process.argv[3] || 'archive/2026-12-08/qa-fases/qa-fase-51';
 const c = await openTestBrowser(Number(process.argv[2] || 9261));
 const { page, navigate } = c;
 const measurements = [];

@@ -6,17 +6,34 @@ export const professionalLinks = [
   { id: 'website', name: 'Sitio profesional' },
 ];
 
-export const initialTeam = ['A', 'B'].map((letter, index) => ({
-  id: 'provisional-' + letter.toLowerCase(),
-  name: 'Perfil provisional ' + letter,
-  role: '',
-  bio: 'Nombre, especialidad y fotografía por confirmar.',
-  links: {},
-  photo: null,
-  order: index + 1,
-  visible: true,
-  provisional: true,
-}));
+export const initialTeam = [
+  {
+    id: 'provisional-a',
+    name: 'Arquitectura y Desarrollo Web (Demo)',
+    role: '',
+    specialties: ['Sistemas web a medida', 'Arquitectura modular'],
+    technologies: ['JavaScript', 'Node.js', 'Docker'],
+    bio: 'Ficha de demostración del prototipo para previsualizar cómo se presentan especialidad, tecnologías y descripción desplegable antes de publicar los perfiles confirmados.',
+    links: {},
+    photo: null,
+    order: 1,
+    visible: true,
+    provisional: true,
+  },
+  {
+    id: 'provisional-b',
+    name: 'Infraestructura y Automatización (Demo)',
+    role: '',
+    specialties: ['Despliegue VPS', 'Flujos automatizados'],
+    technologies: ['Linux', 'Docker Compose', 'Nginx'],
+    bio: 'Ficha de demostración del prototipo para mostrar la estructura de equipo y el detalle interactivo sin publicar datos personales todavía.',
+    links: {},
+    photo: null,
+    order: 2,
+    visible: true,
+    provisional: true,
+  },
+];
 
 export function professionalUrl(value) {
   try {

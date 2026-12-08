@@ -1,6 +1,6 @@
-﻿/**
+/**
  * Ejecutar con un Chromium de prueba que exponga DevTools en loopback.
- * node tests/scroll-benchmark.mjs 9243 docs/qa-fase-3/antes-software.json
+ * node tests/scroll-benchmark.mjs 9243 archive/2026-12-08/qa-fases/qa-fase-3/antes-software.json
  */
 import { writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';

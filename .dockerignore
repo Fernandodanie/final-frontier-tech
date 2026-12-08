@@ -30,7 +30,8 @@ desktop.ini
 .vscode
 .idea
 
-# Tests, QA evidence & documentation (public portfolio assets live in assets/)
+# Tests, QA evidence, historical archive & documentation (public portfolio assets live in assets/)
+archive
 tests
 docs
 README.md
@@ -56,3 +57,7 @@ js/scene-studio.js
 js/action-editor.js
 js/framing-editor.js
 js/design-system-showcase.js
+js/image-comparison.js
+js/image-converter.js
+js/svg-publication.js
+vendor/vtracer

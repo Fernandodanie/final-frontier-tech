@@ -7,6 +7,7 @@ import {
   CONTACT_CHANNELS,
   PROJECT_STAGES,
   buildConsultationSummary,
+  createDemoReferenceCode,
 } from '../js/consultation-data.js';
 import { LABS } from '../js/lab-catalog.js';
 import {
@@ -85,6 +86,7 @@ test('Smart Consultation defines required options and formats honest summaries w
   assert.match(summary, /Presupuesto orientativo: Por definir/);
   assert.match(summary, /Canal de contacto preferido: WhatsApp/);
   assert.match(summary, /Referencia: caso de estudio «Universo FFT»/);
+  assert.match(createDemoReferenceCode(1700000000000), /^FFT-DEMO-\d{4}$/);
 });
 
 test('Case study navigation wraps cleanly, preserves category filters and builds contextual commercial links', () => {

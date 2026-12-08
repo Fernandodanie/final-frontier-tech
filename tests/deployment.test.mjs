@@ -45,7 +45,14 @@ test('Public server mode serves /healthz and public routes while blocking admin/
         const body = await res.text();
         assert.equal(body.includes('admin.html'), false);
         assert.equal(body.includes('brand.html'), false);
+        assert.equal(body.includes('Vista de presentación local'), false);
+        assert.ok(body.includes('Prototipo comercial'));
       }
+      assert.ok(res.headers.get('content-security-policy')?.includes("script-src 'self'"));
+      assert.equal(res.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
+      assert.equal(res.headers.get('x-frame-options'), 'DENY');
+      assert.equal(res.headers.get('cache-control'), 'no-cache');
+      assert.ok(res.headers.get('etag'));
     }
 
     for (const blockedRoute of [
@@ -57,6 +64,11 @@ test('Public server mode serves /healthz and public routes while blocking admin/
       '/%61dmin.html',
       '/ADMIN.HTML',
       '/admin.html?bypass=1',
+      '/js/image-converter.js',
+      '/js/image-comparison.js',
+      '/js/svg-publication.js',
+      '/vendor/vtracer/dist/vtracer_bg.wasm',
+      '/archive/INDEX.md',
       '/package.json',
       '/.env',
       '/assets/.env',
@@ -71,7 +83,6 @@ test('Public server mode serves /healthz and public routes while blocking admin/
     const mimeChecks = [
       ['/assets/media/recorrido-universo.webm', 'video/webm'],
       ['/vendor/animejs/anime.esm.min.js', 'text/javascript; charset=utf-8'],
-      ['/vendor/vtracer/dist/vtracer_bg.wasm', 'application/wasm'],
       ['/assets/images/fft-orbita.webp', 'image/webp'],
       ['/assets/images/social-icons.svg', 'image/svg+xml'],
     ];
@@ -79,9 +90,59 @@ test('Public server mode serves /healthz and public routes while blocking admin/
       const res = await fetch(base + assetPath, { method: 'HEAD' });
       assert.equal(res.status, 200, assetPath);
       assert.equal(res.headers.get('content-type'), expectedType, assetPath);
+      assert.equal(res.headers.get('cache-control'), 'public, max-age=3600', assetPath);
+      assert.ok(res.headers.get('etag'), assetPath);
     }
+
+    // ETag conditional 304 check (including comma-separated list)
+    const logoHead = await fetch(base + '/assets/images/fft-orbita.webp', { method: 'HEAD' });
+    const logoNotModified = await fetch(base + '/assets/images/fft-orbita.webp', {
+      headers: { 'If-None-Match': `"other", ${logoHead.headers.get('etag')}` },
+    });
+    assert.equal(logoNotModified.status, 304);
+
+    // Byte-range 206 support (normal, oversized suffix clamp, malformed fallback, 416)
+    const partial = await fetch(base + '/assets/media/recorrido-universo.webm', {
+      headers: { Range: 'bytes=0-1023' },
+    });
+    assert.equal(partial.status, 206);
+    assert.equal(partial.headers.get('accept-ranges'), 'bytes');
+    assert.match(partial.headers.get('content-range') || '', /^bytes 0-1023\/\d+$/);
+    assert.equal((await partial.arrayBuffer()).byteLength, 1024);
+
+    const suffixClamp = await fetch(base + '/assets/media/recorrido-universo.webm', {
+      headers: { Range: 'bytes=-99999999' },
+    });
+    assert.equal(suffixClamp.status, 206);
+    assert.match(suffixClamp.headers.get('content-range') || '', /^bytes 0-\d+\/\d+$/);
+    await suffixClamp.body?.cancel();
+
+    const malformedRange = await fetch(base + '/assets/media/recorrido-universo.webm', {
+      method: 'HEAD',
+      headers: { Range: 'bytes=abc' },
+    });
+    assert.equal(malformedRange.status, 200);
+
+    const badRange = await fetch(base + '/assets/media/recorrido-universo.webm', {
+      headers: { Range: 'bytes=99999999-100000000' },
+    });
+    assert.equal(badRange.status, 416);
+    await badRange.body?.cancel();
   } finally {
+    server.closeAllConnections?.();
     await new Promise(resolve => server.close(resolve));
+  }
+
+  // Verify WASM MIME remains available in development mode for Banner Studio
+  const devServer = createAppServer({ mode: 'development' });
+  await new Promise(resolve => devServer.listen(0, '127.0.0.1', resolve));
+  try {
+    const res = await fetch(`http://127.0.0.1:${devServer.address().port}/vendor/vtracer/dist/vtracer_bg.wasm`, { method: 'HEAD' });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'application/wasm');
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+  } finally {
+    await new Promise(resolve => devServer.close(resolve));
   }
 });
 
@@ -109,4 +170,10 @@ test('Docker deployment artifacts enforce FFT isolation, pinned LTS Node and con
   assert.ok(envExample.includes('BIND_IP=127.0.0.1'));
   assert.ok(envExample.includes('HOST_PORT=8310'));
   assert.ok(envExample.includes('APP_MODE=public'));
+
+  const dockerignore = read('.dockerignore');
+  for (const excluded of ['archive', 'js/image-converter.js', 'js/image-comparison.js', 'js/svg-publication.js', 'vendor/vtracer']) {
+    assert.ok(dockerignore.includes(excluded), excluded);
+  }
+  assert.ok(existsSync(new URL('../archive/INDEX.md', import.meta.url)));
 });

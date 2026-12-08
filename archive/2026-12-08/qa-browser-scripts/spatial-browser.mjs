@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { DESTINATIONS } from '../js/spatial-destinations.js';
+import { DESTINATIONS } from '../../../js/spatial-destinations.js';
 import { openTestBrowser, wait } from './browser-cdp.mjs';
 
 const port = Number(process.argv[2] || 9243);
-const output = process.argv[3] || 'docs/qa-fase-4';
+const output = process.argv[3] || 'archive/2026-12-08/qa-fases/qa-fase-4';
 const minutes = Number(process.argv[4] || 1);
 const reportName = process.argv[5] || 'qa-navegador.json';
 const base = 'http://localhost:5500';
