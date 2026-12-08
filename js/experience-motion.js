@@ -2,12 +2,13 @@ import { landingMotionQuality } from './motion-quality.js';
 
 let animeModule;
 
-export function experienceMotion(root, { signal, onSuspend } = {}) {
+export function experienceMotion(root, { signal, onSuspend, onEnter } = {}) {
   const quality = landingMotionQuality();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 900px), (pointer: coarse)');
   const level = () => compact.matches ? quality.atMost('balanced') : quality.level;
   let visible = !('IntersectionObserver' in window);
+  let firstEntry = onEnter;
   let revision = 0;
   let timeline;
   const allowed = () => visible && !document.hidden && !reduced.matches && level() !== 'reduced' && !signal.aborted;
@@ -28,6 +29,11 @@ export function experienceMotion(root, { signal, onSuspend } = {}) {
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       check();
+      if (visible && firstEntry) {
+        const enter = firstEntry;
+        firstEntry = null;
+        enter();
+      }
     });
     observer.observe(root);
     signal.addEventListener('abort', () => observer.disconnect(), { once: true });

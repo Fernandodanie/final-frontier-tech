@@ -893,3 +893,43 @@ Ambas series registraron cero tareas largas en sus 18 muestras. Las seis repetic
 npm.cmd test
 node tests/security-hotfix-browser.mjs 9264
 ```
+
+## Fase 6.4 · Premium Portfolio & Human Identity
+
+- En Edge 158 se comprobaron la cuadrícula Bento, las cuatro categorías y «Todos» mediante teclado, las seis URLs directas, la vuelta con filtro, los cinco accesos a Universo y Laboratorios, la reproducción del WebM y el estado de un identificador inválido. Se revisaron escritorio de 1440 px, móvil emulado de 390 y ancho mínimo de 320. Se verificaron el índice sticky, el desplegable y las animaciones de entrada y filtrado con Anime.js, incluida su cancelación con movimiento reducido. El recorrido terminó sin errores de consola ni desbordamiento horizontal.
+- En un contexto aislado, las fichas provisionales y la gráfica institucional dieron paso a una ficha de prueba con campos opcionales, dos fotos y foto grupal. Se confirmaron los controles de descripción y retrato alternativo, la recuperación desde IndexedDB al volver al editor, el texto con signos de marcado mostrado literalmente y seis banners en Studio y la portada.
+- Los casos enlazan solo a vistas públicas. La nueva página conserva `nosniff`, `SAMEORIGIN` y `same-origin`. Las comprobaciones sobre Git, documentación y configuración del proyecto devolvieron 404. Un método no admitido devolvió 405.
+- La única ejecución de `npm.cmd test` dio 55/56. Falló la forma esperada de una ficha anterior por los campos opcionales vacíos. Después de omitir esos campos al guardar, pasaron las nueve pruebas dirigidas de identidad y portafolio. Se comprobó la sintaxis de 13 archivos JavaScript.
+- Falta material autorizado del equipo y quedan pendientes las pruebas en dispositivos físicos y otros motores de navegador. [Portafolio](http://localhost:5500/#portafolio) · [Caso de ejemplo](http://localhost:5500/caso.html?proyecto=universo) · [Equipo](http://localhost:5500/#quienes-somos)
+
+## Fase 6.5 · Premium Navigation & Commercial Experience
+
+- **Validación automática**: sintaxis validada con `node --check` en los 8 archivos nuevos y modificados (`js/quick-explorer-data.js`, `js/quick-explorer.js`, `js/consultation-data.js`, `js/consultation.js`, `js/landing.js`, `js/portfolio-data.js`, `js/portfolio-case.js`, `tests/commercial-experience.test.mjs`). Suite completa `npm test`: **60/60 aprobadas** (56 heredadas + 4 nuevas pruebas de Fase 6.5, sin regresión en las correcciones previas de Fase 6.4 ni en el catálogo v2).
+- **QA en navegador aislado (Chromium headless contra `http://localhost:5500/`)**:
+  - **Escritorio (`1440×900`)**: 6/6 banners activos en portada, 0 errores/advertencias de consola, 0 solicitudes fallidas y 0 px de desbordamiento horizontal en `/` y `/caso.html`.
+  - **FFT Quick Explorer**: apertura por botón y `Ctrl+K`, 5 grupos de resultados sin rutas administrativas, búsqueda sin acentos y por relevancia, defensa XSS probada con carga `<img src=x onerror=...>` renderizada como texto plano sin ejecución, estado sin resultados con CTA comercial, cierre con `Escape` y restauración de foco al disparador, y selección con `Enter`.
+  - **FFT Smart Consultation**: recorrido completo de 3 pasos (selección de necesidad y estado, detalles mínimos + plazo/presupuesto «Por definir»/canal, retención de datos al retroceder al paso 1, revisión de resumen, `#send-contact` oculto sin correo configurado y aviso honesto de consulta no enviada), preselección contextual desde casos de estudio (`/?servicio=software&proyecto=universo#contacto`) con posibilidad de cambiar el servicio.
+  - **Casos de estudio (`caso.html`)**: píldora de estado, etiqueta «Material de una versión anterior» en video de Universo FFT, paginador Anterior/Siguiente y enlace de regreso conservando `?categoria=experiencias-digitales` al volver al portafolio (2 proyectos filtrados).
+  - **Móvil (`390×844`) y `prefers-reduced-motion: reduce`**: 0 px de desbordamiento horizontal y operación fluida sin errores en `/` y `/caso.html`.
+- **Pendientes conocidos**: el envío real de consultas sigue a la espera del backend/canal oficial configurado; queda pendiente validación en dispositivos físicos y otros navegadores. [Landing](http://localhost:5500/) · [Caso Universo](http://localhost:5500/caso.html?proyecto=universo&categoria=experiencias-digitales) · [Consulta guiada](http://localhost:5500/#contacto)
+
+## Fase 7.0 · Blue Titanium Design System 1.0
+
+- **Pruebas automatizadas (`npm test`)**: **63/63 aprobadas** (60 heredadas + 3 nuevas en `tests/design-system.test.mjs` validando tokens oficiales, prefijo `.fft-` sin resets globales, exclusión del menú comercial público y lista blanca segura en `server.mjs`).
+- **Sintaxis y formato**: `node --check` aprobado en `server.mjs`, `design-system/fft-components.js`, `js/design-system-showcase.js` y `tests/design-system.test.mjs`; `git diff --check` terminó con código `0`.
+- **Rutas verificadas (`HTTP 200`, `Cache-Control: no-store`)**: `/`, `/design-system.html`, `/design-system/fft-tokens.css`, `/design-system/fft-components.css`, `/design-system/fft-components.js`, `/design-system/fft-design-tokens.json`, `/caso.html?proyecto=universo`, `/admin.html`, `/brand.html`, `/experience.html`, `/labs.html` y `/preview.html`.
+- **QA en navegador aislado (Chromium headless)**:
+  - `/design-system.html` en escritorio (`1440×900`) y móvil (`390×844`): **0 px** de desbordamiento horizontal, 7 muestras Blue Titanium con copia HEX, tabs, dropdown, modal con restauración de foco, notificaciones toast y barra de progreso funcionando con 0 errores/advertencias de consola.
+  - Regresión visual comprobada en `/` (6/6 banners activos, 0 px overflow) y `/admin.html` (6/6 tarjetas en Banner Studio, 0 px overflow), confirmando cero interferencia de los nuevos estilos.
+- **Revisión de higiene**: sin archivos `.env`, credenciales ni dependencias nuevas añadidas al repositorio. [Design System 1.0](http://localhost:5500/design-system.html)
+
+## Fase 7.1 · Docker Deployment Ready (Proxmox + VM-FFT)
+
+- **Pruebas unitarias (`npm test`)**: **66/66 aprobadas** (63 heredadas + 3 nuevas en `tests/deployment.test.mjs` cubriendo `parseServerConfig`, `/healthz`, bloqueo server-side en `APP_MODE=public` incluyendo rutas codificadas y mayúsculas, eliminación de enlaces `[data-local-admin]`, MIME `webm`/`wasm`/`webp`/`svg`/`js` e invariantes de `Dockerfile`/`docker-compose.yml`/`.env.example`).
+- **Validación Docker Desktop local (`Docker 29.5.3` / `Compose v5.1.4`)**:
+  - `docker compose config`: válido; `docker compose up -d --build`: construcción limpia (contexto `3,49 MB`, imagen `fft-landing` basada en `node:22.23.5-bookworm-slim`).
+  - Estado del contenedor `fft-landing-landing-1`: `Up ... (healthy)` en `127.0.0.1:8310->5500/tcp`.
+  - Consumo real medido (`docker stats --no-stream`): **13,56 MiB / 256 MiB (5,30 %)** de RAM, **0,00 %** CPU en reposo, **12** PIDs.
+  - Endpoints sobre `http://127.0.0.1:8310`: `/healthz` → `HTTP 200` (`ok`); bloqueados con `HTTP 404` `/admin.html`, `/brand.html`, `/preview.html`, `/design-system.html`, `/design-system/fft-tokens.css`, `/%61dmin.html` y `/assets/.env`.
+  - Navegador aislado (Chromium headless) sobre `http://localhost:8310/`: sesión limpia cargó 6 banners, logotipo oficial, 0 enlaces administrativos en el DOM, `/caso.html?proyecto=universo`, `/experience.html` y `/labs.html`, con 0 errores de consola, 0 solicitudes fallidas y 0 peticiones hacia `localhost:5500`.
+- **Entorno de desarrollo (`http://localhost:5500/`)**: conservado operativo en paralelo sin afectar `IndexedDB` ni `localStorage`. `git diff --check` terminó con código `0`. [Guía de despliegue](DEPLOYMENT_VPS.md)

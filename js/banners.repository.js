@@ -25,7 +25,7 @@ import {
 import { decodeImage, encodeCanvas, imageCanvas, isSvg, sanitizeSvg, svgMetricsText } from "./image-media.js";
 import { validateCustomActions } from "./banner-actions.js";
 import { isSceneVideo, normalizeScene, VIDEO_LIBRARY_LIMIT } from "./scene-config.js";
-import { TEAM_KEY, initialTeam, sortTeam, validateTeamMember } from "./team-data.js";
+import { TEAM_KEY, readTeamSetting, sortTeam, teamPhoto, validateTeamMember } from "./team-data.js";
 import { normalizeGraphicSource } from "./banner-layers.js";
 export { ACTION_DESTINATIONS };
 
@@ -664,33 +664,50 @@ async function readSetting(key) {
 }
 
 export async function getTeam() {
-  return sortTeam(await readSetting(TEAM_KEY) ?? initialTeam);
+  return (await getTeamPresentation()).members;
 }
 
-export async function saveTeamMember(member) {
-  const profile = validateTeamMember(member);
+export async function getTeamPresentation() {
+  return readTeamSetting(await readSetting(TEAM_KEY));
+}
+
+async function saveTeamSetting(update) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_SETTINGS, "readwrite");
     const store = tx.objectStore(STORE_SETTINGS);
     const request = store.get(TEAM_KEY);
-    let members;
+    let current;
     request.onsuccess = () => {
-      members = [...(request.result?.value ?? initialTeam)];
-      const index = members.findIndex(item => item.id === profile.id);
-      if (index < 0) members.push(profile);
-      else members[index] = profile;
-      store.put({ key: TEAM_KEY, value: members });
+      current = readTeamSetting(request.result?.value);
+      update(current);
+      current.members = sortTeam(current.members);
+      store.put({ key: TEAM_KEY, value: current.photo ? current : current.members });
     };
     tx.oncomplete = () => {
       db.close();
-      resolve(sortTeam(members));
+      resolve(current);
     };
     tx.onabort = () => {
       db.close();
       reject(tx.error ?? new Error("No se pudo guardar la ficha del equipo."));
     };
   });
+}
+
+export async function saveTeamMember(member) {
+  const profile = validateTeamMember(member);
+  const saved = await saveTeamSetting(({ members }) => {
+    const index = members.findIndex(item => item.id === profile.id);
+    if (index < 0) members.push(profile);
+    else members[index] = profile;
+  });
+  return saved.members;
+}
+
+export async function saveTeamPhoto(photo) {
+  if (photo && !teamPhoto(photo)) throw new Error("La fotografía de equipo no es válida.");
+  return (await saveTeamSetting(setting => { setting.photo = photo ?? null; })).photo;
 }
 
 export async function saveSettings(settings) {

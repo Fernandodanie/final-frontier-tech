@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Final Frontier Tech — Blue Titanium Design System 1.0
+   Official Design Tokens (CSS Custom Properties)
+   Standalone · Framework-agnostic (HTML, React, Vue, Angular, Svelte, etc.)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------------
+     1. Brand Core Palette (Approved Blue Titanium)
+     ------------------------------------------------------------------------ */
+  --fft-color-obsidian: #080f19;        /* Negro azulado */
+  --fft-color-ocean: #142d49;           /* Azul profundo */
+  --fft-color-blue: #2563eb;            /* Azul tecnológico */
+  --fft-color-petrol: #12575c;          /* Verde petróleo */
+  --fft-color-teal: #359b9f;            /* Turquesa tecnológico */
+  --fft-color-titanium-light: #9bc4c6;  /* Titanio claro */
+  --fft-color-paper: #f2f5f4;           /* Blanco frío */
+
+  /* Derived Neutral & Structural Stops (Design System 1.0) */
+  --fft-color-obsidian-soft: #0c1726;
+  --fft-color-ocean-deep: #0f2136;
+  --fft-color-ocean-elevated: #183657;
+  --fft-color-petrol-deep: #0d3e42;
+  --fft-color-blue-hover: #3b76f6;
+  --fft-color-blue-active: #1d4ed8;
+  --fft-color-teal-hover: #44b0b4;
+  --fft-color-muted-text: #c2dadb;
+  --fft-color-subtle-text: #8eb2b8;
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Tokens — Backgrounds, Surfaces, Text, Borders
+     ------------------------------------------------------------------------ */
+  --fft-bg-canvas: var(--fft-color-obsidian);
+  --fft-bg-subtle: var(--fft-color-obsidian-soft);
+  --fft-bg-surface: var(--fft-color-ocean-deep);
+  --fft-bg-surface-raised: var(--fft-color-ocean);
+  --fft-bg-surface-elevated: var(--fft-color-ocean-elevated);
+  --fft-bg-surface-accent: var(--fft-color-petrol-deep);
+  --fft-bg-light: var(--fft-color-paper);
+  --fft-bg-overlay: rgb(6 12 22 / .76);
+
+  --fft-text-primary: var(--fft-color-paper);
+  --fft-text-secondary: var(--fft-color-muted-text);
+  --fft-text-muted: var(--fft-color-subtle-text);
+  --fft-text-accent: var(--fft-color-titanium-light);
+  --fft-text-inverse: var(--fft-color-obsidian);
+  --fft-text-on-primary: #ffffff;
+  --fft-text-on-secondary: var(--fft-color-paper);
+
+  --fft-border-subtle: rgb(155 196 198 / .18);
+  --fft-border-default: rgb(155 196 198 / .28);
+  --fft-border-strong: rgb(155 196 198 / .48);
+  --fft-border-accent: var(--fft-color-teal);
+  --fft-border-light: rgb(8 15 25 / .24);
+
+  /* ------------------------------------------------------------------------
+     3. Semantic Tokens — Interactive Actions & Operational States
+     ------------------------------------------------------------------------ */
+  --fft-action-primary: var(--fft-color-blue);
+  --fft-action-primary-hover: var(--fft-color-blue-hover);
+  --fft-action-primary-active: var(--fft-color-blue-active);
+
+  --fft-action-secondary: var(--fft-color-petrol);
+  --fft-action-secondary-hover: var(--fft-color-teal);
+  --fft-action-secondary-active: var(--fft-color-petrol-deep);
+
+  --fft-interactive-hover-bg: rgb(53 155 159 / .14);
+  --fft-interactive-active-bg: rgb(37 99 235 / .20);
+  --fft-disabled-bg: rgb(155 196 198 / .08);
+  --fft-disabled-text: rgb(155 196 198 / .48);
+  --fft-disabled-border: rgb(155 196 198 / .16);
+
+  /* Operational States (Design System 1.0 calibrated for WCAG AA on dark surfaces) */
+  --fft-state-success: #34d399;
+  --fft-state-success-bg: rgb(52 211 153 / .14);
+  --fft-state-success-border: rgb(52 211 153 / .42);
+
+  --fft-state-warning: #fbbf24;
+  --fft-state-warning-bg: rgb(251 191 36 / .14);
+  --fft-state-warning-border: rgb(251 191 36 / .42);
+
+  --fft-state-error: #f87171;
+  --fft-state-error-bg: rgb(248 113 113 / .15);
+  --fft-state-error-border: rgb(248 113 113 / .45);
+
+  --fft-state-info: var(--fft-color-teal);
+  --fft-state-info-bg: rgb(53 155 159 / .16);
+  --fft-state-info-border: rgb(53 155 159 / .46);
+
+  /* Accessible Focus Ring */
+  --fft-focus-ring: var(--fft-color-titanium-light);
+  --fft-focus-ring-width: 2px;
+  --fft-focus-ring-offset: 2px;
+  --fft-focus-shadow: 0 0 0 3px rgb(37 99 235 / .45);
+
+  /* ------------------------------------------------------------------------
+     4. Typography Scale (Derived from FFT Landing & Studio)
+     ------------------------------------------------------------------------ */
+  --fft-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fft-font-editorial: Georgia, "Times New Roman", serif;
+  --fft-font-mono: "Cascadia Mono", "IBM Plex Mono", Consolas, ui-monospace, monospace;
+
+  --fft-text-xs: 0.75rem;      /* 12px */
+  --fft-text-sm: 0.875rem;     /* 14px */
+  --fft-text-base: 1rem;       /* 16px */
+  --fft-text-lg: 1.125rem;     /* 18px */
+  --fft-text-xl: 1.25rem;      /* 20px */
+  --fft-text-2xl: 1.5rem;      /* 24px */
+  --fft-text-3xl: 2rem;        /* 32px */
+  --fft-text-4xl: clamp(2.1rem, 4vw, 3.25rem);
+
+  --fft-leading-tight: 1.1;
+  --fft-leading-snug: 1.3;
+  --fft-leading-normal: 1.55;
+  --fft-leading-relaxed: 1.65;
+
+  --fft-weight-regular: 400;
+  --fft-weight-medium: 500;
+  --fft-weight-semibold: 620;
+  --fft-weight-bold: 700;
+
+  /* ------------------------------------------------------------------------
+     5. Spacing Scale (4px / 0.25rem base)
+     ------------------------------------------------------------------------ */
+  --fft-space-1: 0.25rem;   /* 4px */
+  --fft-space-2: 0.5rem;    /* 8px */
+  --fft-space-3: 0.75rem;   /* 12px */
+  --fft-space-4: 1rem;      /* 16px */
+  --fft-space-5: 1.25rem;   /* 20px */
+  --fft-space-6: 1.5rem;    /* 24px */
+  --fft-space-8: 2rem;      /* 32px */
+  --fft-space-10: 2.5rem;   /* 40px */
+  --fft-space-12: 3rem;     /* 48px */
+  --fft-space-16: 4rem;     /* 64px */
+  --fft-touch-target: 2.75rem; /* 44px minimum accessible hit area */
+
+  /* ------------------------------------------------------------------------
+     6. Border Radii
+     ------------------------------------------------------------------------ */
+  --fft-radius-xs: 0.25rem;
+  --fft-radius-sm: 0.4rem;
+  --fft-radius-md: 0.65rem;
+  --fft-radius-lg: 0.9rem;
+  --fft-radius-xl: 1.25rem;
+  --fft-radius-pill: 999px;
+
+  /* ------------------------------------------------------------------------
+     7. Elevation & Shadows
+     ------------------------------------------------------------------------ */
+  --fft-shadow-xs: 0 2px 8px rgb(4 9 18 / .28);
+  --fft-shadow-sm: 0 8px 22px rgb(4 9 18 / .34);
+  --fft-shadow-md: 0 16px 40px rgb(4 9 18 / .44);
+  --fft-shadow-lg: 0 24px 64px rgb(4 9 18 / .58);
+  --fft-shadow-accent: 0 10px 28px rgb(37 99 235 / .28);
+  --fft-shadow-inset-top: inset 0 1px 0 rgb(155 196 198 / .18);
+
+  /* ------------------------------------------------------------------------
+     8. Layers & Z-Index Scale
+     ------------------------------------------------------------------------ */
+  --fft-z-base: 1;
+  --fft-z-sticky: 20;
+  --fft-z-header: 30;
+  --fft-z-dropdown: 40;
+  --fft-z-overlay: 50;
+  --fft-z-modal: 60;
+  --fft-z-toast: 70;
+  --fft-z-tooltip: 80;
+
+  /* ------------------------------------------------------------------------
+     9. Motion — Durations & Easing Curves (Derived from FFT Motion System)
+     ------------------------------------------------------------------------ */
+  --fft-duration-instant: 80ms;
+  --fft-duration-fast: 180ms;
+  --fft-duration-medium: 320ms;
+  --fft-duration-slow: 560ms;
+  --fft-ease-standard: cubic-bezier(.2, .68, .23, 1);
+  --fft-ease-out: cubic-bezier(.21, .7, .24, 1);
+  --fft-ease-camera: cubic-bezier(.2, .75, .15, 1);
+
+  /* ------------------------------------------------------------------------
+     10. Breakpoints (Reference custom properties; use pixel values in @media)
+     ------------------------------------------------------------------------ */
+  --fft-bp-xs: 420px;
+  --fft-bp-sm: 640px;
+  --fft-bp-md: 980px;
+  --fft-bp-lg: 1280px;
+  --fft-bp-xl: 1440px;
+}

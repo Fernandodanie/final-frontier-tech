@@ -1,0 +1,826 @@
+/* ==========================================================================
+   Final Frontier Tech — Blue Titanium Design System 1.0
+   Reusable Component Library & Enterprise UI (100% fft-* prefixed)
+   Requires: design-system/fft-tokens.css
+   Zero global resets · Safe to adopt in HTML, React, Vue, Angular, etc.
+   ========================================================================== */
+
+/* Shared box-sizing & accessible focus only inside .fft-* elements */
+[class*="fft-"],
+[class*="fft-"]::before,
+[class*="fft-"]::after {
+  box-sizing: border-box;
+}
+
+[class*="fft-"]:focus-visible {
+  outline: var(--fft-focus-ring-width) solid var(--fft-focus-ring);
+  outline-offset: var(--fft-focus-ring-offset);
+}
+
+/* --------------------------------------------------------------------------
+   1. Buttons & Icon Buttons
+   -------------------------------------------------------------------------- */
+.fft-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fft-space-2);
+  min-height: var(--fft-touch-target);
+  padding: 0.58rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: var(--fft-radius-sm);
+  font-family: var(--fft-font-sans);
+  font-size: var(--fft-text-sm);
+  font-weight: var(--fft-weight-semibold);
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--fft-duration-fast) var(--fft-ease-standard),
+    border-color var(--fft-duration-fast) var(--fft-ease-standard),
+    color var(--fft-duration-fast) var(--fft-ease-standard),
+    box-shadow var(--fft-duration-fast) var(--fft-ease-standard),
+    transform var(--fft-duration-instant) var(--fft-ease-standard);
+}
+
+.fft-btn--sm { min-height: 2.25rem; padding: 0.38rem 0.78rem; font-size: var(--fft-text-xs); }
+.fft-btn--lg { min-height: 3.1rem; padding: 0.75rem 1.35rem; font-size: var(--fft-text-base); }
+
+.fft-btn--primary {
+  background: var(--fft-action-primary);
+  border-color: var(--fft-action-primary);
+  color: var(--fft-text-on-primary);
+}
+.fft-btn--primary:hover:not(:disabled) {
+  background: var(--fft-action-primary-hover);
+  border-color: var(--fft-action-primary-hover);
+  box-shadow: var(--fft-shadow-accent);
+  transform: translateY(-1px);
+}
+.fft-btn--primary:active:not(:disabled) {
+  background: var(--fft-action-primary-active);
+  transform: translateY(0);
+}
+
+.fft-btn--secondary {
+  background: var(--fft-action-secondary);
+  border-color: var(--fft-color-teal);
+  color: var(--fft-text-on-secondary);
+}
+.fft-btn--secondary:hover:not(:disabled) {
+  background: var(--fft-action-secondary-hover);
+  border-color: var(--fft-color-titanium-light);
+  color: var(--fft-text-inverse);
+}
+.fft-btn--secondary:active:not(:disabled) {
+  background: var(--fft-action-secondary-active);
+  color: var(--fft-text-primary);
+}
+
+.fft-btn--ghost {
+  background: transparent;
+  border-color: var(--fft-border-default);
+  color: var(--fft-text-primary);
+}
+.fft-btn--ghost:hover:not(:disabled) {
+  background: var(--fft-interactive-hover-bg);
+  border-color: var(--fft-border-accent);
+}
+.fft-btn--ghost:active:not(:disabled) {
+  background: var(--fft-interactive-active-bg);
+}
+
+.fft-btn--danger {
+  background: var(--fft-state-error-bg);
+  border-color: var(--fft-state-error-border);
+  color: var(--fft-state-error);
+}
+.fft-btn--danger:hover:not(:disabled) {
+  background: rgb(248 113 113 / .24);
+  border-color: var(--fft-state-error);
+  color: #fff;
+}
+
+.fft-btn:disabled,
+.fft-btn[aria-disabled="true"] {
+  background: var(--fft-disabled-bg);
+  border-color: var(--fft-disabled-border);
+  color: var(--fft-disabled-text);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.fft-btn--loading {
+  cursor: progress;
+  pointer-events: none;
+}
+.fft-btn--loading::before {
+  content: "";
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: fft-spin 650ms linear infinite;
+}
+
+.fft-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fft-touch-target);
+  height: var(--fft-touch-target);
+  padding: 0;
+  border: 1px solid var(--fft-border-default);
+  border-radius: var(--fft-radius-sm);
+  background: var(--fft-bg-surface);
+  color: var(--fft-text-accent);
+  cursor: pointer;
+  transition: background-color var(--fft-duration-fast) var(--fft-ease-standard),
+    border-color var(--fft-duration-fast) var(--fft-ease-standard),
+    color var(--fft-duration-fast) var(--fft-ease-standard);
+}
+.fft-icon-btn:hover:not(:disabled) {
+  background: var(--fft-bg-surface-raised);
+  border-color: var(--fft-border-accent);
+  color: var(--fft-text-primary);
+}
+.fft-icon-btn:disabled {
+  background: var(--fft-disabled-bg);
+  border-color: var(--fft-disabled-border);
+  color: var(--fft-disabled-text);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   2. Cards & Metric Cards
+   -------------------------------------------------------------------------- */
+.fft-card {
+  display: grid;
+  gap: var(--fft-space-4);
+  padding: var(--fft-space-5);
+  border: 1px solid var(--fft-border-subtle);
+  border-radius: var(--fft-radius-md);
+  background: linear-gradient(160deg, var(--fft-bg-surface-raised), var(--fft-bg-surface) 72%);
+  color: var(--fft-text-primary);
+  box-shadow: var(--fft-shadow-xs), var(--fft-shadow-inset-top);
+}
+.fft-card--interactive {
+  transition: border-color var(--fft-duration-fast) var(--fft-ease-standard),
+    transform var(--fft-duration-fast) var(--fft-ease-standard),
+    box-shadow var(--fft-duration-fast) var(--fft-ease-standard);
+}
+.fft-card--interactive:hover {
+  border-color: var(--fft-border-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--fft-shadow-sm);
+}
+.fft-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--fft-space-3);
+}
+.fft-card__title {
+  margin: 0;
+  font-size: var(--fft-text-lg);
+  font-weight: var(--fft-weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--fft-text-primary);
+}
+.fft-card__subtitle,
+.fft-card__body {
+  margin: 0;
+  color: var(--fft-text-secondary);
+  font-size: var(--fft-text-sm);
+  line-height: var(--fft-leading-normal);
+}
+.fft-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fft-space-2);
+  padding-top: var(--fft-space-3);
+  border-top: 1px solid var(--fft-border-subtle);
+}
+
+.fft-metric {
+  display: grid;
+  gap: var(--fft-space-2);
+  padding: var(--fft-space-4) var(--fft-space-5);
+  border: 1px solid var(--fft-border-subtle);
+  border-top: 2px solid var(--fft-color-teal);
+  border-radius: var(--fft-radius-md);
+  background: var(--fft-bg-surface);
+}
+.fft-metric__label {
+  color: var(--fft-text-accent);
+  font: var(--fft-weight-semibold) var(--fft-text-xs)/1.3 var(--fft-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.fft-metric__value {
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-weight: var(--fft-weight-bold);
+  letter-spacing: -0.03em;
+  color: var(--fft-text-primary);
+  line-height: 1.1;
+}
+.fft-metric__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--fft-space-2);
+  color: var(--fft-text-secondary);
+  font-size: var(--fft-text-xs);
+}
+
+/* --------------------------------------------------------------------------
+   3. Badges, Tags & Status Indicators
+   -------------------------------------------------------------------------- */
+.fft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.62rem;
+  border: 1px solid var(--fft-border-default);
+  border-radius: var(--fft-radius-pill);
+  background: var(--fft-bg-surface-raised);
+  color: var(--fft-text-accent);
+  font: var(--fft-weight-semibold) var(--fft-text-xs)/1.3 var(--fft-font-mono);
+  white-space: nowrap;
+}
+.fft-badge--primary {
+  background: rgb(37 99 235 / .22);
+  border-color: rgb(37 99 235 / .55);
+  color: var(--fft-text-primary);
+}
+.fft-badge--success {
+  background: var(--fft-state-success-bg);
+  border-color: var(--fft-state-success-border);
+  color: var(--fft-state-success);
+}
+.fft-badge--warning {
+  background: var(--fft-state-warning-bg);
+  border-color: var(--fft-state-warning-border);
+  color: var(--fft-state-warning);
+}
+.fft-badge--error {
+  background: var(--fft-state-error-bg);
+  border-color: var(--fft-state-error-border);
+  color: var(--fft-state-error);
+}
+.fft-badge--info {
+  background: var(--fft-state-info-bg);
+  border-color: var(--fft-state-info-border);
+  color: var(--fft-text-accent);
+}
+
+.fft-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--fft-text-secondary);
+  font-size: var(--fft-text-sm);
+  font-weight: var(--fft-weight-medium);
+}
+.fft-status__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--fft-color-titanium-light);
+  flex: none;
+}
+.fft-status--success .fft-status__dot { background: var(--fft-state-success); box-shadow: 0 0 0 3px var(--fft-state-success-bg); }
+.fft-status--warning .fft-status__dot { background: var(--fft-state-warning); box-shadow: 0 0 0 3px var(--fft-state-warning-bg); }
+.fft-status--error .fft-status__dot { background: var(--fft-state-error); box-shadow: 0 0 0 3px var(--fft-state-error-bg); }
+.fft-status--info .fft-status__dot { background: var(--fft-state-info); box-shadow: 0 0 0 3px var(--fft-state-info-bg); }
+
+/* --------------------------------------------------------------------------
+   4. Forms, Inputs, Selects, Checkboxes, Radios
+   -------------------------------------------------------------------------- */
+.fft-form { display: grid; gap: var(--fft-space-4); }
+.fft-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fft-space-4); }
+.fft-field { display: grid; gap: 0.38rem; }
+.fft-label {
+  color: var(--fft-text-primary);
+  font-size: var(--fft-text-sm);
+  font-weight: var(--fft-weight-semibold);
+}
+.fft-hint { color: var(--fft-text-muted); font-size: var(--fft-text-xs); }
+.fft-error-text { color: var(--fft-state-error); font-size: var(--fft-text-xs); font-weight: var(--fft-weight-medium); }
+
+.fft-input,
+.fft-select,
+.fft-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--fft-touch-target);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--fft-border-default);
+  border-radius: var(--fft-radius-sm);
+  background: var(--fft-bg-canvas);
+  color: var(--fft-text-primary);
+  font-family: var(--fft-font-sans);
+  font-size: var(--fft-text-sm);
+  line-height: 1.4;
+  transition: border-color var(--fft-duration-fast) var(--fft-ease-standard),
+    box-shadow var(--fft-duration-fast) var(--fft-ease-standard),
+    background-color var(--fft-duration-fast) var(--fft-ease-standard);
+}
+.fft-textarea { min-height: 5.5rem; resize: vertical; }
+.fft-input::placeholder,
+.fft-textarea::placeholder { color: var(--fft-text-muted); }
+.fft-input:hover:not(:disabled),
+.fft-select:hover:not(:disabled),
+.fft-textarea:hover:not(:disabled) { border-color: var(--fft-border-strong); }
+.fft-input:focus,
+.fft-select:focus,
+.fft-textarea:focus {
+  border-color: var(--fft-color-teal);
+  box-shadow: var(--fft-focus-shadow);
+  outline: none;
+}
+.fft-input:disabled,
+.fft-select:disabled,
+.fft-textarea:disabled {
+  background: var(--fft-disabled-bg);
+  border-color: var(--fft-disabled-border);
+  color: var(--fft-disabled-text);
+  cursor: not-allowed;
+}
+.fft-field--error :is(.fft-input, .fft-select, .fft-textarea),
+.fft-input--error {
+  border-color: var(--fft-state-error);
+  background: rgb(248 113 113 / .06);
+}
+
+.fft-check,
+.fft-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.25rem;
+  color: var(--fft-text-secondary);
+  font-size: var(--fft-text-sm);
+  cursor: pointer;
+}
+.fft-check input,
+.fft-radio input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--fft-action-primary);
+  cursor: pointer;
+}
+.fft-check:has(input:disabled),
+.fft-radio:has(input:disabled) {
+  color: var(--fft-disabled-text);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   5. Tables
+   -------------------------------------------------------------------------- */
+.fft-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--fft-border-subtle);
+  border-radius: var(--fft-radius-md);
+  background: var(--fft-bg-surface);
+}
+.fft-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fft-text-sm);
+  text-align: left;
+}
+.fft-table th {
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--fft-border-default);
+  background: var(--fft-bg-surface-raised);
+  color: var(--fft-text-accent);
+  font: var(--fft-weight-semibold) var(--fft-text-xs)/1.3 var(--fft-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.fft-table td {
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--fft-border-subtle);
+  color: var(--fft-text-primary);
+  vertical-align: middle;
+}
+.fft-table tbody tr:last-child td { border-bottom: 0; }
+.fft-table tbody tr:hover { background: var(--fft-interactive-hover-bg); }
+
+/* --------------------------------------------------------------------------
+   6. Progress Bars, Alerts, Toasts
+   -------------------------------------------------------------------------- */
+.fft-progress {
+  width: 100%;
+  height: 0.55rem;
+  border-radius: var(--fft-radius-pill);
+  background: var(--fft-bg-canvas);
+  border: 1px solid var(--fft-border-subtle);
+  overflow: hidden;
+}
+.fft-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--fft-action-primary), var(--fft-color-teal));
+  transition: width var(--fft-duration-medium) var(--fft-ease-standard);
+}
+.fft-progress__bar--success { background: var(--fft-state-success); }
+.fft-progress__bar--warning { background: var(--fft-state-warning); }
+
+.fft-alert {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--fft-state-info-border);
+  border-inline-start: 3px solid var(--fft-state-info);
+  border-radius: var(--fft-radius-sm);
+  background: var(--fft-state-info-bg);
+  color: var(--fft-text-primary);
+  font-size: var(--fft-text-sm);
+}
+.fft-alert strong { font-weight: var(--fft-weight-semibold); }
+.fft-alert p { margin: 0; color: var(--fft-text-secondary); line-height: 1.45; }
+.fft-alert--success { border-color: var(--fft-state-success-border); border-inline-start-color: var(--fft-state-success); background: var(--fft-state-success-bg); }
+.fft-alert--warning { border-color: var(--fft-state-warning-border); border-inline-start-color: var(--fft-state-warning); background: var(--fft-state-warning-bg); }
+.fft-alert--error { border-color: var(--fft-state-error-border); border-inline-start-color: var(--fft-state-error); background: var(--fft-state-error-bg); }
+
+.fft-toast-stack {
+  position: fixed;
+  z-index: var(--fft-z-toast);
+  inset: auto var(--fft-space-5) var(--fft-space-5) auto;
+  display: grid;
+  gap: var(--fft-space-2);
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.fft-toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--fft-space-3);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--fft-border-default);
+  border-inline-start: 3px solid var(--fft-color-teal);
+  border-radius: var(--fft-radius-md);
+  background: var(--fft-bg-surface-raised);
+  color: var(--fft-text-primary);
+  font-size: var(--fft-text-sm);
+  box-shadow: var(--fft-shadow-md);
+  pointer-events: auto;
+}
+.fft-toast--success { border-inline-start-color: var(--fft-state-success); }
+.fft-toast--warning { border-inline-start-color: var(--fft-state-warning); }
+.fft-toast--error { border-inline-start-color: var(--fft-state-error); }
+.fft-toast__close {
+  border: 0;
+  background: transparent;
+  color: var(--fft-text-accent);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.15rem 0.3rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Modals, Tabs, Dropdowns, Tooltips
+   -------------------------------------------------------------------------- */
+.fft-modal {
+  width: min(34rem, calc(100% - 1.5rem));
+  padding: 0;
+  border: 1px solid var(--fft-border-default);
+  border-radius: var(--fft-radius-lg);
+  background: var(--fft-bg-surface-raised);
+  color: var(--fft-text-primary);
+  box-shadow: var(--fft-shadow-lg);
+}
+.fft-modal::backdrop { background: var(--fft-bg-overlay); backdrop-filter: blur(6px); }
+.fft-modal__head,
+.fft-modal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fft-space-3);
+  padding: var(--fft-space-4) var(--fft-space-5);
+}
+.fft-modal__head { border-bottom: 1px solid var(--fft-border-subtle); }
+.fft-modal__head h3 { margin: 0; font-size: var(--fft-text-lg); }
+.fft-modal__body { padding: var(--fft-space-5); color: var(--fft-text-secondary); line-height: var(--fft-leading-normal); }
+.fft-modal__foot { border-top: 1px solid var(--fft-border-subtle); justify-content: flex-end; }
+
+.fft-tabs { display: grid; gap: var(--fft-space-3); }
+.fft-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--fft-border-subtle);
+  padding-bottom: 0.35rem;
+}
+.fft-tab {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--fft-radius-sm);
+  background: transparent;
+  color: var(--fft-text-secondary);
+  font: var(--fft-weight-semibold) var(--fft-text-sm)/1.2 var(--fft-font-sans);
+  cursor: pointer;
+}
+.fft-tab:hover { background: var(--fft-interactive-hover-bg); color: var(--fft-text-primary); }
+.fft-tab[aria-selected="true"] {
+  background: var(--fft-bg-surface-raised);
+  border-color: var(--fft-border-accent);
+  color: var(--fft-text-primary);
+}
+.fft-tabpanel {
+  padding: var(--fft-space-4);
+  border: 1px solid var(--fft-border-subtle);
+  border-radius: var(--fft-radius-sm);
+  background: var(--fft-bg-surface);
+  color: var(--fft-text-secondary);
+  font-size: var(--fft-text-sm);
+}
+
+.fft-dropdown { position: relative; display: inline-block; }
+.fft-dropdown__menu {
+  position: absolute;
+  z-index: var(--fft-z-dropdown);
+  inset: calc(100% + 0.35rem) auto auto 0;
+  min-width: 13.5rem;
+  padding: 0.35rem;
+  border: 1px solid var(--fft-border-default);
+  border-radius: var(--fft-radius-md);
+  background: var(--fft-bg-surface-raised);
+  box-shadow: var(--fft-shadow-md);
+  display: grid;
+  gap: 0.15rem;
+}
+.fft-dropdown__menu[hidden] { display: none; }
+.fft-dropdown__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.42rem 0.72rem;
+  border: 0;
+  border-radius: var(--fft-radius-xs);
+  background: transparent;
+  color: var(--fft-text-primary);
+  font-size: var(--fft-text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.fft-dropdown__item:is(:hover, :focus-visible) { background: var(--fft-interactive-hover-bg); }
+
+.fft-tooltip-wrap { position: relative; display: inline-flex; }
+.fft-tooltip {
+  position: absolute;
+  z-index: var(--fft-z-tooltip);
+  inset: auto auto calc(100% + 0.45rem) 50%;
+  transform: translateX(-50%);
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--fft-border-default);
+  border-radius: var(--fft-radius-xs);
+  background: var(--fft-bg-canvas);
+  color: var(--fft-text-primary);
+  font-size: var(--fft-text-xs);
+  white-space: nowrap;
+  box-shadow: var(--fft-shadow-sm);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--fft-duration-fast) var(--fft-ease-standard);
+}
+.fft-tooltip-wrap:is(:hover, :focus-within) .fft-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   8. Empty States, Skeletons, Pagination, Avatars
+   -------------------------------------------------------------------------- */
+.fft-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--fft-space-3);
+  padding: var(--fft-space-8) var(--fft-space-5);
+  border: 1px dashed var(--fft-border-default);
+  border-radius: var(--fft-radius-md);
+  background: var(--fft-bg-subtle);
+}
+.fft-empty h4 { margin: 0; font-size: var(--fft-text-base); color: var(--fft-text-primary); }
+.fft-empty p { margin: 0; max-width: 44ch; color: var(--fft-text-secondary); font-size: var(--fft-text-sm); }
+
+.fft-skeleton {
+  display: block;
+  border-radius: var(--fft-radius-xs);
+  background: linear-gradient(90deg, var(--fft-bg-surface) 25%, var(--fft-bg-surface-elevated) 50%, var(--fft-bg-surface) 75%);
+  background-size: 200% 100%;
+  animation: fft-shimmer 1.4s ease-in-out infinite;
+}
+.fft-skeleton--text { height: 0.85rem; width: 100%; }
+.fft-skeleton--title { height: 1.35rem; width: 62%; }
+.fft-skeleton--avatar { width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+
+.fft-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.fft-page-btn {
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--fft-border-subtle);
+  border-radius: var(--fft-radius-xs);
+  background: var(--fft-bg-surface);
+  color: var(--fft-text-secondary);
+  font: var(--fft-weight-semibold) var(--fft-text-xs)/1 var(--fft-font-mono);
+  cursor: pointer;
+}
+.fft-page-btn:hover:not(:disabled) { border-color: var(--fft-border-accent); color: var(--fft-text-primary); }
+.fft-page-btn[aria-current="page"] {
+  background: var(--fft-action-primary);
+  border-color: var(--fft-action-primary);
+  color: #fff;
+}
+.fft-page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.fft-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--fft-border-accent);
+  background: linear-gradient(145deg, var(--fft-color-petrol), var(--fft-color-ocean));
+  color: var(--fft-text-primary);
+  font: var(--fft-weight-bold) var(--fft-text-xs)/1 var(--fft-font-mono);
+  flex: none;
+}
+.fft-avatar--sm { width: 2rem; height: 2rem; font-size: 0.68rem; }
+.fft-avatar--lg { width: 3.25rem; height: 3.25rem; font-size: var(--fft-text-sm); }
+.fft-avatar-group { display: inline-flex; align-items: center; }
+.fft-avatar-group .fft-avatar + .fft-avatar { margin-inline-start: -0.55rem; box-shadow: 0 0 0 2px var(--fft-bg-surface); }
+
+/* --------------------------------------------------------------------------
+   9. FFT Enterprise UI (Admin Shell, Sidebar, Dashboard, Kanban, Activity)
+   -------------------------------------------------------------------------- */
+.fft-app-shell {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  border: 1px solid var(--fft-border-default);
+  border-radius: var(--fft-radius-lg);
+  background: var(--fft-bg-canvas);
+  overflow: hidden;
+  box-shadow: var(--fft-shadow-md);
+}
+.fft-sidebar {
+  display: grid;
+  align-content: start;
+  gap: var(--fft-space-4);
+  padding: var(--fft-space-4);
+  border-inline-end: 1px solid var(--fft-border-subtle);
+  background: var(--fft-bg-subtle);
+}
+.fft-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--fft-space-2);
+  font-weight: var(--fft-weight-bold);
+  font-size: var(--fft-text-sm);
+  color: var(--fft-text-primary);
+}
+.fft-sidebar__nav { display: grid; gap: 0.2rem; }
+.fft-sidebar__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.72rem;
+  border-radius: var(--fft-radius-sm);
+  color: var(--fft-text-secondary);
+  font-size: var(--fft-text-sm);
+  font-weight: var(--fft-weight-medium);
+  text-decoration: none;
+}
+.fft-sidebar__link:hover { background: var(--fft-interactive-hover-bg); color: var(--fft-text-primary); }
+.fft-sidebar__link[aria-current="page"] {
+  background: var(--fft-bg-surface-raised);
+  color: var(--fft-text-primary);
+  border-inline-start: 2px solid var(--fft-color-teal);
+}
+
+.fft-app-main { display: grid; align-content: start; min-width: 0; }
+.fft-app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fft-space-3);
+  padding: var(--fft-space-3) var(--fft-space-5);
+  border-bottom: 1px solid var(--fft-border-subtle);
+  background: var(--fft-bg-surface);
+}
+.fft-app-body { display: grid; gap: var(--fft-space-5); padding: var(--fft-space-5); min-width: 0; }
+
+.fft-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: var(--fft-space-3);
+}
+
+/* Kanban Board & Task Cards */
+.fft-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--fft-space-4);
+}
+.fft-kanban__col {
+  display: grid;
+  align-content: start;
+  gap: var(--fft-space-3);
+  padding: var(--fft-space-3);
+  border: 1px solid var(--fft-border-subtle);
+  border-radius: var(--fft-radius-md);
+  background: var(--fft-bg-subtle);
+}
+.fft-kanban__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fft-space-2);
+  padding-bottom: var(--fft-space-2);
+  border-bottom: 1px solid var(--fft-border-subtle);
+}
+.fft-kanban__title {
+  margin: 0;
+  font: var(--fft-weight-semibold) var(--fft-text-xs)/1.3 var(--fft-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fft-text-accent);
+}
+.fft-task-card {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  border: 1px solid var(--fft-border-subtle);
+  border-radius: var(--fft-radius-sm);
+  background: var(--fft-bg-surface);
+  transition: border-color var(--fft-duration-fast) var(--fft-ease-standard);
+}
+.fft-task-card:hover { border-color: var(--fft-border-accent); }
+.fft-task-card__id { color: var(--fft-text-muted); font: 600 0.7rem/1 var(--fft-font-mono); }
+.fft-task-card__title { margin: 0; font-size: var(--fft-text-sm); font-weight: var(--fft-weight-semibold); color: var(--fft-text-primary); }
+.fft-task-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fft-space-2);
+}
+
+/* Activity Feed */
+.fft-activity { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--fft-space-3); }
+.fft-activity__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--fft-space-3);
+  align-items: start;
+  padding-bottom: var(--fft-space-3);
+  border-bottom: 1px solid var(--fft-border-subtle);
+}
+.fft-activity__item:last-child { padding-bottom: 0; border-bottom: 0; }
+.fft-activity__text { margin: 0; color: var(--fft-text-primary); font-size: var(--fft-text-sm); line-height: 1.45; }
+.fft-activity__time { color: var(--fft-text-muted); font: 500 var(--fft-text-xs)/1.3 var(--fft-font-mono); }
+
+@keyframes fft-spin { to { transform: rotate(360deg); } }
+@keyframes fft-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (max-width: 980px) {
+  .fft-app-shell { grid-template-columns: minmax(0, 1fr); }
+  .fft-sidebar { border-inline-end: 0; border-bottom: 1px solid var(--fft-border-subtle); }
+  .fft-kanban { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .fft-form-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="fft-"] {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

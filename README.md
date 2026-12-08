@@ -31,18 +31,22 @@ Alternativamente puedes iniciar un servidor HTTP estático con `python -m http.s
 | `/brand.html` | Identidad visual (preset Blue Titanium), canales de contacto, redes sociales y editor del equipo (`#equipo`) |
 | `/experience.html` | Universo FFT — experiencia espacial interactiva en Canvas 2D |
 | `/labs.html` | FFT Technology Labs — cuatro demostraciones interactivas (software, infraestructura, automatización y diseño) |
+| `/caso.html?proyecto=<id>` | Casos de estudio interactivos del portafolio con filtro preservado, paginador y CTA contextuales |
+| `/design-system.html` | **Blue Titanium Design System 1.0** — referencia técnica interna de tokens, componentes `.fft-*` y FFT Enterprise UI (fuera del menú comercial) |
 | `/preview.html` | Visor interno compartido con Banner Studio |
 | `/?cinematic=comercial` | Vista directa de los seis banners comerciales de referencia |
 | `/?cinematic=demo` | Demostración histórica de las tres escenas Orbital originales |
 
-## Qué incluye (estado actual: Fase 5.4)
+## Qué incluye (estado actual: Fase 7.1 — Docker Deployment Ready)
 
-- **Portada cinematográfica** con seis escenas comerciales editables, variantes WebP responsive (escritorio, tablet y móvil), 10 transiciones, 9 atmósferas, 8 presets y soporte para video local con respaldo WebP.
-- **Carruseles circulares de Capacidades y Soluciones** (`js/technology-carousel.js`): 2 tarjetas visibles en escritorio y 1 en móvil, rotación automática circular cada ~4,2 s, transición fluida de 600 ms sin salto al volver al inicio, pausa por hover/foco/interacción/fuera de vista y respeto a `prefers-reduced-motion` y `MotionQuality`.
-- **Motor de desplazamiento cinematográfico** (`js/scroll-engine.js`, `js/scroll-chapters.js`, `js/motion-quality.js`): 10 capítulos públicos, perfiles coherentes **Cinematic Ultra / Balanced / Lite**, capítulo sticky de infraestructura VPS con 3 planos sincronizados, navegación con despeje real bajo la cabecera fija e índice lateral en escritorio.
-- **Universo FFT** (`/experience.html`) y **FFT Technology Labs** (`/labs.html`) con retorno seguro por historial y degradación accesible sin JavaScript.
-- **Identidad Blue Titanium, canales y equipo editable** (`/brand.html`): configuración de colores, logotipo orbital, correo, WhatsApp, horario, redes sociales y fichas del equipo.
-- **Formulario de consulta local**: valida los campos, prepara un texto copiable y habilita `mailto:` únicamente cuando existe un correo real configurado. No realiza envíos a servidor ni registra leads.
+- **Contenerización y despliegue VPS (`Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example`, `docs/DEPLOYMENT_VPS.md`)**: imagen aislada `fft-landing` sobre `node:22.23.5-bookworm-slim` (usuario no root `node`, `read_only: true`, `cap_drop: ALL`, `no-new-privileges:true`, `mem_limit: 256m`, `cpus: 0.50`, healthcheck HTTP `/healthz`, puerto parametrizado `127.0.0.1:8310->5500`), con separación explícita `APP_MODE=development` (local) y `APP_MODE=public` (bloqueo server-side de rutas administrativas/internas y eliminación de enlaces `[data-local-admin]`).
+
+- **Portada cinematográfica** con seis escenas comerciales editables, catálogo versionado v2 (`CATALOG_VERSION = 2` con migración segura de seeds históricos), variantes WebP responsive, 10 transiciones, 9 atmósferas, 8 presets y soporte para video local con respaldo WebP.
+- **Carruseles circulares de Capacidades y Soluciones** (`js/technology-carousel.js`), **Experiencias tecnológicas interactivas** (Infraestructura modular en 5 capas con Anime.js 4.5.0, Ecosistema tecnológico, Del código al producto y Flujo de automatización) y **Motor de desplazamiento cinematográfico** (`CinematicScrollEngine` + `MotionQuality`).
+- **Portafolio Bento y seis casos de estudio** (`/#portafolio`, `/caso.html?proyecto=`): filtros por categoría preservados en navegación y regreso, paginador Anterior/Siguiente, etiquetas de estado y tecnologías, y grabación de versión anterior identificada en Universo FFT.
+- **FFT Quick Explorer (`Ctrl+K`) y Smart Consultation**: explorador agrupado sin rutas administrativas con búsqueda sin acentos y defensa XSS; asistente comercial guiado en 3 pasos sobre `#contact-form` con preselección contextual y aviso honesto de no envío automático.
+- **Blue Titanium Design System 1.0 (`design-system/` y `/design-system.html`)**: paquete compartible independiente de framework (`fft-tokens.css`, `fft-components.css`, `fft-components.js`, `fft-design-tokens.json`, `rule.md` y `README.md`) con prefijo `.fft-*`, 22 componentes base y patrones **FFT Enterprise UI** (dashboard, tablas, Kanban, actividad) listos para otros equipos de FFT.
+- **Universo FFT** (`/experience.html`), **FFT Technology Labs** (`/labs.html`), **Banner Studio** (`/admin.html`) e **Identidad y equipo** (`/brand.html`).
 
 ## Persistencia local y seguridad (importante para GitHub)
 
@@ -57,7 +61,7 @@ Alternativamente puedes iniciar un servidor HTTP estático con `python -m http.s
 npm test
 ```
 
-- Fase 6.2: **54/54 pruebas aprobadas** y sintaxis validada en los diez archivos JavaScript y MJS del hotfix. [Historial y protocolos de QA](docs/QA_MANUAL.md)
+- Fase 7.1: **66/66 pruebas unitarias aprobadas**, contenedor `fft-landing` construido y verificado localmente en estado `healthy` sobre `127.0.0.1:8310` (`~13,6 MiB` RAM), QA de navegador en sesión limpia sin errores y `git diff --check` limpio. [Guía de despliegue VPS](docs/DEPLOYMENT_VPS.md) · [Historial y protocolos de QA](docs/QA_MANUAL.md)
 - Las evidencias históricas de `docs/qa-*` suman 34,4 MB, aproximadamente el 92 % de los 37,5 MB de los archivos visibles del proyecto, fuera de `.git`. Se conservan para la presentación. La optimización del tamaño queda para una fase posterior.
 
 ## Estructura del repositorio
@@ -69,10 +73,17 @@ brand.html             Identidad, canales y equipo
 experience.html        Universo FFT (Canvas 2D)
 labs.html              FFT Technology Labs
 preview.html           Visor interno de escenas
+Dockerfile             Imagen Node.js 22 LTS slim endurecida (usuario no root, solo activos públicos)
+docker-compose.yml     Orquestación aislada fft-landing (puerto parametrizado, healthcheck, límites y rotación de logs)
+.dockerignore          Exclusiones de build (conservando assets públicos y licencias vendor/)
+.env.example           Plantilla documentada sin credenciales para despliegue Etapa 1 (SSH) y Etapa 2 (NPM)
+design-system.html     Documentación visual interactiva del Design System 1.0 (referencia técnica interna)
+caso.html              Plantilla común de casos de estudio del portafolio
+design-system/         Paquete compartible Blue Titanium 1.0 (tokens CSS/JSON, componentes .fft-*, rule.md y README.md)
 css/                   Tokens Blue Titanium y estilos por vista
-js/                    Motores de portada, scroll, carruseles, universo, labs y Studio
+js/                    Motores de portada, scroll, carruseles, Quick Explorer, Smart Consultation, universo, labs y Studio
 assets/images/         Logotipo FFT, variantes WebP comerciales/Orbital, capturas de portafolio e iconos sociales
-vendor/vtracer/        Conversor local WebP/SVG (WASM) y sus licencias MIT
+vendor/                Anime.js 4.5.0 (MIT) y conversor local WebP/SVG vtracer (MIT)
 tests/                 Pruebas unitarias y guiones reproducibles de QA en navegador
 docs/                  Continuidad, estructura de referencia y registros QA
 server.mjs             Servidor HTTP local sin dependencias

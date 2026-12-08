@@ -1,41 +1,81 @@
-import { getTeam, saveTeamMember } from './banners.repository.js';
+import { getTeamPresentation, saveTeamMember, saveTeamPhoto } from './banners.repository.js';
 import { decodeImage, encodeCanvas, imageCanvas } from './image-media.js';
-import { professionalLinks, TEAM_KEY } from './team-data.js';
+import { professionalLinks, teamPhoto, teamTerms, TEAM_KEY } from './team-data.js';
 
 const form = document.getElementById('team-form');
 const editor = form.querySelector('fieldset');
 const selector = document.getElementById('team-member');
 const add = document.getElementById('team-add');
-const removePhoto = document.getElementById('team-remove-photo');
-const preview = document.getElementById('team-preview');
 const message = document.getElementById('team-message');
-const photoInput = form.elements.photo;
 let team = [];
 let profile;
-let photo;
-let previewUrl;
+const presentation = document.querySelector('#team-presentation-form');
+const presentationMessage = document.querySelector('#team-presentation-message');
 
-function previewPhoto(blob) {
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  preview.hidden = !blob;
-  removePhoto.disabled = !blob;
-  if (blob) {
-    previewUrl = URL.createObjectURL(blob);
-    preview.src = previewUrl;
-  } else {
-    previewUrl = '';
-    preview.removeAttribute('src');
+function photoField(input, previewId, removeId, status, size = 720) {
+  const preview = document.getElementById(previewId);
+  const remove = document.getElementById(removeId);
+  let saved;
+  let previewUrl;
+
+  function show(blob) {
+    const previous = previewUrl;
+    previewUrl = blob ? URL.createObjectURL(blob) : '';
+    if (previewUrl) preview.src = previewUrl;
+    else preview.removeAttribute('src');
+    preview.hidden = remove.disabled = !previewUrl;
+    if (previous) URL.revokeObjectURL(previous);
   }
+
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (file && !teamPhoto(file)) {
+      input.value = '';
+      status.textContent = 'Selecciona una fotografía PNG, JPEG o WebP de hasta 8 MB.';
+      show(saved);
+      return;
+    }
+    show(file ?? saved);
+    status.textContent = '';
+  });
+  remove.addEventListener('click', () => {
+    saved = null;
+    input.value = '';
+    show(null);
+    status.textContent = 'Guarda para aplicar el cambio de fotografía.';
+  });
+  return {
+    reset(photo) {
+      saved = teamPhoto(photo);
+      input.value = '';
+      show(saved);
+    },
+    async read() {
+      const file = input.files[0];
+      return file ? encodeCanvas(imageCanvas(await decodeImage(file), size), 'image/webp', .84) : saved;
+    },
+  };
+}
+
+const primary = photoField(form.elements.photo, 'team-preview', 'team-remove-photo', message);
+const secondary = photoField(form.elements.secondaryPhoto, 'team-secondary-preview', 'team-remove-secondary', message);
+const institution = photoField(presentation.elements.photo, 'team-presentation-preview', 'team-remove-presentation', presentationMessage, 1280);
+
+function notify() {
+  if (typeof BroadcastChannel !== 'function') return;
+  const channel = new BroadcastChannel(TEAM_KEY);
+  channel.postMessage('updated');
+  channel.close();
 }
 
 function edit(member) {
   profile = member;
-  photo = member.photo;
-  for (const key of ['name', 'role', 'bio', 'order']) form.elements[key].value = member[key];
+  for (const key of ['name', 'role', 'bio', 'order', 'professionalNote']) form.elements[key].value = member[key] ?? '';
+  for (const key of ['specialties', 'technologies']) form.elements[key].value = teamTerms(member[key]).join(', ');
   for (const key of ['visible', 'provisional']) form.elements[key].checked = member[key];
   for (const { id } of professionalLinks) form.elements[id].value = member.links[id] ?? '';
-  photoInput.value = '';
-  previewPhoto(photo);
+  primary.reset(member.photo);
+  secondary.reset(member.secondaryPhoto);
   editor.disabled = false;
 }
 
@@ -59,45 +99,23 @@ add.addEventListener('click', () => {
   form.elements.name.focus();
 });
 
-photoInput.addEventListener('change', () => {
-  const file = photoInput.files[0];
-  if (file && (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 8 * 1024 ** 2)) {
-    photoInput.value = '';
-    message.textContent = 'Selecciona una fotografía PNG, JPEG o WebP de hasta 8 MB.';
-    previewPhoto(photo);
-    return;
-  }
-  message.textContent = '';
-  previewPhoto(file ?? photo);
-});
-removePhoto.addEventListener('click', () => {
-  photo = null;
-  photoInput.value = '';
-  previewPhoto(null);
-  message.textContent = 'Guarda la ficha para aplicar el cambio de fotografía.';
-});
-
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const fields = form.elements;
-  const file = photoInput.files[0];
   const next = {
     id: profile.id, name: fields.name.value, role: fields.role.value, bio: fields.bio.value,
+    specialties: fields.specialties.value, technologies: fields.technologies.value, professionalNote: fields.professionalNote.value,
     links: Object.fromEntries(professionalLinks.map(({ id }) => [id, fields[id].value])),
     order: fields.order.valueAsNumber, visible: fields.visible.checked, provisional: fields.provisional.checked,
   };
   editor.disabled = selector.disabled = add.disabled = true;
   try {
-    next.photo = file ? await encodeCanvas(imageCanvas(await decodeImage(file), 720), 'image/webp', .84) : photo;
+    [next.photo, next.secondaryPhoto] = await Promise.all([primary.read(), secondary.read()]);
     team = await saveTeamMember(next);
     renderSelector(next.id);
     edit(team.find(member => member.id === next.id));
     message.textContent = 'Ficha guardada.';
-    if (typeof BroadcastChannel === 'function') {
-      const channel = new BroadcastChannel(TEAM_KEY);
-      channel.postMessage('updated');
-      channel.close();
-    }
+    notify();
   } catch (error) {
     message.textContent = error.message;
   } finally {
@@ -105,9 +123,28 @@ form.addEventListener('submit', async event => {
   }
 });
 
-getTeam().then(members => {
+presentation.addEventListener('submit', async event => {
+  event.preventDefault();
+  const fields = presentation.querySelector('fieldset');
+  fields.disabled = true;
+  try {
+    institution.reset(await saveTeamPhoto(await institution.read()));
+    presentationMessage.textContent = 'Fotografía del equipo guardada.';
+    notify();
+  } catch (error) {
+    presentationMessage.textContent = error.message;
+  } finally {
+    fields.disabled = false;
+  }
+});
+
+getTeamPresentation().then(({ members, photo }) => {
   team = members;
-  renderSelector(team[0].id);
-  edit(team[0]);
+  if (team.length) {
+    renderSelector(team[0].id);
+    edit(team[0]);
+  }
+  institution.reset(photo);
+  presentation.querySelector('fieldset').disabled = false;
   add.disabled = false;
 }).catch(() => { message.textContent = 'No se pudieron recuperar los perfiles locales.'; });

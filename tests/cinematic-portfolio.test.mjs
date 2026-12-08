@@ -2,6 +2,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { explodedPhase, explodedProgress } from '../js/exploded-infrastructure.js';
+import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS, findPortfolioProject, portfolioCaseHref, portfolioReturnHref } from '../js/portfolio-data.js';
+import { initialTeam, readTeamSetting, validateTeamMember } from '../js/team-data.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
@@ -31,15 +33,44 @@ test('Las siete etapas y sus cinco componentes conservan el orden en ambos senti
 });
 
 test('Las seis piezas mantienen una ficha semántica, tecnología y acción visibles sin JavaScript', () => {
-  const projects = [...html.matchAll(/<article[^>]+data-project="([^"]+)" data-project-status="([^"]+)" data-project-category="([^"]+)">([\s\S]+?)<\/article>/g)];
+  const projects = [...html.matchAll(/<article[^>]+data-project="([^"]+)" data-project-status="([^"]+)" data-project-category="([^"]+)"[^>]*>([\s\S]+?)<\/article>/g)];
   assert.equal(projects.length, 6);
   assert.equal(new Set(projects.map(([, id]) => id)).size, 6);
   assert.equal(projects.filter(([, , status]) => status === 'demo').length, 4);
   for (const [, id, , category, content] of projects) {
     assert.ok(category && content.includes('data-project-description'), id);
-    assert.ok(content.includes('data-project-technology') && content.includes('<summary>'), id);
-    assert.ok(content.includes('data-project-action'), id);
+    assert.ok(content.includes('data-project-technology'), id);
+    assert.ok(content.includes('data-project-action') && content.includes(portfolioCaseHref(id)), id);
     const source = content.match(/<img src="([^"]+)"/)?.[1];
     assert.ok(source && existsSync(new URL('../' + source, import.meta.url)), id);
   }
+});
+
+test('El catálogo ofrece casos directos para las categorías con contenido y usa rutas públicas', () => {
+  assert.equal(PORTFOLIO_PROJECTS.filter(project => project.featured).length, 1);
+  assert.deepEqual(new Set(PORTFOLIO_PROJECTS.map(project => project.category)), new Set(Object.keys(PORTFOLIO_CATEGORIES)));
+  for (const project of PORTFOLIO_PROJECTS) {
+    assert.equal(findPortfolioProject(project.id), project);
+    assert.ok(existsSync(new URL('..' + project.image.src, import.meta.url)));
+    if (project.video) assert.ok(existsSync(new URL('..' + project.video.src, import.meta.url)));
+    const demo = new URL(project.demonstration.href, 'http://localhost:5500');
+    assert.ok(['/', '/labs.html', '/experience.html'].includes(demo.pathname));
+  }
+  assert.equal(findPortfolioProject('inexistente'), undefined);
+  assert.equal(portfolioReturnHref('infraestructura'), '/?categoria=infraestructura#portafolio');
+  assert.equal(portfolioReturnHref('inexistente'), '/#portafolio');
+});
+
+test('El equipo admite la configuración anterior y los nuevos campos opcionales', () => {
+  const member = validateTeamMember({
+    ...initialTeam[0], name: 'Perfil de prueba', specialties: ' Integración, Integración, Diseño ',
+    technologies: 'HTML, Node.js', professionalNote: ' Prueba ',
+  });
+  const photo = new Blob(['fixture'], { type: 'image/webp' });
+  assert.deepEqual(member.specialties, ['Integración', 'Diseño']);
+  assert.deepEqual(member.technologies, ['HTML', 'Node.js']);
+  assert.equal(member.professionalNote, 'Prueba');
+  assert.deepEqual(readTeamSetting(initialTeam), { members: initialTeam, photo: null });
+  assert.deepEqual(readTeamSetting({ members: [member], photo }), { members: [member], photo });
+  assert.equal(readTeamSetting({ members: [member], photo: new Blob(['fixture'], { type: 'text/html' }) }).photo, null);
 });

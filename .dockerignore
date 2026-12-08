@@ -1,0 +1,58 @@
+# Version control & environment secrets
+.git
+.gitignore
+.env
+.env.*
+
+# Dependencies, caches, logs & temporary artifacts
+node_modules
+.cache
+coverage
+tmp
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+*.swo
+*~
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+.cloudflared
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode
+.idea
+
+# Tests, QA evidence & documentation (public portfolio assets live in assets/)
+tests
+docs
+README.md
+Iniciar_Windows.bat
+dbg-*.mjs
+playwright-report
+test-results
+
+# Internal/local-only administrative & technical reference interfaces
+admin.html
+brand.html
+preview.html
+design-system.html
+design-system
+css/admin.css
+css/brand-panel.css
+css/scene-studio.css
+css/design-system-showcase.css
+js/admin.js
+js/brand-panel.js
+js/team-panel.js
+js/scene-studio.js
+js/action-editor.js
+js/framing-editor.js
+js/design-system-showcase.js

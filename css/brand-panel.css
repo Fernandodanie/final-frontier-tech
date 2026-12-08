@@ -43,6 +43,8 @@
 .brand-team form > fieldset { display: grid; gap: .9rem; margin: 0; padding: 0; min-width: 0; border: 0; }
 .brand-team form > fieldset > legend { padding: 0 0 .8rem; font-weight: 650; }
 .brand-team form > fieldset > button { justify-self: start; }
+#team-presentation-form { grid-column: 2; }
+#team-presentation-form p { margin: 0; }
 .team-link-fields { display: grid; min-width: 0; gap: .65rem; border: 1px solid var(--land-line); border-radius: .45rem; }
 .brand-contact-links { display: grid; gap: .65rem; }
 .brand-team .team-check { display: flex; align-items: center; gap: .55rem; min-height: 2rem; }
@@ -51,4 +53,7 @@
 .team-photo-edit label { flex-basis: 100%; }
 .team-photo-edit img { width: 6rem; height: 4rem; object-fit: cover; border-radius: .4rem; }
 .brand-panel button:disabled { opacity: .52; cursor: default; }
-@media (max-width: 700px) { .brand-panel main, .brand-team { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .brand-panel main, .brand-team { grid-template-columns: minmax(0, 1fr); }
+  #team-presentation-form { grid-column: 1; }
+}

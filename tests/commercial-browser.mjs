@@ -398,25 +398,24 @@ try {
   assert.ok((await visibleCards(page, 'soluciones')).some(title => title.includes('Venta automatizada')));
   report.checks.push('Regreso desde el laboratorio al servicio visible, con posición y foco');
 
-  for (const [selector, path, ready, exit] of [
-    ['#portfolio-software', '/labs.html', '.work-heading', '.labs-exit'],
-    ['#portfolio-flujo', '/labs.html', '.work-heading', '.labs-exit'],
-    ['#portfolio-infra', '/labs.html', '.work-heading', '.labs-exit'],
-    ['#portfolio-design', '/labs.html', '.work-heading', '.labs-exit'],
-    ['#universo-portafolio', '/experience.html', '.spatial-stage canvas', '.spatial-exit'],
+  for (const [project, path, ready, exit] of [
+    ['solicitudes', '/labs.html', '.work-heading', '.labs-exit'],
+    ['flujo', '/labs.html', '.work-heading', '.labs-exit'],
+    ['capacidad', '/labs.html', '.work-heading', '.labs-exit'],
+    ['interfaz', '/labs.html', '.work-heading', '.labs-exit'],
+    ['universo', '/experience.html', '.spatial-stage canvas', '.spatial-exit'],
   ]) {
     await open('/#portafolio');
-    await position(page, selector);
-    const before = await page.evaluate('scrollY');
-    await click(page, selector);
+    await click(page, '#proyecto-' + project + ' .portfolio-card__link');
+    await until(page, 'location.pathname === "/caso.html" && document.querySelector("#demostracion a")');
+    await click(page, '#demostracion a');
     await until(page, `location.pathname === '${path}' && document.querySelector('${ready}') &&
       new URL(document.querySelector('${exit}').href).hash === '#portafolio'`);
     assert.equal(await page.evaluate(`new URL(document.querySelector('${exit}').href).hash`), '#portafolio');
     await click(page, exit);
-    await until(page, `location.pathname === '/' && document.activeElement?.id === '${selector.slice(1)}'`);
-    assert.ok(Math.abs(await page.evaluate('scrollY') - before) <= 1, selector);
+    await until(page, 'location.pathname === "/" && location.hash === "#portafolio"');
   }
-  report.checks.push('Enlaces del portafolio y regreso a la misma posición y foco desde el universo y cuatro laboratorios');
+  report.checks.push('Casos del portafolio y regreso desde el universo y cuatro laboratorios');
 
   await open('/admin.html');
   await until(page, 'document.querySelectorAll(".banner-card").length === 6');

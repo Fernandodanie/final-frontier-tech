@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <meta name="description" content="Blue Titanium Design System 1.0 — Referencia técnica interna de tokens, componentes reutilizables y patrones empresariales de Final Frontier Tech.">
+  <title>Final Frontier Tech · Blue Titanium Design System 1.0</title>
+  <link rel="icon" type="image/webp" href="assets/images/fft-orbita.webp">
+  <link rel="stylesheet" href="design-system/fft-tokens.css">
+  <link rel="stylesheet" href="design-system/fft-components.css">
+  <link rel="stylesheet" href="css/design-system-showcase.css">
+  <script type="module" src="js/design-system-showcase.js"></script>
+</head>
+<body class="ds-page">
+  <header class="ds-header">
+    <div class="ds-header__inner">
+      <a class="ds-brand" href="#introduccion">
+        <img src="assets/images/fft-orbita.webp" width="264" height="132" alt="Final Frontier Tech">
+        <span class="ds-brand__meta">
+          <span>Blue Titanium Design System 1.0</span>
+          <small>Referencia técnica interna · Paquete compartible</small>
+        </span>
+      </a>
+      <div class="ds-header__tools">
+        <span class="fft-badge fft-badge--info">v1.0.0 · Uso interno entre equipos</span>
+        <a class="fft-btn fft-btn--ghost fft-btn--sm" href="/">← Volver a la landing</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="ds-shell">
+    <nav class="ds-toc" aria-label="Índice del Design System">
+      <p class="ds-toc__heading">Documentación</p>
+      <a href="#introduccion" aria-current="location">Introducción</a>
+      <a href="#paleta">Paleta corporativa</a>
+      <a href="#tipografia">Tipografía</a>
+      <a href="#espaciados">Espaciados y capas</a>
+      <a href="#componentes">Componentes básicos</a>
+      <a href="#formularios">Formularios</a>
+      <a href="#navegacion">Navegación y overlays</a>
+      <a href="#tablas">Tablas y paginación</a>
+      <a href="#enterprise">FFT Enterprise UI</a>
+      <a href="#estados">Estados operativos</a>
+      <a href="#animaciones">Animaciones</a>
+      <a href="#accesibilidad">Accesibilidad</a>
+      <a href="#responsive">Responsive</a>
+      <a href="#codigo">Ejemplos de código</a>
+    </nav>
+
+    <main class="ds-main">
+      <!-- 1. Introducción -->
+      <section class="ds-section" id="introduccion">
+        <p class="ds-kicker">Referencia técnica interna · Final Frontier Tech</p>
+        <h1 class="ds-hero-title">Blue Titanium Design System 1.0</h1>
+        <p class="ds-lead">Sistema de diseño corporativo ligero, modular y agnóstico de framework (HTML nativo, React, Vue, Angular) para mantener coherencia visual, accesibilidad y compatibilidad técnica entre todos los equipos de producto de Final Frontier Tech.</p>
+        <div class="fft-alert fft-alert--info">
+          <strong>Página de referencia técnica interna</strong>
+          <p>Esta vista documenta el paquete independiente ubicado en <code>design-system/</code>. No forma parte del menú comercial público y funciona 100 % en local sin dependencias ni servicios externos.</p>
+        </div>
+        <div class="ds-row">
+          <span class="fft-badge fft-badge--primary">Prefijo CSS: .fft-*</span>
+          <span class="fft-badge">Tokens: --fft-*</span>
+          <span class="fft-badge fft-badge--success">0 dependencias externas</span>
+          <span class="fft-badge fft-badge--info">WCAG 2.1 AA · Reduced Motion</span>
+        </div>
+        <p class="ds-status-live" role="status" aria-live="polite" data-ds-live></p>
+      </section>
+
+      <!-- 2. Paleta corporativa -->
+      <section class="ds-section" id="paleta">
+        <p class="ds-kicker">01 · Design Tokens Oficiales</p>
+        <h2 class="ds-title">Paleta corporativa Blue Titanium</h2>
+        <p class="ds-lead">Haz clic en cualquier botón HEX para copiar el valor oficial. En código de aplicación, prioriza siempre los tokens semánticos de <code>design-system/fft-tokens.css</code>.</p>
+        <div class="ds-swatches">
+          <article class="ds-swatch">
+            <div class="ds-swatch__color" style="background:#080F19"></div>
+            <div class="ds-swatch__body">
+              <span class="ds-swatch__name">Negro azulado</span>
+              <span class="ds-swatch__role">Fondo principal (<code>--fft-bg-canvas</code>)</span>
+              <button class="ds-swatch__copy" type="button" data-copy-hex="#080F19"><span>#080F19</span><span>Copiar</span></button>
+            </div>
+          </article>
+          <article class="ds-swatch">
+            <div class="ds-swatch__color" style="background:#142D49"></div>
+            <div class="ds-swatch__body">
+              <span class="ds-swatch__name">Azul profundo</span>
+              <span class="ds-swatch__role">Superficies estructurales (<code>--fft-bg-surface-raised</code>)</span>
+              <button class="ds-swatch__copy" type="button" data-copy-hex="#142D49"><span>#142D49</span><span>Copiar</span></button>
+            </div>
+          </article>
+          <article class="ds-swatch">
+            <div class="ds-swatch__color" style="background:#2563EB"></div>
+            <div class="ds-swatch__body">
+              <span class="ds-swatch__name">Azul tecnológico</span>
+              <span class="ds-swatch__role">Acción primaria (<code>--fft-action-primary</code>)</span>
+              <button class="ds-swatch__copy" type="button" data-copy-hex="#2563EB"><span>#2563EB</span><span>Copiar</span></button>
+            </div>
+          </article>
+          <article class="ds-swatch">
+            <div class="ds-swatch__color" style="background:#12575C"></div>
+            <div class="ds-swatch__body">
+              <span class="ds-swatch__name">Verde petróleo</span>
+              <span class="ds-swatch__role">Acción secundaria (<code>--fft-action-secondary</code>)</span>
+              <button class="ds-swatch__copy" type="button" data-copy-hex="#12575C"><span>#12575C</span><span>Copiar</span></button>
+            </div>
+          </article>
+          <article class="ds-swatch">
+            <div class="ds-swatch__color" style="background:#359B9F"></div>
+            <div class="ds-swatch__body">
+              <span class="ds-swatch__name">Turquesa tecnológico</span>
+              <span class="ds-swatch__role">Borde activo e información (<code>--fft-state-info</code>)</span>
+              <button class="ds-swatch__copy" type="button" data-copy-hex="#359B9F"><span>#359B9F</span><span>Copiar</span></button>
+            </div>
+          </article>
+          <article class="ds-swatch">
+            <div class="ds-swatch__color" style="background:#9BC4C6"></div>
+            <div class="ds-swatch__body">
+              <span class="ds-swatch__name">Titanio claro</span>
+              <span class="ds-swatch__role">Etiquetas y foco (<code>--fft-focus-ring</code>)</span>
+              <button class="ds-swatch__copy" type="button" data-copy-hex="#9BC4C6"><span>#9BC4C6</span><span>Copiar</span></button>
+            </div>
+          </article>
+          <article class="ds-swatch">
+            <div class="ds-swatch__color" style="background:#F2F5F4"></div>
+            <div class="ds-swatch__body">
+              <span class="ds-swatch__name">Blanco frío</span>
+              <span class="ds-swatch__role">Texto principal (<code>--fft-text-primary</code>)</span>
+              <button class="ds-swatch__copy" type="button" data-copy-hex="#F2F5F4"><span>#F2F5F4</span><span>Copiar</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Tipografía -->
+      <section class="ds-section" id="tipografia">
+        <p class="ds-kicker">02 · Tipografía</p>
+        <h2 class="ds-title">Escala y familias tipográficas</h2>
+        <div class="ds-demo-box">
+          <div>
+            <p class="ds-demo-label">Sans de interfaz · --fft-font-sans</p>
+            <p style="margin:.35rem 0 0;font-size:var(--fft-text-3xl);font-weight:700;letter-spacing:-.03em">Ingeniería clara para equipos exigentes</p>
+          </div>
+          <div>
+            <p class="ds-demo-label">Énfasis editorial · --fft-font-editorial</p>
+            <p style="margin:.35rem 0 0;font-family:var(--fft-font-editorial);font-style:italic;font-size:var(--fft-text-2xl);color:var(--fft-text-accent)">Construimos sistemas sostenibles, legibles y escalables.</p>
+          </div>
+          <div>
+            <p class="ds-demo-label">Monoespaciada técnica · --fft-font-mono</p>
+            <p style="margin:.35rem 0 0;font-family:var(--fft-font-mono);font-size:var(--fft-text-sm);color:var(--fft-text-secondary)">FFT-PROJ-104 · ESTADO: OPERATIVO · LATENCIA: LOCAL · WCAG 2.1 AA</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Espaciados -->
+      <section class="ds-section" id="espaciados">
+        <p class="ds-kicker">03 · Espaciados, radios y elevación</p>
+        <h2 class="ds-title">Escala espacial (base 4 px)</h2>
+        <div class="ds-demo-box">
+          <div class="ds-spacing-list">
+            <div class="ds-spacing-row"><span>--fft-space-2</span><span>8 px</span><span class="ds-spacing-bar" style="width:1rem"></span></div>
+            <div class="ds-spacing-row"><span>--fft-space-4</span><span>16 px</span><span class="ds-spacing-bar" style="width:2.5rem"></span></div>
+            <div class="ds-spacing-row"><span>--fft-space-6</span><span>24 px</span><span class="ds-spacing-bar" style="width:4.5rem"></span></div>
+            <div class="ds-spacing-row"><span>--fft-space-8</span><span>32 px</span><span class="ds-spacing-bar" style="width:7rem"></span></div>
+            <div class="ds-spacing-row"><span>--fft-space-12</span><span>48 px</span><span class="ds-spacing-bar" style="width:11rem"></span></div>
+            <div class="ds-spacing-row"><span>--fft-touch-target</span><span>44 px</span><span class="ds-spacing-bar" style="width:9.5rem"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Componentes básicos -->
+      <section class="ds-section" id="componentes">
+        <p class="ds-kicker">04 · Componentes básicos</p>
+        <h2 class="ds-title">Botones, tarjetas, badges, avatares y métricas</h2>
+        <div class="ds-demo-box">
+          <p class="ds-demo-label">Botones y estados interactivos</p>
+          <div class="ds-row">
+            <button class="fft-btn fft-btn--primary" type="button">Acción primaria</button>
+            <button class="fft-btn fft-btn--secondary" type="button">Acción secundaria</button>
+            <button class="fft-btn fft-btn--ghost" type="button">Alternativo</button>
+            <button class="fft-btn fft-btn--danger" type="button">Eliminar</button>
+            <button class="fft-btn fft-btn--primary" type="button" disabled>Deshabilitado</button>
+            <button class="fft-btn fft-btn--secondary" type="button" data-demo-loading aria-busy="false">Simular carga</button>
+            <button class="fft-icon-btn" type="button" aria-label="Configuración">⚙</button>
+            <span class="fft-tooltip-wrap">
+              <button class="fft-icon-btn" type="button" aria-label="Ayuda contextual">?</button>
+              <span class="fft-tooltip" role="tooltip">Tooltip accesible en foco y hover</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="ds-grid-3">
+          <article class="fft-card fft-card--interactive">
+            <div class="fft-card__header">
+              <h3 class="fft-card__title">Tarjeta interactiva</h3>
+              <span class="fft-badge fft-badge--primary">v1.0</span>
+            </div>
+            <p class="fft-card__body">Superficie elevada Blue Titanium con borde sutil, sombra contenida y transición limpia al pasar el puntero.</p>
+            <div class="fft-card__footer">
+              <div class="fft-avatar-group" aria-label="Responsables">
+                <span class="fft-avatar fft-avatar--sm">FF</span>
+                <span class="fft-avatar fft-avatar--sm">UX</span>
+                <span class="fft-avatar fft-avatar--sm">FE</span>
+              </div>
+              <button class="fft-btn fft-btn--ghost fft-btn--sm" type="button">Detalles ↗</button>
+            </div>
+          </article>
+
+          <article class="fft-metric">
+            <span class="fft-metric__label">Componentes base</span>
+            <span class="fft-metric__value">22</span>
+            <span class="fft-metric__meta"><span class="fft-status fft-status--success"><span class="fft-status__dot"></span>Listos para compartir</span></span>
+          </article>
+
+          <article class="fft-metric">
+            <span class="fft-metric__label">Área táctil mínima</span>
+            <span class="fft-metric__value">44 px</span>
+            <span class="fft-metric__meta"><span class="fft-status fft-status--info"><span class="fft-status__dot"></span>Estándar WCAG AA</span></span>
+          </article>
+        </div>
+
+        <div class="ds-demo-box">
+          <p class="ds-demo-label">Badges, etiquetas y avatares</p>
+          <div class="ds-row">
+            <span class="fft-badge">Neutral</span>
+            <span class="fft-badge fft-badge--primary">Primario</span>
+            <span class="fft-badge fft-badge--success">Operativo</span>
+            <span class="fft-badge fft-badge--warning">En revisión</span>
+            <span class="fft-badge fft-badge--error">Bloqueado</span>
+            <span class="fft-badge fft-badge--info">Prototipo</span>
+            <span class="fft-avatar fft-avatar--sm">AR</span>
+            <span class="fft-avatar">LM</span>
+            <span class="fft-avatar fft-avatar--lg">FFT</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Formularios -->
+      <section class="ds-section" id="formularios">
+        <p class="ds-kicker">05 · Formularios</p>
+        <h2 class="ds-title">Campos, selectores, validación y controles</h2>
+        <div class="ds-demo-box">
+          <form class="fft-form" onsubmit="event.preventDefault()">
+            <div class="fft-form-row">
+              <div class="fft-field">
+                <label class="fft-label" for="ds-input-name">Nombre del proyecto</label>
+                <input class="fft-input" id="ds-input-name" type="text" placeholder="Ej.: Portal de gestión interna">
+                <span class="fft-hint">Texto de ayuda claro bajo el control.</span>
+              </div>
+              <div class="fft-field">
+                <label class="fft-label" for="ds-select-area">Área responsable</label>
+                <select class="fft-select" id="ds-select-area">
+                  <option>Ingeniería de software</option>
+                  <option>Infraestructura y despliegue</option>
+                  <option>Automatización comercial</option>
+                </select>
+              </div>
+            </div>
+            <div class="fft-form-row">
+              <div class="fft-field fft-field--error">
+                <label class="fft-label" for="ds-input-err">Campo con error</label>
+                <input class="fft-input fft-input--error" id="ds-input-err" type="email" value="correo-invalido" aria-invalid="true">
+                <span class="fft-error-text">Ingresa un correo válido para continuar.</span>
+              </div>
+              <div class="fft-field">
+                <label class="fft-label" for="ds-input-dis">Campo deshabilitado</label>
+                <input class="fft-input" id="ds-input-dis" type="text" value="Solo lectura · Bloqueda" disabled>
+              </div>
+            </div>
+            <div class="fft-field">
+              <label class="fft-label" for="ds-textarea">Descripción</label>
+              <textarea class="fft-textarea" id="ds-textarea" placeholder="Notas técnicas o alcance del requerimiento…"></textarea>
+            </div>
+            <div class="ds-row">
+              <label class="fft-check"><input type="checkbox" checked> Notificar cambios al equipo</label>
+              <label class="fft-check"><input type="checkbox" disabled> Opción bloqueada</label>
+              <label class="fft-radio"><input type="radio" name="ds-priority" checked> Prioridad normal</label>
+              <label class="fft-radio"><input type="radio" name="ds-priority"> Prioridad alta</label>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 7. Navegación, Tabs, Dropdowns, Modales y Toasts -->
+      <section class="ds-section" id="navegacion">
+        <p class="ds-kicker">06 · Navegación y overlays</p>
+        <h2 class="ds-title">Tabs, menús desplegables, modales y toasts</h2>
+        <div class="ds-grid-2">
+          <div class="ds-demo-box">
+            <p class="ds-demo-label">Tabs accesibles (flechas ← / →)</p>
+            <div class="fft-tabs" data-fft-tabs>
+              <div class="fft-tablist" role="tablist" aria-label="Vistas del módulo">
+                <button class="fft-tab" role="tab" id="tab-resumen" aria-selected="true" aria-controls="panel-resumen">Resumen</button>
+                <button class="fft-tab" role="tab" id="tab-actividad" aria-selected="false" aria-controls="panel-actividad" tabindex="-1">Actividad</button>
+                <button class="fft-tab" role="tab" id="tab-ajustes" aria-selected="false" aria-controls="panel-ajustes" tabindex="-1">Ajustes</button>
+              </div>
+              <div class="fft-tabpanel" role="tabpanel" id="panel-resumen" aria-labelledby="tab-resumen">Vista general del módulo con tokens Blue Titanium y foco gestionado por teclado.</div>
+              <div class="fft-tabpanel" role="tabpanel" id="panel-actividad" aria-labelledby="tab-actividad" hidden>Historial reciente de eventos operativos registrados en el proyecto.</div>
+              <div class="fft-tabpanel" role="tabpanel" id="panel-ajustes" aria-labelledby="tab-ajustes" hidden>Parámetros configurables del módulo sin acoplar persistencia global.</div>
+            </div>
+          </div>
+
+          <div class="ds-demo-box">
+            <p class="ds-demo-label">Menú desplegable, modal y notificaciones toast</p>
+            <div class="ds-row">
+              <div class="fft-dropdown" data-fft-dropdown>
+                <button class="fft-btn fft-btn--ghost" type="button" data-fft-dropdown-toggle aria-expanded="false" aria-haspopup="menu">Acciones ▾</button>
+                <div class="fft-dropdown__menu" role="menu" data-fft-dropdown-menu hidden>
+                  <button class="fft-dropdown__item" role="menuitem" type="button" data-demo-toast="info">Duplicar elemento</button>
+                  <button class="fft-dropdown__item" role="menuitem" type="button" data-demo-toast="success">Marcar revisado</button>
+                  <button class="fft-dropdown__item" role="menuitem" type="button" data-demo-toast="warning">Archivar borrador</button>
+                </div>
+              </div>
+              <button class="fft-btn fft-btn--primary" type="button" data-fft-modal-open="ds-sample-modal">Abrir modal</button>
+              <button class="fft-btn fft-btn--secondary" type="button" data-demo-toast="success">Toast éxito</button>
+              <button class="fft-btn fft-btn--danger" type="button" data-demo-toast="error">Toast error</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Tablas y Paginación -->
+      <section class="ds-section" id="tablas">
+        <p class="ds-kicker">07 · Datos tabulares</p>
+        <h2 class="ds-title">Tablas de registros y paginación</h2>
+        <div class="fft-table-wrap">
+          <table class="fft-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Módulo</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Responsable</th>
+                <th scope="col">Avance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>FFT-101</code></td>
+                <td>Tokens Blue Titanium 1.0</td>
+                <td><span class="fft-badge fft-badge--success">Aprobado</span></td>
+                <td><span class="fft-avatar fft-avatar--sm">FE</span></td>
+                <td><div class="fft-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="fft-progress__bar fft-progress__bar--success" style="width:100%"></div></div></td>
+              </tr>
+              <tr>
+                <td><code>FFT-102</code></td>
+                <td>Tablero de gestión de proyectos</td>
+                <td><span class="fft-badge fft-badge--info">En curso</span></td>
+                <td><span class="fft-avatar fft-avatar--sm">PM</span></td>
+                <td><div class="fft-progress" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="fft-progress__bar" style="width:65%"></div></div></td>
+              </tr>
+              <tr>
+                <td><code>FFT-103</code></td>
+                <td>Contratos de API y autenticación</td>
+                <td><span class="fft-badge fft-badge--warning">Por coordinar</span></td>
+                <td><span class="fft-avatar fft-avatar--sm">AR</span></td>
+                <td><div class="fft-progress" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"><div class="fft-progress__bar fft-progress__bar--warning" style="width:20%"></div></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="fft-pagination" aria-label="Paginación de ejemplo">
+          <button class="fft-page-btn" type="button" disabled>←</button>
+          <button class="fft-page-btn" type="button" aria-current="page">1</button>
+          <button class="fft-page-btn" type="button">2</button>
+          <button class="fft-page-btn" type="button">3</button>
+          <button class="fft-page-btn" type="button">→</button>
+        </nav>
+      </section>
+
+      <!-- 9. FFT Enterprise UI -->
+      <section class="ds-section" id="enterprise">
+        <p class="ds-kicker">08 · FFT Enterprise UI</p>
+        <h2 class="ds-title">Referencia para dashboards, gestión de proyectos y Kanban</h2>
+        <p class="ds-lead">Ejemplo visual no acoplado a backend para guiar a los equipos de productos internos (incluido el sistema de gestión de proyectos). Todos los registros mostrados son ilustrativos.</p>
+
+        <div class="fft-app-shell">
+          <aside class="fft-sidebar" aria-label="Menú lateral de ejemplo">
+            <div class="fft-sidebar__brand">
+              <span class="fft-avatar fft-avatar--sm">FFT</span>
+              <span>FFT Workspace · Demo</span>
+            </div>
+            <nav class="fft-sidebar__nav">
+              <a class="fft-sidebar__link" href="#enterprise" aria-current="page"><span>Tablero Kanban</span><span class="fft-badge">6</span></a>
+              <a class="fft-sidebar__link" href="#tablas"><span>Registros</span></a>
+              <a class="fft-sidebar__link" href="#formularios"><span>Formularios</span></a>
+              <a class="fft-sidebar__link" href="#estados"><span>Alertas y estado</span></a>
+            </nav>
+          </aside>
+
+          <div class="fft-app-main">
+            <div class="fft-app-header">
+              <div>
+                <strong>Gestión de entregas · Ejemplo visual</strong>
+                <div class="fft-hint">Estados de proyecto y tablero Kanban Blue Titanium</div>
+              </div>
+              <div class="ds-row">
+                <span class="fft-status fft-status--success"><span class="fft-status__dot"></span>Sincronización local</span>
+                <button class="fft-btn fft-btn--primary fft-btn--sm" type="button" data-demo-toast="info">+ Nueva tarea (demo)</button>
+              </div>
+            </div>
+
+            <div class="fft-app-body">
+              <div class="fft-kpi-grid">
+                <div class="fft-metric"><span class="fft-metric__label">Pendientes</span><span class="fft-metric__value">2</span><span class="fft-metric__meta">Backlog inicial</span></div>
+                <div class="fft-metric"><span class="fft-metric__label">En progreso</span><span class="fft-metric__value">2</span><span class="fft-metric__meta">Sprint ejemplo</span></div>
+                <div class="fft-metric"><span class="fft-metric__label">Validados</span><span class="fft-metric__value">2</span><span class="fft-metric__meta">Listos para revisión</span></div>
+              </div>
+
+              <div class="fft-kanban" aria-label="Tablero Kanban de referencia">
+                <div class="fft-kanban__col">
+                  <div class="fft-kanban__head"><h3 class="fft-kanban__title">Por iniciar</h3><span class="fft-badge">2</span></div>
+                  <article class="fft-task-card">
+                    <span class="fft-task-card__id">PRJ-014</span>
+                    <h4 class="fft-task-card__title">Adoptar fft-tokens.css en módulo de reportes</h4>
+                    <div class="fft-task-card__foot"><span class="fft-badge fft-badge--info">UI</span><span class="fft-avatar fft-avatar--sm">DL</span></div>
+                  </article>
+                  <article class="fft-task-card">
+                    <span class="fft-task-card__id">PRJ-015</span>
+                    <h4 class="fft-task-card__title">Definir contrato de estados con backend</h4>
+                    <div class="fft-task-card__foot"><span class="fft-badge fft-badge--warning">Pendiente</span><span class="fft-avatar fft-avatar--sm">AR</span></div>
+                  </article>
+                </div>
+
+                <div class="fft-kanban__col">
+                  <div class="fft-kanban__head"><h3 class="fft-kanban__title">En curso</h3><span class="fft-badge fft-badge--primary">2</span></div>
+                  <article class="fft-task-card">
+                    <span class="fft-task-card__id">PRJ-011</span>
+                    <h4 class="fft-task-card__title">Vista de tablero responsive y foco por teclado</h4>
+                    <div class="fft-task-card__foot"><span class="fft-badge fft-badge--primary">Frontend</span><span class="fft-avatar fft-avatar--sm">FE</span></div>
+                  </article>
+                  <article class="fft-task-card">
+                    <span class="fft-task-card__id">PRJ-012</span>
+                    <h4 class="fft-task-card__title">Estados vacíos y carga progresiva con skeletons</h4>
+                    <div class="fft-task-card__foot"><span class="fft-badge fft-badge--info">UX</span><span class="fft-avatar fft-avatar--sm">UX</span></div>
+                  </article>
+                </div>
+
+                <div class="fft-kanban__col">
+                  <div class="fft-kanban__head"><h3 class="fft-kanban__title">Validado</h3><span class="fft-badge fft-badge--success">2</span></div>
+                  <article class="fft-task-card">
+                    <span class="fft-task-card__id">PRJ-008</span>
+                    <h4 class="fft-task-card__title">Paleta Blue Titanium y contraste WCAG AA</h4>
+                    <div class="fft-task-card__foot"><span class="fft-badge fft-badge--success">Listo</span><span class="fft-avatar fft-avatar--sm">QA</span></div>
+                  </article>
+                  <article class="fft-task-card">
+                    <span class="fft-task-card__id">PRJ-009</span>
+                    <h4 class="fft-task-card__title">Cabecera administrativa y menú lateral</h4>
+                    <div class="fft-task-card__foot"><span class="fft-badge fft-badge--success">Listo</span><span class="fft-avatar fft-avatar--sm">FE</span></div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="fft-card">
+                <div class="fft-card__header"><h3 class="fft-card__title">Actividad reciente (ejemplo)</h3><span class="fft-badge">Registro local</span></div>
+                <ul class="fft-activity">
+                  <li class="fft-activity__item"><span class="fft-avatar fft-avatar--sm">FE</span><div><p class="fft-activity__text">Se publicaron los tokens oficiales <code>fft-tokens.css</code> y <code>fft-design-tokens.json</code>.</p><span class="fft-activity__time">Hoy · Design System 1.0</span></div></li>
+                  <li class="fft-activity__item"><span class="fft-avatar fft-avatar--sm">QA</span><div><p class="fft-activity__text">Validación de foco accesible, teclado y movimiento reducido completada.</p><span class="fft-activity__time">Hoy · Revisión interna</span></div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Estados operativos, alertas, progreso, vacío y skeleton -->
+      <section class="ds-section" id="estados">
+        <p class="ds-kicker">09 · Estados operativos</p>
+        <h2 class="ds-title">Alertas, progreso, estados vacíos y skeleton loaders</h2>
+        <div class="ds-grid-2">
+          <div class="ds-stack">
+            <div class="fft-alert fft-alert--info"><strong>Información</strong><p>Los estilos corporativos usan el prefijo <code>.fft-</code> para convivir sin conflictos.</p></div>
+            <div class="fft-alert fft-alert--success"><strong>Éxito</strong><p>Operación completada y validada conforme a las reglas de diseño.</p></div>
+            <div class="fft-alert fft-alert--warning"><strong>Advertencia</strong><p>La integración de backend y base de datos requiere acuerdo entre equipos.</p></div>
+            <div class="fft-alert fft-alert--error"><strong>Error</strong><p>No se pudo validar el campo obligatorio. Revisa los datos ingresados.</p></div>
+          </div>
+
+          <div class="ds-stack">
+            <div class="ds-demo-box">
+              <div class="ds-row" style="justify-content:space-between">
+                <p class="ds-demo-label">Barra de progreso interactiva</p>
+                <span class="fft-badge" data-demo-progress-value>60%</span>
+              </div>
+              <div class="fft-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de demostración">
+                <div class="fft-progress__bar" data-demo-progress-bar style="width:60%"></div>
+              </div>
+              <div class="ds-row">
+                <button class="fft-btn fft-btn--ghost fft-btn--sm" type="button" data-demo-progress="25">25%</button>
+                <button class="fft-btn fft-btn--ghost fft-btn--sm" type="button" data-demo-progress="60">60%</button>
+                <button class="fft-btn fft-btn--secondary fft-btn--sm" type="button" data-demo-progress="100">100%</button>
+              </div>
+            </div>
+
+            <div class="fft-empty">
+              <h4>Todavía no hay registros en esta vista</h4>
+              <p>Usa un estado vacío claro que explique el motivo y ofrezca una acción principal directa.</p>
+              <button class="fft-btn fft-btn--primary fft-btn--sm" type="button" data-demo-toast="info">Crear primer registro</button>
+            </div>
+
+            <div class="ds-demo-box" aria-label="Ejemplo de skeleton loader">
+              <p class="ds-demo-label">Skeleton loader</p>
+              <div class="ds-row">
+                <span class="fft-skeleton fft-skeleton--avatar"></span>
+                <div style="flex:1;display:grid;gap:.45rem">
+                  <span class="fft-skeleton fft-skeleton--title"></span>
+                  <span class="fft-skeleton fft-skeleton--text"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Animaciones -->
+      <section class="ds-section" id="animaciones">
+        <p class="ds-kicker">10 · Reglas de animación</p>
+        <h2 class="ds-title">Movimiento breve, funcional y respetuoso</h2>
+        <p class="ds-lead">Priorizar transiciones de <code>180 ms</code> a <code>320 ms</code> sobre <code>transform</code> y <code>opacity</code>. Toda animación se suprime automáticamente bajo <code>prefers-reduced-motion: reduce</code>.</p>
+        <div class="ds-demo-box">
+          <div class="ds-motion-track" data-motion-track data-moved="false"><div class="ds-motion-dot"></div></div>
+          <div class="ds-row">
+            <button class="fft-btn fft-btn--ghost fft-btn--sm" type="button" data-demo-motion>Probar curva estándar (320 ms)</button>
+            <span class="fft-hint">Curva: <code>cubic-bezier(.2, .68, .23, 1)</code></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. Accesibilidad y Responsive -->
+      <section class="ds-section" id="accesibilidad">
+        <p class="ds-kicker">11 · Accesibilidad</p>
+        <h2 class="ds-title">Estándares mínimos obligatorios</h2>
+        <div class="ds-grid-2">
+          <div class="fft-card">
+            <h3 class="fft-card__title">Contraste, teclado y semántica</h3>
+            <p class="fft-card__body">WCAG 2.1 AA mínimo (4.5:1 en texto normal, 3:1 en controles). Foco visible mediante <code>--fft-focus-ring</code>, restauración del foco al cerrar modales y etiquetas explícitas en formularios.</p>
+          </div>
+          <div class="fft-card" id="responsive">
+            <h3 class="fft-card__title">Breakpoints y diseño responsive</h3>
+            <p class="fft-card__body"><code>420px</code> (xs), <code>640px</code> (sm), <code>980px</code> (md), <code>1280px</code> (lg), <code>1440px</code> (xl). Cero desbordamiento horizontal entre 320 px y 1920 px, y área táctil mínima de 44×44 px.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. Ejemplos de código -->
+      <section class="ds-section" id="codigo">
+        <p class="ds-kicker">12 · Adopción en otros proyectos</p>
+        <h2 class="ds-title">Fragmentos listos para copiar</h2>
+        <div class="ds-grid-2">
+          <div class="ds-code-card">
+            <div class="ds-code-card__head">
+              <span>HTML / Vanilla JS</span>
+              <button class="fft-btn fft-btn--ghost fft-btn--sm" type="button" data-copy-snippet="code-html" data-snippet-label="Integración HTML">Copiar</button>
+            </div>
+            <pre id="code-html">&lt;link rel="stylesheet" href="design-system/fft-tokens.css"&gt;
+&lt;link rel="stylesheet" href="design-system/fft-components.css"&gt;
+
+&lt;button class="fft-btn fft-btn--primary"&gt;Guardar proyecto&lt;/button&gt;
+&lt;span class="fft-badge fft-badge--success"&gt;Operativo&lt;/span&gt;</pre>
+          </div>
+
+          <div class="ds-code-card">
+            <div class="ds-code-card__head">
+              <span>React / Vue / Angular</span>
+              <button class="fft-btn fft-btn--ghost fft-btn--sm" type="button" data-copy-snippet="code-react" data-snippet-label="Integración React/SPA">Copiar</button>
+            </div>
+            <pre id="code-react">import './design-system/fft-tokens.css';
+import './design-system/fft-components.css';
+import tokens from './design-system/fft-design-tokens.json';
+
+// Usa clases .fft-* y tokens semánticos --fft-* sin dependencias</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal interactivo de demostración -->
+  <dialog id="ds-sample-modal" class="fft-modal" aria-labelledby="ds-modal-title">
+    <div class="fft-modal__head">
+      <h3 id="ds-modal-title">Modal corporativo Blue Titanium</h3>
+      <button class="fft-icon-btn" type="button" data-fft-modal-close aria-label="Cerrar modal">×</button>
+    </div>
+    <div class="fft-modal__body">
+      <p style="margin:0">Este modal utiliza el elemento nativo <code>&lt;dialog&gt;</code>, cierra con <code>Escape</code> o al pulsar el fondo y devuelve automáticamente el foco al botón que lo abrió.</p>
+    </div>
+    <div class="fft-modal__foot">
+      <button class="fft-btn fft-btn--ghost" type="button" data-fft-modal-close>Cancelar</button>
+      <button class="fft-btn fft-btn--primary" type="button" data-fft-modal-close data-demo-toast="success">Confirmar</button>
+    </div>
+  </dialog>
+</body>
+</html>

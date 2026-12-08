@@ -31,6 +31,22 @@ export function sortTeam(members) {
   return [...members].sort((a, b) => a.order - b.order);
 }
 
+export function teamTerms(value) {
+  const terms = Array.isArray(value) ? value : typeof value === 'string' ? value.split(',') : [];
+  return [...new Set(terms.filter(term => typeof term === 'string').map(term => term.trim()).filter(Boolean))]
+    .slice(0, 8).map(term => term.slice(0, 42));
+}
+
+export function teamPhoto(value) {
+  return value instanceof Blob && value.size > 0 && value.size <= 8 * 1024 ** 2 &&
+    ['image/png', 'image/jpeg', 'image/webp'].includes(value.type) ? value : null;
+}
+
+export function readTeamSetting(value) {
+  if (Array.isArray(value)) return { members: sortTeam(value), photo: null };
+  return { members: sortTeam(Array.isArray(value?.members) ? value.members : initialTeam), photo: teamPhoto(value?.photo) };
+}
+
 export function validateTeamMember(member) {
   const name = member.name.trim();
   const role = member.role.trim();
@@ -49,5 +65,15 @@ export function validateTeamMember(member) {
     if (!url) throw new Error(label + ' requiere un enlace HTTPS válido.');
     links[id] = url;
   }
-  return { ...member, name, role, bio, links };
+  const { specialties, technologies, professionalNote, secondaryPhoto, ...core } = member;
+  const profile = { ...core, name, role, bio, links, photo: teamPhoto(member.photo) };
+  const specialtiesList = teamTerms(specialties);
+  const technologyList = teamTerms(technologies);
+  const note = typeof professionalNote === 'string' ? professionalNote.trim().slice(0, 110) : '';
+  const alternate = teamPhoto(secondaryPhoto);
+  if (specialtiesList.length) profile.specialties = specialtiesList;
+  if (technologyList.length) profile.technologies = technologyList;
+  if (note) profile.professionalNote = note;
+  if (alternate) profile.secondaryPhoto = alternate;
+  return profile;
 }

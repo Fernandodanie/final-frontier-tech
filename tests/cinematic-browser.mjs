@@ -147,8 +147,9 @@ try {
     if (width === 390) {
       await pointer('[data-exploded-select="red"]', true);
       assert.equal(await read('document.querySelector("[data-exploded-title]").textContent'), 'Conectividad');
-      await pointer('#proyecto-interfaz summary', true);
-      assert.equal(await read('document.querySelector("#proyecto-interfaz details").open'), true);
+      await pointer('#proyecto-interfaz .portfolio-card__link', true);
+      await until('location.pathname === "/caso.html" && document.querySelector("#introduccion h1")?.textContent === "De boceto a interfaz"');
+      assert.equal(await read('document.querySelector(".case-navigation details").open'), false);
       report.checks.push('Selector modular y detalle del portafolio mediante toque simulado');
     }
   }
@@ -156,14 +157,14 @@ try {
   await setViewport(1440, 900);
   await navigate(origin + '/#portafolio');
   await read('document.querySelector("#proyecto-banner-studio").scrollIntoView({ behavior: "instant" })');
-  await until('document.querySelector("#proyecto-banner-studio").hasAttribute("data-project-entered")');
-  await enter('#proyecto-banner-studio summary');
-  assert.ok(await read('document.querySelector("#proyecto-banner-studio details").open'));
   const catalog = await read(`import('/js/portfolio.js').then(({ readPortfolioCatalog }) => readPortfolioCatalog(document.querySelector('#portafolio')))`);
   assert.equal(catalog.length, 6);
   assert.equal(catalog.filter(project => project.status === 'demo').length, 4);
-  assert.ok(catalog.every(project => project.image.width === 800 && project.details && project.technologies.length && project.action.href));
-  report.checks.push('Catálogo serializable, activación visual al entrar y detalles con teclado');
+  assert.ok(catalog.every(project => project.image.width === 800 && project.solution && project.technologies.length && project.demonstration.href));
+  await enter('#proyecto-banner-studio .portfolio-card__link');
+  await until('location.pathname === "/caso.html" && document.querySelector("#introduccion h1")?.textContent === "Banner Studio"');
+  assert.ok(await read('document.querySelector(".case-navigation details").open'));
+  report.checks.push('Catálogo serializable y navegación a un caso con teclado');
 
   for (const route of ['/', '/admin.html', '/brand.html', '/experience.html', '/labs.html', '/preview.html']) {
     await navigate(origin + route);
@@ -197,9 +198,8 @@ try {
   await navigate(origin + '/?fallback=1#infraestructura-modular');
   assert.equal(await read('document.querySelectorAll("[data-exploded-spec]").length'), 5);
   assert.equal(await read('getComputedStyle(document.querySelector(".exploded__specs")).display'), 'grid');
-  await pointer('#proyecto-banner-studio summary', false);
-  assert.ok(await read('document.querySelector("#proyecto-banner-studio details").open'));
-  report.checks.push('Texto de las cinco capas y control nativo de detalles con JavaScript deshabilitado');
+  assert.equal(await read('document.querySelectorAll(".portfolio-card .portfolio-card__link[href^=\x27/caso.html\x27]").length'), 6);
+  report.checks.push('Texto de las cinco capas y enlaces del portafolio con JavaScript deshabilitado');
 
   assert.deepEqual(errors, []);
   assert.deepEqual(failed, []);

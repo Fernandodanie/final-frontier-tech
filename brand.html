@@ -63,10 +63,18 @@
           <label>Nombre completo<input name="name" required maxlength="100" autocomplete="off"></label>
           <label>Cargo o especialidad<input name="role" maxlength="90"></label>
           <label>Descripción profesional<textarea name="bio" maxlength="360" rows="4"></textarea></label>
+          <label>Especialidades, separadas por comas<input name="specialties" maxlength="344"></label>
+          <label>Tecnologías confirmadas, separadas por comas<input name="technologies" maxlength="344"></label>
+          <label>Dato profesional opcional<input name="professionalNote" maxlength="110"></label>
           <div class="team-photo-edit">
             <label>Fotografía (PNG, JPEG o WebP de hasta 8 MB)<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
             <img id="team-preview" alt="Vista previa de la fotografía" hidden>
             <button type="button" id="team-remove-photo" disabled>Quitar fotografía</button>
+          </div>
+          <div class="team-photo-edit">
+            <label>Fotografía alternativa opcional<input type="file" name="secondaryPhoto" accept="image/png,image/jpeg,image/webp"></label>
+            <img id="team-secondary-preview" alt="Vista previa de la fotografía alternativa" hidden>
+            <button type="button" id="team-remove-secondary" disabled>Quitar fotografía alternativa</button>
           </div>
           <fieldset class="team-link-fields">
             <legend>Enlaces profesionales</legend>
@@ -78,6 +86,19 @@
           <label class="team-check"><input name="visible" type="checkbox"> Mostrar en la landing</label>
           <label class="team-check"><input name="provisional" type="checkbox"> Identificar como ficha provisional</label>
           <button type="submit">Guardar ficha</button>
+        </fieldset>
+      </form>
+      <form id="team-presentation-form">
+        <fieldset disabled>
+          <legend>Fotografía institucional</legend>
+          <p>Si cargas una fotografía real del equipo trabajando, sustituye la composición institucional de «Quiénes somos».</p>
+          <div class="team-photo-edit">
+            <label>Fotografía del equipo<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
+            <img id="team-presentation-preview" alt="Vista previa de la fotografía del equipo" hidden>
+            <button type="button" id="team-remove-presentation" disabled>Quitar fotografía del equipo</button>
+          </div>
+          <button type="submit">Guardar fotografía del equipo</button>
+          <p id="team-presentation-message" role="status"></p>
         </fieldset>
       </form>
     </section>
