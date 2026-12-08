@@ -21,12 +21,14 @@ function legibleColor(rgb, minimumLuminance) {
   return 'rgb(' + color.join(' ') + ')';
 }
 
-export function readBrand() {
+const defaultStorage = () => (typeof localStorage !== 'undefined' ? localStorage : null);
+
+export function readBrand(storage = defaultStorage()) {
   try {
-    const previous = JSON.parse(localStorage.getItem(BRAND_KEY) || 'null');
+    const previous = JSON.parse(storage?.getItem(BRAND_KEY) || 'null');
     const current = migrateLegacyBrand(previous);
-    if (current !== previous) {
-      try { localStorage.setItem(BRAND_KEY, JSON.stringify(current)); } catch { /* The visual preset still applies in memory. */ }
+    if (current !== previous && storage) {
+      try { storage.setItem(BRAND_KEY, JSON.stringify(current)); } catch { /* The visual preset still applies in memory. */ }
     }
     return current && typeof current === 'object' && !Array.isArray(current) ? { ...defaults, ...current } : { ...defaults };
   } catch {
@@ -34,8 +36,8 @@ export function readBrand() {
   }
 }
 
-export function saveBrand(brand) {
-  localStorage.setItem(BRAND_KEY, JSON.stringify({ ...brand, identityVersion: IDENTITY_VERSION }));
+export function saveBrand(brand, storage = defaultStorage()) {
+  storage?.setItem(BRAND_KEY, JSON.stringify({ ...brand, identityVersion: IDENTITY_VERSION }));
 }
 
 export function applyBrand() {

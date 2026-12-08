@@ -1,6 +1,6 @@
 import { bannerAction } from "./banner-actions.js";
 import { MOBILE_PHOTO_QUERY, paintPhotoFrame, readPhotoFraming, resolveCompatiblePhotoMotion } from "./photo-framing.js";
-import { renderGraphicLayers, TABLET_MEDIA_QUERY } from "./banner-layers.js";
+import { cleanupHostLayerSession, relayoutHostLayers, renderGraphicLayers, TABLET_MEDIA_QUERY } from "./banner-layers.js";
 import { normalizeScene, resolveQuality } from "./scene-config.js";
 import { animateSceneChange } from "./scene-motion.js";
 import { ScenePresentation } from "./scene-presentation.js";
@@ -11,35 +11,29 @@ export class Carousel {
   constructor(
     root,
     banners,
-    {
+    options = {}
+  ) {
+    const {
       autoplay = true,
       intervalMs = 10000,
       fadeDurationMs = 1080,
       backdrops,
       preview = false,
-      interactiveLayers = false,
-      cleanView = false,
-      showGrid = false,
-      showGuides = false,
-      snapEnabled = true,
-      selectedLayerId = null,
-      onSelectLayer = null,
-      onUpdateLayer = null,
-      onTime = null,
       motionQuality = null,
-    } = {}
-  ) {
+      editor = null,
+    } = options;
+    const editorConfig = editor ?? options;
     this.root = root;
     this.preview = preview;
-    this.interactiveLayers = Boolean(interactiveLayers);
-    this.cleanView = Boolean(cleanView);
-    this.showGrid = Boolean(showGrid);
-    this.showGuides = Boolean(showGuides);
-    this.snapEnabled = snapEnabled !== false;
-    this.selectedLayerId = selectedLayerId;
-    this.onSelectLayer = onSelectLayer;
-    this.onUpdateLayer = onUpdateLayer;
-    this.onTime = onTime;
+    this.interactiveLayers = Boolean(editorConfig.interactiveLayers);
+    this.cleanView = Boolean(editorConfig.cleanView);
+    this.showGrid = Boolean(editorConfig.showGrid);
+    this.showGuides = Boolean(editorConfig.showGuides);
+    this.snapEnabled = editorConfig.snapEnabled !== false;
+    this.selectedLayerId = editorConfig.selectedLayerId ?? null;
+    this.onSelectLayer = editorConfig.onSelectLayer ?? null;
+    this.onUpdateLayer = editorConfig.onUpdateLayer ?? null;
+    this.onTime = editorConfig.onTime ?? null;
     this.motionQuality = motionQuality;
     this.banners = banners.filter((banner) => banner.active).sort((a, b) => a.order - b.order);
     this.defaultDuration = Number.isFinite(intervalMs) && intervalMs > 0 ? intervalMs : 10000;
@@ -421,7 +415,7 @@ export class Carousel {
     this.stage.toggleAttribute("data-auto-cover", entry.backdrop.hasAttribute("data-auto-cover"));
     if (entry.media?.aspect) this.stage.style.setProperty("--frame-ratio", String(entry.media.aspect));
     else this.stage.style.removeProperty("--frame-ratio");
-    entry.slide?._layerRelayout?.();
+    relayoutHostLayers(entry.slide);
   }
 
   prepareImage(entry, priority) {
@@ -759,8 +753,7 @@ export class Carousel {
     previous.slide.inert = true;
     previous.presentation?.setPlaying(false);
     if (!this.preview) previous.presentation?.retireAtmosphere();
-    previous.slide._layerResizeObserver?.disconnect();
-    previous.slide._layerEventController?.abort();
+    cleanupHostLayerSession(previous.slide);
     previous.feedback.textContent = "";
     previous.backdrop.classList.replace("is-current", "is-leaving");
     this.index = index;
@@ -797,9 +790,8 @@ export class Carousel {
       previous.presentation?.destroy();
       previous.presentation = null;
       previous.slide.querySelector(".banner-graphic-layers")?.remove();
-      previous.slide._layerRelayout = null;
       if (this.listeners.signal.aborted) return;
-      current.slide._layerRelayout?.();
+      relayoutHostLayers(current.slide);
       this.releaseUnusedImages();
       this.transitioning = false;
 
@@ -984,8 +976,7 @@ export class Carousel {
     for (const entry of this.entries) {
       entry.presentation?.destroy();
       this.disposeImage(entry);
-      entry.slide?._layerResizeObserver?.disconnect();
-      entry.slide?._layerEventController?.abort();
+      cleanupHostLayerSession(entry.slide);
     }
     this.stage.removeAttribute("data-photo");
     this.root.removeAttribute("data-scrubbing");

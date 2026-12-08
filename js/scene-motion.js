@@ -20,67 +20,95 @@ function mask(direction, closed) {
   return 'inset(' + sides[direction].map(value => value + '%').join(' ') + ')';
 }
 
+const PHASE_EFFECTS = {
+  slide(pose, { x, y, sign, delta, amount }) {
+    pose.x += sign * x * delta * 62;
+    pose.y += sign * y * delta * 62;
+    pose.alpha *= 1 - amount;
+  },
+  stagger(pose, ctx) {
+    PHASE_EFFECTS.slide(pose, ctx);
+  },
+  scale(pose, { delta, amount }) {
+    pose.scale *= 1 - delta * .23;
+    pose.alpha *= 1 - amount;
+  },
+  rotate(pose, { sign, delta, amount }) {
+    pose.angle += sign * delta * 21;
+    pose.alpha *= 1 - amount;
+  },
+  mask(pose, { phase, amount }) {
+    pose.clip = mask(phase.direction, amount * 100);
+    pose.alpha *= 1 - amount * .35;
+  },
+  blur(pose, { delta, amount }) {
+    pose.blur = delta * 9;
+    pose.alpha *= 1 - amount;
+  },
+  fade(pose, { amount, intensity }) {
+    pose.alpha *= (1 - amount) ** (.55 + intensity * 1.45);
+  },
+};
+
+const AMBIENT_EFFECTS = {
+  float(pose, { rise, power }) {
+    pose.y -= rise * power * 14;
+  },
+  breathe(pose, { rise, power }) {
+    pose.alpha *= 1 - rise * power * .25;
+    pose.scale *= 1 + rise * power * .065;
+  },
+  zoom(pose, { rise, power }) {
+    pose.scale *= 1 + rise * power * .11;
+  },
+  horizontal(pose, { wave, power }) {
+    pose.x += wave * power * 26;
+  },
+  vertical(pose, { wave, power }) {
+    pose.y += wave * power * 24;
+  },
+  rotate(pose, { wave, power }) {
+    pose.angle += wave * power * 7;
+  },
+  oscillate(pose, { wave, rise, power }) {
+    pose.x += wave * power * 18;
+    pose.y += rise * power * 12;
+    pose.angle += wave * power * 4;
+  },
+  parallax(pose, { x, y, rise, power }) {
+    pose.x += x * rise * power * 26;
+    pose.y += y * rise * power * 26;
+  },
+};
+
+export function registerPhaseEffect(name, handler) {
+  if (typeof name === 'string' && name && typeof handler === 'function') PHASE_EFFECTS[name] = handler;
+}
+
+export function registerAmbientEffect(name, handler) {
+  if (typeof name === 'string' && name && typeof handler === 'function') AMBIENT_EFFECTS[name] = handler;
+}
+
 function phasePose(pose, phase, amount, leaving = false) {
+  const handler = PHASE_EFFECTS[phase.effect];
+  if (!handler) return;
   const intensity = phase.intensity / 100;
   const delta = amount * intensity;
   const [x, y] = VECTORS[phase.direction];
   const sign = leaving ? 1 : -1;
-  switch (phase.effect) {
-    case 'stagger':
-    case 'slide':
-      pose.x += sign * x * delta * 62;
-      pose.y += sign * y * delta * 62;
-      pose.alpha *= 1 - amount;
-      break;
-    case 'scale':
-      pose.scale *= 1 - delta * .23;
-      pose.alpha *= 1 - amount;
-      break;
-    case 'rotate':
-      pose.angle += sign * delta * 21;
-      pose.alpha *= 1 - amount;
-      break;
-    case 'mask':
-      pose.clip = mask(phase.direction, amount * 100);
-      pose.alpha *= 1 - amount * .35;
-      break;
-    case 'blur':
-      pose.blur = delta * 9;
-      pose.alpha *= 1 - amount;
-      break;
-    case 'fade':
-      pose.alpha *= (1 - amount) ** (.55 + intensity * 1.45);
-      break;
-  }
+  handler(pose, { phase, amount, intensity, delta, x, y, sign });
 }
 
 function ambientPose(pose, phase, time) {
+  const handler = AMBIENT_EFFECTS[phase.effect];
+  if (!handler) return;
   const t = time / phase.duration;
   const cycle = ease(t % 1, phase.easing) * Math.PI * 2;
   const wave = Math.sin(cycle);
   const rise = (1 - Math.cos(cycle)) / 2;
   const power = phase.intensity / 100;
   const [x, y] = VECTORS[phase.direction];
-  switch (phase.effect) {
-    case 'float': pose.y -= rise * power * 14; break;
-    case 'breathe':
-      pose.alpha *= 1 - rise * power * .25;
-      pose.scale *= 1 + rise * power * .065;
-      break;
-    case 'zoom': pose.scale *= 1 + rise * power * .11; break;
-    case 'horizontal': pose.x += wave * power * 26; break;
-    case 'vertical': pose.y += wave * power * 24; break;
-    case 'rotate': pose.angle += wave * power * 7; break;
-    case 'oscillate':
-      pose.x += wave * power * 18;
-      pose.y += rise * power * 12;
-      pose.angle += wave * power * 4;
-      break;
-    case 'parallax':
-      pose.x += x * rise * power * 26;
-      pose.y += y * rise * power * 26;
-      break;
-  }
+  handler(pose, { phase, time, cycle, wave, rise, power, x, y });
 }
 
 export function sampleTrack(track, timing, elapsed, options = {}) {
@@ -200,48 +228,58 @@ const directionTransform = (direction, distance, z = 1) => {
 
 const finalFrame = { opacity: 1, transform: 'none' };
 
+const TRANSITION_PRESETS = {
+  dissolve: ({ outgoing }) => (outgoing
+    ? [finalFrame, { ...finalFrame, opacity: .7, offset: .28 }, { ...finalFrame, opacity: 0 }]
+    : [{ ...finalFrame, opacity: 0 }, { ...finalFrame, opacity: .56, offset: .37 }, finalFrame]),
+  fade: ({ edge, displaced, backdrop, power }) => {
+    edge.transform = displaced(backdrop ? 10 : 22, 1 + power * .018);
+  },
+  zoom: ({ edge, displaced, outgoing, power }) => {
+    edge.transform = displaced(0, outgoing ? 1 + power * .15 : 1 + power * .12);
+  },
+  reveal: ({ rest, edge, config }) => {
+    rest.clipPath = OPEN;
+    edge.clipPath = mask(config.direction, 100);
+    edge.opacity = 1;
+  },
+  focus: ({ rest, edge, displaced, backdrop, power }) => {
+    if (!backdrop) {
+      rest.filter = 'none';
+      edge.filter = 'blur(' + power * 11 + 'px)';
+    }
+    edge.transform = displaced(0, 1 + power * .045);
+  },
+  depth: ({ edge, displaced, backdrop, power }) => {
+    edge.transform = displaced(backdrop ? 58 : 140, 1 + power * (backdrop ? .08 : .025));
+  },
+  light: ({ edge, displaced, backdrop, power }) => {
+    edge.transform = displaced(backdrop ? 8 : 23, 1 + power * .02);
+  },
+  slide: ({ edge, displaced, backdrop, power }) => {
+    edge.transform = displaced(backdrop ? 45 : 138, backdrop ? 1 + power * .045 : 1);
+  },
+  curtain: ({ rest, edge, config }) => {
+    rest.clipPath = OPEN;
+    edge.clipPath = ['left', 'right'].includes(config.direction) ? 'inset(0% 50% 0% 50%)' : 'inset(50% 0% 50% 0%)';
+    edge.opacity = 1;
+  },
+};
+
+export function registerTransitionPreset(name, builder) {
+  if (typeof name === 'string' && name && typeof builder === 'function') TRANSITION_PRESETS[name] = builder;
+}
+
 export function transitionFrames(preset, config, outgoing, backdrop = false) {
   const power = config.intensity / 100;
   const sign = outgoing ? -1 : 1;
   const displaced = (travel, scale) => directionTransform(config.direction, sign * travel * power, scale);
   const rest = { ...finalFrame };
   const edge = { ...rest, opacity: 0 };
-  switch (preset) {
-    case 'dissolve':
-      return outgoing ? [finalFrame, { ...finalFrame, opacity: .7, offset: .28 }, edge] :
-        [edge, { ...finalFrame, opacity: .56, offset: .37 }, finalFrame];
-    case 'fade':
-      edge.transform = displaced(backdrop ? 10 : 22, 1 + power * .018);
-      break;
-    case 'zoom':
-      edge.transform = displaced(0, outgoing ? 1 + power * .15 : 1 + power * .12);
-      break;
-    case 'reveal':
-      rest.clipPath = OPEN;
-      edge.clipPath = mask(config.direction, 100);
-      edge.opacity = 1;
-      break;
-    case 'focus':
-      if (!backdrop) {
-        rest.filter = 'none';
-        edge.filter = 'blur(' + power * 11 + 'px)';
-      }
-      edge.transform = displaced(0, 1 + power * .045);
-      break;
-    case 'depth':
-      edge.transform = displaced(backdrop ? 58 : 140, 1 + power * (backdrop ? .08 : .025));
-      break;
-    case 'light':
-      edge.transform = displaced(backdrop ? 8 : 23, 1 + power * .02);
-      break;
-    case 'slide':
-      edge.transform = displaced(backdrop ? 45 : 138, backdrop ? 1 + power * .045 : 1);
-      break;
-    case 'curtain':
-      rest.clipPath = OPEN;
-      edge.clipPath = ['left', 'right'].includes(config.direction) ? 'inset(0% 50% 0% 50%)' : 'inset(50% 0% 50% 0%)';
-      edge.opacity = 1;
-      break;
+  const builder = TRANSITION_PRESETS[preset];
+  if (builder) {
+    const customFrames = builder({ config, outgoing, backdrop, power, sign, displaced, rest, edge });
+    if (Array.isArray(customFrames)) return customFrames;
   }
   return outgoing ? [rest, edge] : [edge, rest];
 }

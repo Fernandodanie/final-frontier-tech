@@ -1,3 +1,4 @@
+import { createElement as el } from './dom-utils.js';
 import { BRAND_KEY, readBrand } from './brand.js';
 import { findCommercialService } from './commercial-services.js';
 import {
@@ -14,13 +15,6 @@ import { landingMotionQuality } from './motion-quality.js';
 import { findPortfolioProject } from './portfolio-data.js';
 
 let animePromise;
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 export function initSmartConsultation(scrollToElement) {
   const form = document.querySelector('#contact-form');
