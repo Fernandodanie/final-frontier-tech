@@ -10,6 +10,7 @@ import {
   buildConsultationSummary,
   createDemoReferenceCode,
   findConsultationNeed,
+  findMissingConsultationField,
 } from './consultation-data.js';
 import { contactEmail } from './contact-channels.js';
 import { landingMotionQuality } from './motion-quality.js';
@@ -241,17 +242,20 @@ export function initSmartConsultation(scrollToElement) {
 
   function prepareSummary({ requireDetails = true } = {}) {
     const data = collectData();
-    if (requireDetails && (!data.nombre || !data.mensaje)) {
-      goToStep(2, { animate: false });
-      const field = form.elements[data.nombre ? 'mensaje' : 'nombre'];
-      field.setCustomValidity('Completa este campo para preparar tu consulta.');
-      field.reportValidity();
-      return false;
-    }
-    if (requireDetails && data.correo && !form.elements.correo.checkValidity()) {
-      goToStep(2, { animate: false });
-      form.elements.correo.reportValidity();
-      return false;
+    if (requireDetails) {
+      const missing = findMissingConsultationField(data);
+      if (missing) {
+        goToStep(2, { animate: false });
+        const field = form.elements[missing];
+        field.setCustomValidity('Completa este campo para preparar tu consulta.');
+        field.reportValidity();
+        return false;
+      }
+      if (!form.elements.correo.checkValidity()) {
+        goToStep(2, { animate: false });
+        form.elements.correo.reportValidity();
+        return false;
+      }
     }
     text.textContent = buildConsultationSummary(data);
     result.hidden = false;

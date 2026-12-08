@@ -103,7 +103,7 @@ export function createMediaLibraryView({
         ${
           !item.isBuiltin
             ? `
-          <button type="button" class="card-action-btn card-action-btn--delete btn-del-media" title="Eliminar de la biblioteca">
+          <button type="button" class="card-action-btn card-action-btn--delete btn-del-media" aria-label="Eliminar ${escapeHtml(item.name)} de la biblioteca" title="Eliminar de la biblioteca">
             ${ICONS.trash}
           </button>
         `

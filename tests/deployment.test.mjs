@@ -68,6 +68,8 @@ test('Public server mode serves /healthz and public routes while blocking admin/
       '/pages/index.html',
       '/js/image-converter.js',
       '/js/image-comparison.js',
+      '/js/preview.js',
+      '/css/preview.css',
       '/js/svg-publication.js',
       '/js/admin/admin-state.js',
       '/js/media/vtracer-runner.js',
@@ -176,7 +178,7 @@ test('Docker deployment artifacts enforce FFT isolation, pinned LTS Node and con
   assert.ok(envExample.includes('APP_MODE=public'));
 
   const dockerignore = read('.dockerignore');
-  for (const excluded of ['archive', 'js/image-converter.js', 'js/image-comparison.js', 'js/svg-publication.js', 'vendor/vtracer']) {
+  for (const excluded of ['archive', 'js/image-converter.js', 'js/image-comparison.js', 'js/preview.js', 'css/preview.css', 'js/svg-publication.js', 'vendor/vtracer']) {
     assert.ok(dockerignore.includes(excluded), excluded);
   }
   assert.ok(existsSync(new URL('../archive/INDEX.md', import.meta.url)));

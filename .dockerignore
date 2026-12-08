@@ -50,6 +50,7 @@ css/admin.css
 css/brand-panel.css
 css/scene-studio.css
 css/design-system-showcase.css
+css/preview.css
 js/admin.js
 js/brand-panel.js
 js/team-panel.js
@@ -59,6 +60,7 @@ js/framing-editor.js
 js/design-system-showcase.js
 js/image-comparison.js
 js/image-converter.js
+js/preview.js
 js/svg-publication.js
 js/admin
 js/media/prep-cropper.js

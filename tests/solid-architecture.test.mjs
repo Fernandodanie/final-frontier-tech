@@ -92,6 +92,29 @@ test("idb-client rejects cleanly without indexedDB factory (S1 DIP)", async () =
   await assert.rejects(() => openDB(null), /IndexedDB no está disponible/);
 });
 
+test("media-store getMediaList closes db and rejects cleanly when transaction aborts", async () => {
+  let closed = false;
+  const mockDb = {
+    transaction() {
+      const tx = {
+        objectStore() {
+          return { getAll: () => ({}) };
+        },
+        oncomplete: null,
+        onabort: null,
+        onerror: null,
+      };
+      queueMicrotask(() => tx.onabort?.());
+      return tx;
+    },
+    close() {
+      closed = true;
+    },
+  };
+  await assert.rejects(() => mediaStore.getMediaList({ dbFactory: async () => mockDb }), /biblioteca multimedia/);
+  assert.equal(closed, true);
+});
+
 test("scene-motion supports registering new effects and transitions openly (S4 OCP)", () => {
   registerAmbientEffect("pulse-test", (pose, { power }) => {
     pose.scale += power * 0.25;

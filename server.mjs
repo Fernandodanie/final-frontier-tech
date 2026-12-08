@@ -12,10 +12,10 @@ const DEV_PAGES = new Set([...PUBLIC_PAGES, ...INTERNAL_PAGES]);
 const DIRECTORIES = new Set(['css', 'js', 'assets', 'vendor']);
 const DESIGN_SYSTEM_ASSETS = new Set(['fft-tokens.css', 'fft-components.css', 'fft-components.js', 'fft-design-tokens.json']);
 const INTERNAL_ONLY_PREFIXES = new Set([
-  'css/admin.css', 'css/brand-panel.css', 'css/scene-studio.css', 'css/design-system-showcase.css',
+  'css/admin.css', 'css/brand-panel.css', 'css/scene-studio.css', 'css/design-system-showcase.css', 'css/preview.css',
   'js/admin.js', 'js/brand-panel.js', 'js/team-panel.js', 'js/scene-studio.js', 'js/action-editor.js',
   'js/framing-editor.js', 'js/design-system-showcase.js', 'js/image-comparison.js',
-  'js/image-converter.js', 'js/svg-publication.js',
+  'js/image-converter.js', 'js/preview.js', 'js/svg-publication.js',
   'js/media/prep-cropper.js', 'js/media/vtracer-runner.js',
 ]);
 const RANGE_TYPES = new Set(['video/webm', 'video/mp4']);

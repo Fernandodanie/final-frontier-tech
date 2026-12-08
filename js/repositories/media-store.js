@@ -23,16 +23,15 @@ export const builtinMediaList = [
 ];
 
 export async function getMediaList({ dbFactory = openDB } = {}) {
-  const db = await dbFactory();
-  const storedItems = await new Promise((resolve) => {
-    const tx = db.transaction(STORE_MEDIA, "readonly");
-    const store = tx.objectStore(STORE_MEDIA);
-    const request = store.getAll();
-
-    request.onsuccess = () => resolve(request.result || []);
-    request.onerror = () => resolve([]);
-    tx.oncomplete = () => db.close();
-  });
+  const storedItems = await withTransaction(
+    STORE_MEDIA,
+    "readonly",
+    (tx, { setResult }) => {
+      const request = tx.objectStore(STORE_MEDIA).getAll();
+      request.onsuccess = () => setResult(request.result || []);
+    },
+    { dbFactory, fallbackError: "No se pudo recuperar la biblioteca multimedia." }
+  );
 
   const dynamicItems = storedItems.map((item) => {
     const copy = { ...item };

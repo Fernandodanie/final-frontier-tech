@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { mkdir, mkdtemp, realpath, rmdir, symlink, unlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -61,4 +62,16 @@ test('Una capa gráfica admite imágenes locales y blobs del mismo origen', () =
     assert.equal(normalizeGraphicSource(url, base), '');
     assert.equal(normalizeGraphicLayer({ src: url }).src, '');
   }
+});
+
+test('Ninguna página HTML contiene scripts inline bloqueados por la CSP estricta', () => {
+  const pagesDir = new URL('../pages/', import.meta.url);
+  for (const file of readdirSync(pagesDir).filter(name => name.endsWith('.html'))) {
+    const html = readFileSync(new URL(file, pagesDir), 'utf8');
+    assert.equal(/<script\b(?![^>]*\bsrc=)/i.test(html), false, `${file} contiene un <script> inline incompatible con la CSP`);
+  }
+  const previewHtml = readFileSync(new URL('preview.html', pagesDir), 'utf8');
+  assert.ok(previewHtml.includes('src="js/preview.js"'));
+  assert.ok(previewHtml.includes('href="css/preview.css"'));
+  assert.equal(/<style\b/i.test(previewHtml), false);
 });

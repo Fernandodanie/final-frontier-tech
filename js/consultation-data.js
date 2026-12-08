@@ -112,6 +112,13 @@ export function buildConsultationSummary({
   return lines.join('\n');
 }
 
+export function findMissingConsultationField({ nombre = '', correo = '', mensaje = '' } = {}) {
+  for (const [name, value] of [['nombre', nombre], ['correo', correo], ['mensaje', mensaje]]) {
+    if (!String(value ?? '').trim()) return name;
+  }
+  return null;
+}
+
 export function createDemoReferenceCode(seed = Date.now()) {
   const numeric = Math.abs(Math.trunc(Number(seed) || 0)) % 9000 + 1000;
   return `FFT-DEMO-${numeric}`;

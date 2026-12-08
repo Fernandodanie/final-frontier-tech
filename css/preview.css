@@ -1,0 +1,23 @@
+html,
+body {
+  margin: 0;
+  background: var(--ink);
+}
+
+.preview-controls,
+.hero__arrows {
+  pointer-events: none;
+}
+
+.banner-preview .hero__controls {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.banner-preview .hero__arrows {
+  position: static;
+  gap: 0.35rem;
+}
+
+html[data-static-editor] .masthead__access {
+  pointer-events: none;
+}

@@ -8,6 +8,7 @@ import {
   PROJECT_STAGES,
   buildConsultationSummary,
   createDemoReferenceCode,
+  findMissingConsultationField,
 } from '../js/consultation-data.js';
 import { LABS } from '../js/lab-catalog.js';
 import {
@@ -87,6 +88,11 @@ test('Smart Consultation defines required options and formats honest summaries w
   assert.match(summary, /Canal de contacto preferido: WhatsApp/);
   assert.match(summary, /Referencia: caso de estudio «Universo FFT»/);
   assert.match(createDemoReferenceCode(1700000000000), /^FFT-DEMO-\d{4}$/);
+
+  assert.equal(findMissingConsultationField({ nombre: '', correo: 'a@b.com', mensaje: 'Hola' }), 'nombre');
+  assert.equal(findMissingConsultationField({ nombre: 'Ana', correo: '   ', mensaje: 'Hola' }), 'correo');
+  assert.equal(findMissingConsultationField({ nombre: 'Ana', correo: 'a@b.com', mensaje: '' }), 'mensaje');
+  assert.equal(findMissingConsultationField({ nombre: 'Ana', correo: 'a@b.com', mensaje: 'Hola' }), null);
 });
 
 test('Case study navigation wraps cleanly, preserves category filters and builds contextual commercial links', () => {

@@ -414,10 +414,10 @@ export function createLayersEditorPanel({
           <span class="ve-layer-row__meta">${isLayerPositioned ? `X ${Math.round(resolved.x)}% · Y ${Math.round(resolved.y)}%` : "Composición automática"}${!sLayer.visible ? " · Oculto" : ""}</span>
         </div>
         <div class="ve-layer-row__actions">
-          <button type="button" class="ve-layer-row__btn btn-row-vis" title="${sLayer.visible ? "Ocultar capa" : "Mostrar capa"}">
-            ${sLayer.visible ? "👁" : "🚫"}
+          <button type="button" class="ve-layer-row__btn btn-row-vis" aria-label="${sLayer.visible ? "Ocultar" : "Mostrar"} ${escapeHtml(meta.name)}" title="${sLayer.visible ? "Ocultar capa" : "Mostrar capa"}">
+            <span aria-hidden="true">${sLayer.visible ? "👁" : "🚫"}</span>
           </button>
-          <button type="button" class="ve-layer-row__btn btn-row-reset" title="Restaurar posición original">↺</button>
+          <button type="button" class="ve-layer-row__btn btn-row-reset" aria-label="Restaurar posición original de ${escapeHtml(meta.name)}" title="Restaurar posición original"><span aria-hidden="true">↺</span></button>
         </div>
       `;
 
@@ -473,11 +473,11 @@ export function createLayersEditorPanel({
         <span class="ve-layer-row__meta">Capa #${layer.zIndex} · ${Math.round(layer.widthPct)}%${!layer.visible ? " · Oculto" : ""}</span>
       </div>
       <div class="ve-layer-row__actions">
-        <button type="button" class="ve-layer-row__btn btn-row-vis" title="${layer.visible ? "Ocultar capa" : "Mostrar capa"}">
-          ${layer.visible ? "👁" : "🚫"}
+        <button type="button" class="ve-layer-row__btn btn-row-vis" aria-label="${layer.visible ? "Ocultar" : "Mostrar"} ${escapeHtml(layer.name)}" title="${layer.visible ? "Ocultar capa" : "Mostrar capa"}">
+          <span aria-hidden="true">${layer.visible ? "👁" : "🚫"}</span>
         </button>
-        <button type="button" class="ve-layer-row__btn btn-row-dup" title="Duplicar capa">⧉</button>
-        <button type="button" class="ve-layer-row__btn ve-layer-row__btn--danger btn-row-del" title="Eliminar capa">✕</button>
+        <button type="button" class="ve-layer-row__btn btn-row-dup" aria-label="Duplicar ${escapeHtml(layer.name)}" title="Duplicar capa"><span aria-hidden="true">⧉</span></button>
+        <button type="button" class="ve-layer-row__btn ve-layer-row__btn--danger btn-row-del" aria-label="Eliminar ${escapeHtml(layer.name)}" title="Eliminar capa"><span aria-hidden="true">✕</span></button>
       </div>
     `;
 
