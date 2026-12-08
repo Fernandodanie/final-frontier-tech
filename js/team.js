@@ -1,4 +1,5 @@
-import { getTeamPresentation } from './banners.repository.js';
+import { createElement as element } from './dom-utils.js';
+import { getTeamPresentation } from './repositories/settings-store.js';
 import { initialTeam, professionalLinks, professionalUrl, teamPhoto, teamTerms, TEAM_KEY } from './team-data.js';
 import { experienceMotion } from './experience-motion.js';
 
@@ -19,13 +20,6 @@ let refreshVersion = 0;
 let channel;
 let entered = false;
 let animated = false;
-
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text) node.textContent = text;
-  return node;
-}
 
 function revokePhotos(photos) {
   for (const url of photos) URL.revokeObjectURL(url);

@@ -1,4 +1,5 @@
 import './brand.js';
+import { createElement as element } from './dom-utils.js';
 import { findCommercialService } from './commercial-services.js';
 import { experienceMotion } from './experience-motion.js';
 import {
@@ -39,13 +40,6 @@ for (const backLink of document.querySelectorAll('[data-case-back]')) {
 }
 
 initQuickExplorer({ onLanding: false });
-
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function link(label, href, className = 'case-button', arrowChar = '↗') {
   const anchor = element('a', className, label);

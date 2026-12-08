@@ -1,4 +1,4 @@
-import { saveMediaItem } from "./banners.repository.js";
+import { createElement } from "./dom-utils.js";
 import { setupImageComparison } from "./image-comparison.js";
 import {
   createZipBlob,
@@ -10,10 +10,12 @@ import {
   imageSize,
   isSvg,
   mobileWebpSize,
-  renderPreparedCanvas,
   sanitizeSvg,
   tabletWebpSize,
 } from "./image-media.js";
+import { setupPrepCropper } from "./media/prep-cropper.js";
+import { createVTracerRunner } from "./media/vtracer-runner.js";
+import { saveMediaItem } from "./repositories/media-store.js";
 
 const MiB = 1024 ** 2;
 const maxSide = 2560;
@@ -45,50 +47,42 @@ const engineFields = {
   precision: "pathPrecision",
   simplify: "simplify",
 };
-const tracePhases = { segment: [0, 80], compose: [80, 12], optimize: [92, 7] };
-const weight = bytes => `${(bytes / 1024).toLocaleString("es-BO", { maximumFractionDigits: 1 })} KB`;
+const weight = (bytes) => `${(bytes / 1024).toLocaleString("es-BO", { maximumFractionDigits: 1 })} KB`;
 
 export function createConverterVariantCard(variant, isCurrent) {
-  function element(tag, className, content) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (content !== undefined) node.textContent = content;
-    return node;
-  }
-
   const prefix = "converter-variant-card";
-  const card = element("article", prefix);
+  const card = createElement("article", prefix);
   card.classList.toggle("is-comparing", isCurrent);
   card.dataset.key = variant.key;
 
-  const thumb = element("div", prefix + "__thumb");
+  const thumb = createElement("div", prefix + "__thumb");
   if (variant.url) {
-    const image = element("img");
+    const image = createElement("img");
     image.alt = `Miniatura de ${variant.name}`;
     image.src = variant.url;
     thumb.append(image);
   } else {
-    thumb.append(element("span", "device-spec-info", "No disponible"));
+    thumb.append(createElement("span", "device-spec-info", "No disponible"));
   }
 
-  const header = element("div", prefix + "__header");
-  header.append(element("span", prefix + "__name", variant.name), element("span", prefix + "__format", variant.formatLabel));
-  const specs = element("div", prefix + "__specs");
-  const dimensions = element("span", "", "Dimensiones: ");
-  dimensions.append(element("strong", "", variant.width ? `${variant.width} × ${variant.height} px` : "N/A"));
-  const size = element("span", "", "Peso: ");
-  size.append(element("strong", "", variant.blob ? weight(variant.blob.size) : "N/A"));
-  specs.append(dimensions, size, element("span", prefix + "__reduction", variant.reductionText));
-  if (variant.metrics) specs.append(element("span", "", `Trazados: ${variant.metrics.paths.toLocaleString("es-BO")}`));
+  const header = createElement("div", prefix + "__header");
+  header.append(createElement("span", prefix + "__name", variant.name), createElement("span", prefix + "__format", variant.formatLabel));
+  const specs = createElement("div", prefix + "__specs");
+  const dimensions = createElement("span", "", "Dimensiones: ");
+  dimensions.append(createElement("strong", "", variant.width ? `${variant.width} × ${variant.height} px` : "N/A"));
+  const size = createElement("span", "", "Peso: ");
+  size.append(createElement("strong", "", variant.blob ? weight(variant.blob.size) : "N/A"));
+  specs.append(dimensions, size, createElement("span", prefix + "__reduction", variant.reductionText));
+  if (variant.metrics) specs.append(createElement("span", "", `Trazados: ${variant.metrics.paths.toLocaleString("es-BO")}`));
 
   const compatibility = ["ok", "warn"].includes(variant.compatStatus) ? variant.compatStatus : "fallback";
-  const status = element("span", `${prefix}__compat ${prefix}__compat--${compatibility}`, variant.compatLabel);
-  const actions = element("div", prefix + "__actions");
+  const status = createElement("span", `${prefix}__compat ${prefix}__compat--${compatibility}`, variant.compatLabel);
+  const actions = createElement("div", prefix + "__actions");
   if (variant.url) {
-    const compare = element("button", "btn-outline-sm", isCurrent ? "Comparando" : "Comparar con original");
+    const compare = createElement("button", "btn-outline-sm", isCurrent ? "Comparando" : "Comparar con original");
     compare.type = "button";
     compare.dataset.action = "compare";
-    const download = element("button", "btn-outline-sm", "Descargar");
+    const download = createElement("button", "btn-outline-sm", "Descargar");
     download.type = "button";
     download.dataset.action = "download";
     actions.append(compare, download);
@@ -126,7 +120,7 @@ function resolutionFor(image, requested) {
 }
 
 export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
-  const get = name => document.getElementById("converter-" + name);
+  const get = (name) => document.getElementById("converter-" + name);
   const controls = Object.fromEntries(
     [
       "form",
@@ -181,7 +175,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
       "result-info",
       "effective",
       "effective-info",
-    ].map(name => [name, get(name)])
+    ].map((name) => [name, get(name)])
   );
 
   const comparison = setupImageComparison(
@@ -189,90 +183,22 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
     [get("original-view"), get("result-view")],
     [controls["original-image"], controls["result-image"]]
   );
+  const tracerRunner = createVTracerRunner();
 
   let source;
   let output;
-  let tracer;
   let reading = false;
   let running = false;
   let saving = false;
   let inputVersion = 0;
   let jobVersion = 0;
   let timeout;
-  let prepDrag = null;
 
-  function readPrepState() {
-    if (!controls["prep-enable"]) {
-      return { enabled: false, ratio: "original", mode: "crop", x: 50, y: 50, zoom: 1 };
-    }
-    return {
-      enabled: Boolean(controls["prep-enable"].checked),
-      ratio: controls["prep-ratio"]?.value || "original",
-      mode: controls["prep-mode"]?.value || "crop",
-      x: controls["prep-x"] ? controls["prep-x"].valueAsNumber : 50,
-      y: controls["prep-y"] ? controls["prep-y"].valueAsNumber : 50,
-      zoom: controls["prep-zoom"] ? controls["prep-zoom"].valueAsNumber / 100 : 1,
-      device: controls["prep-device"]?.value || "desktop",
-    };
-  }
-
-  function getActiveSourceImage() {
-    if (!source) return null;
-    const prep = readPrepState();
-    if (!prep.enabled || source.vector) return source.image;
-    return renderPreparedCanvas(source.image, prep);
-  }
-
-  function updatePrepPreview() {
-    const prep = readPrepState();
-    if (controls["prep-x-out"]) controls["prep-x-out"].value = `${prep.x}%`;
-    if (controls["prep-y-out"]) controls["prep-y-out"].value = `${prep.y}%`;
-    if (controls["prep-zoom-out"]) controls["prep-zoom-out"].value = `${Math.round(prep.zoom * 100)}%`;
-
-    const canvas = controls["prep-canvas"];
-    if (!canvas) return;
-    if (!source) {
-      canvas.hidden = true;
-      if (controls["prep-info"]) {
-        controls["prep-info"].textContent = "Carga una imagen para previsualizar o ajustar su encuadre opcional.";
-      }
-      return;
-    }
-
-    const prepared = getActiveSourceImage();
-    const pw = prepared.naturalWidth || prepared.width;
-    const ph = prepared.naturalHeight || prepared.height;
-    const previewLimit = prep.device === "mobile" ? 360 : prep.device === "tablet" ? 520 : 680;
-    const scale = Math.min(1, previewLimit / Math.max(pw, ph));
-    canvas.width = Math.max(1, Math.round(pw * scale));
-    canvas.height = Math.max(1, Math.round(ph * scale));
-    const ctx = canvas.getContext("2d");
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(prepared, 0, 0, canvas.width, canvas.height);
-    canvas.hidden = false;
-
-    if (controls["prep-stage"]) {
-      controls["prep-stage"].dataset.device = prep.device;
-    }
-
-    if (controls["prep-info"]) {
-      if (!prep.enabled) {
-        controls["prep-info"].textContent =
-          `Original conservado sin recorte (${source.image.naturalWidth} × ${source.image.naturalHeight} px). Activa la casilla para exportar con proporción o relleno personalizado.`;
-      } else {
-        const modeDesc =
-          prep.mode === "pad-institutional"
-            ? "Fondo de marca"
-            : prep.mode === "pad-ambient"
-              ? "Fondo ambiental difuminado"
-              : "Recorte proporcional";
-        controls["prep-info"].textContent =
-          `Exportación preparada activa (${modeDesc} · Proporción ${prep.ratio} · ${pw} × ${ph} px · Vista ${prep.device}). El archivo original se conserva intacto.`;
-      }
-    }
-  }
+  const prepCropper = setupPrepCropper(
+    controls,
+    () => source,
+    () => updateResolution()
+  );
 
   function updateButtons() {
     controls.run.disabled = !source || reading || running;
@@ -317,8 +243,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
 
   function stopJob(message = "") {
     jobVersion++;
-    tracer?.terminate();
-    tracer = null;
+    tracerRunner.terminate();
     clearTimeout(timeout);
     running = false;
     controls.progress.hidden = true;
@@ -358,7 +283,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
       controls["original-image"].hidden = false;
       controls["original-info"].textContent = `${file.name} · ${image.naturalWidth} × ${image.naturalHeight} px · ${weight(file.size)}`;
       comparison.setSource(image);
-      updatePrepPreview();
+      prepCropper.updatePreview();
       updateResolution();
       controls.status.textContent = "Imagen lista para convertir.";
     } catch (error) {
@@ -382,7 +307,6 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
   function updateResolution() {
     const format = controls.format.value;
     const value = controls.resolution.value;
-    // FASE 7.4: VTracer se ejecuta únicamente cuando se selecciona 'svg' independiente
     const isVectorFormat = format === "svg";
     const originalSvg = Boolean(source?.vector && format === "svg");
     const custom = value === "custom";
@@ -414,22 +338,15 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
     }
 
     if (!source) {
-      if (format === "responsive") {
-        controls["resolution-info"].textContent =
-          "Paquete responsive (3 archivos WebP sin SVG): Escritorio (lado mayor máx. 1920 px), Tablet (máx. 1280 px) y Móvil (máx. 1080 px).";
-      } else if (format === "webp") {
-        controls["resolution-info"].textContent =
-          "WebP escritorio: lado mayor máximo de 1920 px conservando proporciones, sin ampliar el original.";
-      } else if (format === "webp-tablet") {
-        controls["resolution-info"].textContent =
-          "WebP tablet: lado mayor máximo de 1280 px conservando proporciones, sin ampliar el original.";
-      } else if (format === "webp-mobile") {
-        controls["resolution-info"].textContent =
-          "WebP móvil: lado mayor máximo de 1080 px conservando proporciones, sin ampliar el original.";
-      } else {
-        controls["resolution-info"].textContent =
-          "Conversión vectorial independiente para logotipos, escudos, iconos e ilustraciones (hasta 2560 px).";
-      }
+      const staticDescriptions = {
+        responsive: "Paquete responsive (3 archivos WebP sin SVG): Escritorio (lado mayor máx. 1920 px), Tablet (máx. 1280 px) y Móvil (máx. 1080 px).",
+        webp: "WebP escritorio: lado mayor máximo de 1920 px conservando proporciones, sin ampliar el original.",
+        "webp-tablet": "WebP tablet: lado mayor máximo de 1280 px conservando proporciones, sin ampliar el original.",
+        "webp-mobile": "WebP móvil: lado mayor máximo de 1080 px conservando proporciones, sin ampliar el original.",
+      };
+      controls["resolution-info"].textContent =
+        staticDescriptions[format] ??
+        "Conversión vectorial independiente para logotipos, escudos, iconos e ilustraciones (hasta 2560 px).";
       return null;
     }
 
@@ -438,7 +355,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
       return null;
     }
 
-    const activeImg = getActiveSourceImage();
+    const activeImg = prepCropper.getActiveImage();
 
     if (format === "responsive") {
       const deskDims = desktopWebpSize(activeImg, 1920);
@@ -455,26 +372,17 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
       return null;
     }
 
-    if (format === "webp") {
-      const cap = Math.min(1920, requested);
-      const deskDims = desktopWebpSize(activeImg, cap);
+    const singleTargets = {
+      webp: { cap: 1920, fn: desktopWebpSize, label: "WebP escritorio", max: "1920 px", key: "deskDims" },
+      "webp-tablet": { cap: 1280, fn: tabletWebpSize, label: "WebP tablet", max: "1280 px", key: "tabDims" },
+      "webp-mobile": { cap: 1080, fn: mobileWebpSize, label: "WebP móvil", max: "1080 px", key: "mobDims" },
+    };
+    const singleTarget = singleTargets[format];
+    if (singleTarget) {
+      const dims = singleTarget.fn(activeImg, Math.min(singleTarget.cap, requested));
       controls["resolution-info"].textContent =
-        `Resolución efectiva WebP escritorio: ${deskDims.width} × ${deskDims.height} px (lado mayor máx. 1920 px).`;
-      return { ...deskDims, limit: Math.max(deskDims.width, deskDims.height), deskDims };
-    }
-    if (format === "webp-tablet") {
-      const cap = Math.min(1280, requested);
-      const tabDims = tabletWebpSize(activeImg, cap);
-      controls["resolution-info"].textContent =
-        `Resolución efectiva WebP tablet: ${tabDims.width} × ${tabDims.height} px (lado mayor máx. 1280 px).`;
-      return { ...tabDims, limit: Math.max(tabDims.width, tabDims.height), tabDims };
-    }
-    if (format === "webp-mobile") {
-      const cap = Math.min(1080, requested);
-      const mobDims = mobileWebpSize(activeImg, cap);
-      controls["resolution-info"].textContent =
-        `Resolución efectiva WebP móvil: ${mobDims.width} × ${mobDims.height} px (lado mayor máx. 1080 px).`;
-      return { ...mobDims, limit: Math.max(mobDims.width, mobDims.height), mobDims };
+        `Resolución efectiva ${singleTarget.label}: ${dims.width} × ${dims.height} px (lado mayor máx. ${singleTarget.max}).`;
+      return { ...dims, limit: Math.max(dims.width, dims.height), [singleTarget.key]: dims };
     }
 
     const svgDims = resolutionFor(activeImg, requested);
@@ -505,7 +413,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
     comparison.refresh();
 
     if (controls["results-grid"]) {
-      controls["results-grid"].querySelectorAll(".converter-variant-card").forEach(card => {
+      controls["results-grid"].querySelectorAll(".converter-variant-card").forEach((card) => {
         const isCurrent = card.dataset.key === variant.key;
         card.classList.toggle("is-comparing", isCurrent);
         const cmpBtn = card.querySelector("[data-action='compare']");
@@ -525,59 +433,23 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
 
     for (const variant of variants) {
       const card = createConverterVariantCard(variant, output?.activeVariant?.key === variant.key);
-
-      card.querySelector("[data-action='compare']")?.addEventListener("click", () => {
-        selectVariantForComparison(variant);
-      });
+      card.querySelector("[data-action='compare']")?.addEventListener("click", () => selectVariantForComparison(variant));
       card.querySelector("[data-action='download']")?.addEventListener("click", () => {
         if (variant.url) triggerDownload(variant.url, variant.name);
       });
-
       grid.appendChild(card);
     }
   }
 
-  async function runVTracerOnImage(input, activeImg, limit, options, job) {
-    if (input.vector) {
-      const width = input.image.naturalWidth;
-      const height = input.image.naturalHeight;
-      const res = await sanitizeSvg(input.blob, { viewport: { width, height } });
-      return { ...res, width, height, label: "SVG de origen conservado" };
-    }
-    if (typeof Worker === "undefined" || typeof WebAssembly === "undefined") {
-      throw new Error("La vectorización requiere Web Workers y WebAssembly.");
-    }
-    const canvas = imageCanvas(activeImg, limit);
-    const { width, height } = canvas;
-    const { createVTracer } = await import("../vendor/vtracer/dist/index.js");
+  async function encodeCheckedWebp(activeImg, dims, quality, label, job) {
+    const canvas = imageCanvasAtSize(activeImg, dims.width, dims.height);
+    const blob = await encodeCanvas(canvas, "image/webp", quality);
+    const rendered = await decodeImage(blob);
     if (job !== jobVersion) return null;
-    tracer = createVTracer();
-    const pixels = canvas.getContext("2d").getImageData(0, 0, width, height).data;
-    canvas.width = canvas.height = 0;
-    controls.progress.value = 0;
-    controls.progress.hidden = false;
-    const svg = await tracer.convertPixels(pixels, width, height, {
-      ...options,
-      onProgress: ({ phase, fraction }) => {
-        if (job !== jobVersion) return;
-        const [offset, span] = tracePhases[phase];
-        controls.progress.value = Math.max(controls.progress.value, offset + span * fraction);
-      },
-    });
-    if (job !== jobVersion) return null;
-    tracer.terminate();
-    tracer = null;
-    controls.status.textContent = "Validando y comprobando el renderizado del SVG…";
-    controls.progress.value = 100;
-    const res = await sanitizeSvg(new Blob([svg], { type: "image/svg+xml" }), {
-      viewport: { width, height },
-      traced: true,
-    });
-    const rendered = await decodeImage(res.blob);
-    if (rendered.naturalWidth !== width || rendered.naturalHeight !== height) {
-      throw new Error("Las dimensiones del SVG convertido no coinciden con las solicitadas.");
+    if (rendered.naturalWidth !== dims.width || rendered.naturalHeight !== dims.height) {
+      throw new Error(`Las dimensiones de ${label} no coinciden con las esperadas.`);
     }
-    return { ...res, width, height, label: "SVG vectorial" };
+    return blob;
   }
 
   async function convert(event) {
@@ -585,7 +457,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
     if (!source || running || !controls.form.reportValidity()) return;
     const job = ++jobVersion;
     const input = source;
-    const activeImg = getActiveSourceImage();
+    const activeImg = prepCropper.getActiveImage();
     const format = controls.format.value;
     const baseName = input.file.name.replace(/\.[^/.]+$/, "") || "imagen";
     const deskQuality = Math.min(100, Math.max(40, Number(controls["desktop-quality"]?.value) || 88)) / 100;
@@ -600,10 +472,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
         ? "Generando paquete responsive (WebP escritorio 1920 px, tablet 1280 px y móvil 1080 px)…"
         : "Procesando imagen…";
     timeout = setTimeout(
-      () =>
-        stopJob(
-          "La conversión superó el límite de 120 s. Prueba una resolución menor o un filtro de regiones más alto."
-        ),
+      () => stopJob("La conversión superó el límite de 120 s. Prueba una resolución menor o un filtro de regiones más alto."),
       120000
     );
     updateButtons();
@@ -611,82 +480,31 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
 
     try {
       if (format === "responsive") {
-        // FASE 7.4: Generar 3 versiones WebP sin ejecutar VTracer ni generar SVG
-        // 1. WebP Escritorio (lado mayor máx 1920 px)
-        const deskDims = dimensions.deskDims;
-        const deskCanvas = imageCanvasAtSize(activeImg, deskDims.width, deskDims.height);
-        const deskBlob = await encodeCanvas(deskCanvas, "image/webp", deskQuality);
-        const deskRendered = await decodeImage(deskBlob);
-        if (job !== jobVersion) return;
-        if (deskRendered.naturalWidth !== deskDims.width || deskRendered.naturalHeight !== deskDims.height) {
-          throw new Error("Las dimensiones de WebP escritorio no coinciden con las esperadas.");
+        const specs = [
+          { key: "desktop", suffix: "", formatLabel: "WebP escritorio", dims: dimensions.deskDims, quality: deskQuality, compat: "Compatible · Escritorio (> 1024 px)" },
+          { key: "tablet", suffix: "-tablet", formatLabel: "WebP tablet", dims: dimensions.tabDims, quality: tabQuality, compat: "Compatible · Tablet (≤ 1024 px)" },
+          { key: "mobile", suffix: "-mobile", formatLabel: "WebP móvil", dims: dimensions.mobDims, quality: mobQuality, compat: "Compatible · Móvil (≤ 640 px)" },
+        ];
+        const variants = [];
+        for (const spec of specs) {
+          const blob = await encodeCheckedWebp(activeImg, spec.dims, spec.quality, spec.formatLabel, job);
+          if (!blob) return;
+          variants.push({
+            key: spec.key,
+            name: `${baseName}${spec.suffix}.webp`,
+            formatLabel: spec.formatLabel,
+            blob,
+            width: spec.dims.width,
+            height: spec.dims.height,
+            url: URL.createObjectURL(blob),
+            reductionText: reductionLabel(blob.size, input.file.size),
+            publishable: true,
+            compatStatus: "ok",
+            compatLabel: spec.compat,
+          });
         }
-
-        // 2. WebP Tablet (lado mayor máx 1280 px)
-        const tabDims = dimensions.tabDims;
-        const tabCanvas = imageCanvasAtSize(activeImg, tabDims.width, tabDims.height);
-        const tabBlob = await encodeCanvas(tabCanvas, "image/webp", tabQuality);
-        const tabRendered = await decodeImage(tabBlob);
-        if (job !== jobVersion) return;
-        if (tabRendered.naturalWidth !== tabDims.width || tabRendered.naturalHeight !== tabDims.height) {
-          throw new Error("Las dimensiones de WebP tablet no coinciden con las esperadas.");
-        }
-
-        // 3. WebP Móvil (lado mayor máx 1080 px)
-        const mobDims = dimensions.mobDims;
-        const mobCanvas = imageCanvasAtSize(activeImg, mobDims.width, mobDims.height);
-        const mobBlob = await encodeCanvas(mobCanvas, "image/webp", mobQuality);
-        const mobRendered = await decodeImage(mobBlob);
-        if (job !== jobVersion) return;
-        if (mobRendered.naturalWidth !== mobDims.width || mobRendered.naturalHeight !== mobDims.height) {
-          throw new Error("Las dimensiones de WebP móvil no coinciden con las esperadas.");
-        }
-
-        const desktopVariant = {
-          key: "desktop",
-          name: `${baseName}.webp`,
-          formatLabel: "WebP escritorio",
-          blob: deskBlob,
-          width: deskDims.width,
-          height: deskDims.height,
-          url: URL.createObjectURL(deskBlob),
-          reductionText: reductionLabel(deskBlob.size, input.file.size),
-          publishable: true,
-          compatStatus: "ok",
-          compatLabel: "Compatible · Escritorio (> 1024 px)",
-        };
-
-        const tabletVariant = {
-          key: "tablet",
-          name: `${baseName}-tablet.webp`,
-          formatLabel: "WebP tablet",
-          blob: tabBlob,
-          width: tabDims.width,
-          height: tabDims.height,
-          url: URL.createObjectURL(tabBlob),
-          reductionText: reductionLabel(tabBlob.size, input.file.size),
-          publishable: true,
-          compatStatus: "ok",
-          compatLabel: "Compatible · Tablet (≤ 1024 px)",
-        };
-
-        const mobileVariant = {
-          key: "mobile",
-          name: `${baseName}-mobile.webp`,
-          formatLabel: "WebP móvil",
-          blob: mobBlob,
-          width: mobDims.width,
-          height: mobDims.height,
-          url: URL.createObjectURL(mobBlob),
-          reductionText: reductionLabel(mobBlob.size, input.file.size),
-          publishable: true,
-          compatStatus: "ok",
-          compatLabel: "Compatible · Móvil (≤ 640 px)",
-        };
-
-        const variants = [desktopVariant, tabletVariant, mobileVariant];
-        const zipEntries = variants.map(v => ({ name: v.name, blob: v.blob }));
-        const zipBlob = await createZipBlob(zipEntries);
+        const [desktopVariant, tabletVariant, mobileVariant] = variants;
+        const zipBlob = await createZipBlob(variants.map((v) => ({ name: v.name, blob: v.blob })));
         if (job !== jobVersion) return;
 
         resetResult();
@@ -713,7 +531,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
         selectVariantForComparison(desktopVariant);
 
         controls.effective.hidden = false;
-        const prep = readPrepState();
+        const prep = prepCropper.readState();
         const prepSummary = prep.enabled ? ` · Preparación activa (${prep.ratio}, ${prep.mode})` : " · Proporción original intacta";
         controls["effective-info"].textContent =
           `Paquete WebP 3 dispositivos: Escritorio (${Math.round(deskQuality * 100)} %, máx. 1920 px) · Tablet (${Math.round(tabQuality * 100)} %, máx. 1280 px) · Móvil (${Math.round(mobQuality * 100)} %, máx. 1080 px)${prepSummary}`;
@@ -723,7 +541,6 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
         return;
       }
 
-      // Conversiones individuales: 'webp', 'webp-tablet', 'webp-mobile', 'svg', 'png'
       let blob;
       let width = activeImg.naturalWidth || activeImg.width;
       let height = activeImg.naturalHeight || activeImg.height;
@@ -739,7 +556,16 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
       const options = traced ? traceOptions() : null;
 
       if (vector) {
-        const svgRes = await runVTracerOnImage(input, activeImg, dimensions.limit, options, job);
+        const svgRes = await tracerRunner.run(input, activeImg, dimensions.limit, options, {
+          isActive: () => job === jobVersion,
+          onProgress: (value, visible) => {
+            controls.progress.value = Math.max(controls.progress.value, value);
+            controls.progress.hidden = !visible;
+          },
+          onStatus: (msg) => {
+            controls.status.textContent = msg;
+          },
+        });
         if (job !== jobVersion || !svgRes) return;
         ({ blob, warning, metrics, publishable, width, height, label } = svgRes);
         fileName = `${baseName}.svg`;
@@ -749,33 +575,19 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
             ? "Compatible · Complejidad media"
             : "Compatible · SVG publicable"
           : "Complejidad elevada · Requiere optimización o WebP";
-      } else if (format === "webp") {
-        const deskDims = dimensions.deskDims || desktopWebpSize(activeImg, 1920);
-        width = deskDims.width;
-        height = deskDims.height;
-        const canvas = imageCanvasAtSize(activeImg, width, height);
-        blob = await encodeCanvas(canvas, "image/webp", deskQuality);
-        label = "WebP escritorio";
-        fileName = `${baseName}.webp`;
-        compatLabel = "Compatible · Escritorio";
-      } else if (format === "webp-tablet") {
-        const tabDims = dimensions.tabDims || tabletWebpSize(activeImg, 1280);
-        width = tabDims.width;
-        height = tabDims.height;
-        const canvas = imageCanvasAtSize(activeImg, width, height);
-        blob = await encodeCanvas(canvas, "image/webp", tabQuality);
-        label = "WebP tablet";
-        fileName = `${baseName}-tablet.webp`;
-        compatLabel = "Compatible · Tablet";
-      } else if (format === "webp-mobile") {
-        const mobDims = dimensions.mobDims || mobileWebpSize(activeImg, 1080);
-        width = mobDims.width;
-        height = mobDims.height;
-        const canvas = imageCanvasAtSize(activeImg, width, height);
-        blob = await encodeCanvas(canvas, "image/webp", mobQuality);
-        label = "WebP móvil";
-        fileName = `${baseName}-mobile.webp`;
-        compatLabel = "Compatible · Móvil";
+      } else if (format === "webp" || format === "webp-tablet" || format === "webp-mobile") {
+        const webpMap = {
+          webp: { dims: dimensions.deskDims || desktopWebpSize(activeImg, 1920), q: deskQuality, label: "WebP escritorio", suffix: "", compat: "Compatible · Escritorio" },
+          "webp-tablet": { dims: dimensions.tabDims || tabletWebpSize(activeImg, 1280), q: tabQuality, label: "WebP tablet", suffix: "-tablet", compat: "Compatible · Tablet" },
+          "webp-mobile": { dims: dimensions.mobDims || mobileWebpSize(activeImg, 1080), q: mobQuality, label: "WebP móvil", suffix: "-mobile", compat: "Compatible · Móvil" },
+        };
+        const target = webpMap[format];
+        width = target.dims.width;
+        height = target.dims.height;
+        blob = await encodeCanvas(imageCanvasAtSize(activeImg, width, height), "image/webp", target.q);
+        label = target.label;
+        fileName = `${baseName}${target.suffix}.webp`;
+        compatLabel = target.compat;
       } else {
         const canvas = imageCanvas(activeImg, dimensions.limit);
         ({ width, height } = canvas);
@@ -835,11 +647,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
       if (options) {
         controls.effective.hidden = false;
         controls["effective-info"].textContent =
-          profile +
-          " · " +
-          Object.entries(options)
-            .map(([key, value]) => key + "=" + (value ?? "desactivado"))
-            .join(" · ");
+          profile + " · " + Object.entries(options).map(([key, value]) => key + "=" + (value ?? "desactivado")).join(" · ");
       }
       controls.status.textContent = !publishable
         ? "SVG seguro de complejidad elevada. Puedes descargarlo o abrir las opciones para publicarlo en el carrusel."
@@ -863,7 +671,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
 
     if (result.isPackage) {
       const { desktopVariant, tabletVariant, mobileVariant } = result;
-      const itemToSave = {
+      const stored = await saveMediaItem({
         id,
         name: desktopVariant.name,
         packageTitle: result.baseName,
@@ -888,8 +696,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
         mobileHeight: mobileVariant.height,
         mobileSize: mobileVariant.blob.size,
         createdAt: Date.now(),
-      };
-      const stored = await saveMediaItem(itemToSave);
+      });
       result.saved = true;
       result.savedItem = stored;
       await refreshLibrary();
@@ -919,22 +726,8 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
       desktopWidth: result.width,
       desktopHeight: result.height,
       desktopSize: result.blob.size,
-      ...(isTabOnly
-        ? {
-            tabletBlob: result.blob,
-            tabletWidth: result.width,
-            tabletHeight: result.height,
-            tabletSize: result.blob.size,
-          }
-        : {}),
-      ...(isMobOnly
-        ? {
-            mobileBlob: result.blob,
-            mobileWidth: result.width,
-            mobileHeight: result.height,
-            mobileSize: result.blob.size,
-          }
-        : {}),
+      ...(isTabOnly ? { tabletBlob: result.blob, tabletWidth: result.width, tabletHeight: result.height, tabletSize: result.blob.size } : {}),
+      ...(isMobOnly ? { mobileBlob: result.blob, mobileWidth: result.width, mobileHeight: result.height, mobileSize: result.blob.size } : {}),
       createdAt: Date.now(),
     });
     result.saved = true;
@@ -943,83 +736,15 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
     return stored;
   }
 
-  // Eventos de la herramienta opcional de preparación visual
-  const onPrepChange = () => {
-    if (controls["prep-enable"] && !controls["prep-enable"].checked) {
-      controls["prep-enable"].checked = true;
-    }
-    updatePrepPreview();
-    updateResolution();
-  };
-
-  controls["prep-enable"]?.addEventListener("change", () => {
-    updatePrepPreview();
-    updateResolution();
-  });
-  for (const key of ["prep-ratio", "prep-mode", "prep-device"]) {
-    controls[key]?.addEventListener("change", () => {
-      if (key !== "prep-device" && controls["prep-enable"]) controls["prep-enable"].checked = true;
-      updatePrepPreview();
-      updateResolution();
-    });
-  }
-  for (const key of ["prep-x", "prep-y", "prep-zoom"]) {
-    controls[key]?.addEventListener("input", onPrepChange);
-  }
-  controls["prep-center"]?.addEventListener("click", () => {
-    if (controls["prep-x"]) controls["prep-x"].value = 50;
-    if (controls["prep-y"]) controls["prep-y"].value = 50;
-    updatePrepPreview();
-    updateResolution();
-  });
-  controls["prep-reset"]?.addEventListener("click", () => {
-    if (controls["prep-enable"]) controls["prep-enable"].checked = false;
-    if (controls["prep-ratio"]) controls["prep-ratio"].value = "original";
-    if (controls["prep-mode"]) controls["prep-mode"].value = "crop";
-    if (controls["prep-x"]) controls["prep-x"].value = 50;
-    if (controls["prep-y"]) controls["prep-y"].value = 50;
-    if (controls["prep-zoom"]) controls["prep-zoom"].value = 100;
-    updatePrepPreview();
-    updateResolution();
-  });
-
-  // Arrastre directo con ratón o táctil sobre el lienzo de preparación
-  controls["prep-canvas"]?.addEventListener("pointerdown", event => {
-    if (!source || !event.isPrimary || event.button !== 0) return;
-    if (controls["prep-enable"]) controls["prep-enable"].checked = true;
-    const prep = readPrepState();
-    prepDrag = {
-      id: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      x: prep.x,
-      y: prep.y,
-    };
-    controls["prep-canvas"].setPointerCapture(event.pointerId);
-  });
-  controls["prep-canvas"]?.addEventListener("pointermove", event => {
-    if (!prepDrag || prepDrag.id !== event.pointerId) return;
-    const rect = controls["prep-canvas"].getBoundingClientRect();
-    const dx = ((event.clientX - prepDrag.startX) / Math.max(1, rect.width)) * 100;
-    const dy = ((event.clientY - prepDrag.startY) / Math.max(1, rect.height)) * 100;
-    if (controls["prep-x"]) controls["prep-x"].value = Math.min(100, Math.max(0, Math.round(prepDrag.x - dx)));
-    if (controls["prep-y"]) controls["prep-y"].value = Math.min(100, Math.max(0, Math.round(prepDrag.y - dy)));
-    updatePrepPreview();
-    updateResolution();
-  });
-  controls["prep-canvas"]?.addEventListener("lostpointercapture", () => {
-    prepDrag = null;
-  });
-
   controls.file.addEventListener("change", () => {
     if (controls.file.files[0]) readFile(controls.file.files[0]);
   });
-  controls.drop.addEventListener("dragover", event => {
+  controls.drop.addEventListener("dragover", (event) => {
     event.preventDefault();
     controls.drop.classList.add("is-dragover");
   });
   controls.drop.addEventListener("dragleave", () => controls.drop.classList.remove("is-dragover"));
-  controls.drop.addEventListener("drop", event => {
+  controls.drop.addEventListener("drop", (event) => {
     event.preventDefault();
     controls.drop.classList.remove("is-dragover");
     if (event.dataTransfer.files[0]) {
@@ -1033,13 +758,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
   });
   controls.resolution.addEventListener("change", updateResolution);
   controls.size.addEventListener("input", updateResolution);
-  controls.advanced.addEventListener(
-    "invalid",
-    () => {
-      controls.advanced.open = true;
-    },
-    true
-  );
+  controls.advanced.addEventListener("invalid", () => { controls.advanced.open = true; }, true);
   controls.format.addEventListener("change", updateResolution);
   controls.form.addEventListener("submit", convert);
   controls.cancel.addEventListener("click", () => stopJob("Conversión cancelada."));
@@ -1094,7 +813,7 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
     }
   });
 
-  window.addEventListener("pagehide", event => {
+  window.addEventListener("pagehide", (event) => {
     if (event.persisted) return;
     stopJob();
     if (source) URL.revokeObjectURL(source.url);
@@ -1102,6 +821,6 @@ export function setupImageConverter(refreshLibrary, saveSvg, onUseInBanner) {
   });
 
   applyPreset();
-  updatePrepPreview();
+  prepCropper.updatePreview();
   updateResolution();
 }

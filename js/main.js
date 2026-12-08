@@ -1,4 +1,5 @@
-import { getActiveBanners, getSettings } from "./banners.repository.js";
+import { getActiveBanners } from "./repositories/banners-store.js";
+import { getSettings } from "./repositories/settings-store.js";
 import { Carousel } from "./carousel.js";
 import { banners as commercialBanners, demonstrationBanners } from "./banners.data.js";
 import { landingMotionQuality } from "./motion-quality.js";

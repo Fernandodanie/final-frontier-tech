@@ -141,25 +141,27 @@
       currentCarousel = new Carousel(hero, scenes, {
         autoplay: false,
         preview: true,
-        interactiveLayers: Boolean(options.interactiveLayers),
-        cleanView: Boolean(options.cleanView || (options.transport && options.transport.mode !== "compose")),
-        showGrid: Boolean(options.showGrid),
-        showGuides: Boolean(options.showGuides),
-        snapEnabled: options.snapEnabled !== false,
         backdrops: backdrops,
-        selectedLayerId: options.selectedLayerId || null,
-        onTime: detail => {
-          if (window.parent !== window) window.parent.postMessage({ type: "SCENE_TIME", version: options.sceneVersion, ...detail }, location.origin);
-        },
-        onSelectLayer: (layerId) => {
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: "LAYER_SELECTED", layerId }, location.origin);
-          }
-        },
-        onUpdateLayer: (layerId, patch, committed, device) => {
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: "LAYER_UPDATED", layerId, patch, committed, device }, location.origin);
-          }
+        editor: {
+          interactiveLayers: Boolean(options.interactiveLayers),
+          cleanView: Boolean(options.cleanView || (options.transport && options.transport.mode !== "compose")),
+          showGrid: Boolean(options.showGrid),
+          showGuides: Boolean(options.showGuides),
+          snapEnabled: options.snapEnabled !== false,
+          selectedLayerId: options.selectedLayerId || null,
+          onTime: detail => {
+            if (window.parent !== window) window.parent.postMessage({ type: "SCENE_TIME", version: options.sceneVersion, ...detail }, location.origin);
+          },
+          onSelectLayer: (layerId) => {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: "LAYER_SELECTED", layerId }, location.origin);
+            }
+          },
+          onUpdateLayer: (layerId, patch, committed, device) => {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: "LAYER_UPDATED", layerId, patch, committed, device }, location.origin);
+            }
+          },
         },
       });
       if (reference) {

@@ -1,4 +1,4 @@
-import { getTeamPresentation, saveTeamMember, saveTeamPhoto } from './banners.repository.js';
+import { getTeamPresentation, saveTeamMember, saveTeamPhoto } from './repositories/settings-store.js';
 import { decodeImage, encodeCanvas, imageCanvas } from './image-media.js';
 import { professionalLinks, teamPhoto, teamTerms, TEAM_KEY } from './team-data.js';
 

@@ -1,14 +1,8 @@
+import { createElement as el } from './dom-utils.js';
 import { landingMotionQuality } from './motion-quality.js';
 import { buildExplorerCatalog, isSafeExplorerHref, searchExplorerCatalog } from './quick-explorer-data.js';
 
 let animePromise;
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function createSearchIcon() {
   const ns = 'http://www.w3.org/2000/svg';
