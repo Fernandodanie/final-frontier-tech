@@ -19,7 +19,7 @@ services:
     cpus: 0.50
     pids_limit: 64
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8310}:5500"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8301}:5500"
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       HOST: ${HOST:-0.0.0.0}

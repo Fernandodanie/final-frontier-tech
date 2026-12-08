@@ -20,7 +20,7 @@ npm start
 
 4. Abrir http://localhost:5500/ en el navegador. Para detener el servidor, pulsa `Ctrl+C`.
 
-Alternativamente puedes iniciar un servidor HTTP estático con `python -m http.server 5500 --bind 127.0.0.1` o usar `Iniciar_Windows.bat`. Utiliza siempre el mismo origen (`localhost:5500`) para conservar los datos locales del navegador. No abrir `index.html` mediante doble clic porque los módulos JS requieren HTTP.
+Alternativamente puedes usar `scripts/Iniciar_Windows.bat`. Utiliza siempre el mismo origen (`localhost:5500`) para conservar los datos locales del navegador. No abrir los archivos HTML directamente con doble clic porque los módulos JS requieren HTTP.
 
 ## Rutas disponibles
 
@@ -39,7 +39,7 @@ Alternativamente puedes iniciar un servidor HTTP estático con `python -m http.s
 
 ## Qué incluye (estado actual: Fase 7.1 — Docker Deployment Ready)
 
-- **Contenerización y despliegue VPS (`Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example`, `docs/DEPLOYMENT_VPS.md`)**: imagen aislada `fft-landing` sobre `node:22.23.5-bookworm-slim` (usuario no root `node`, `read_only: true`, `cap_drop: ALL`, `no-new-privileges:true`, `mem_limit: 256m`, `cpus: 0.50`, healthcheck HTTP `/healthz`, puerto parametrizado `127.0.0.1:8310->5500`), con separación explícita `APP_MODE=development` (local) y `APP_MODE=public` (bloqueo server-side de rutas administrativas/internas y eliminación de enlaces `[data-local-admin]`).
+- **Contenerización y despliegue VPS (`Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example`, `docs/DEPLOYMENT_VPS.md`)**: imagen aislada `fft-landing` sobre `node:22.23.5-bookworm-slim` (usuario no root `node`, `read_only: true`, `cap_drop: ALL`, `no-new-privileges:true`, `mem_limit: 256m`, `cpus: 0.50`, healthcheck HTTP `/healthz`, puerto parametrizado `127.0.0.1:8301->5500`), con separación explícita `APP_MODE=development` (local) y `APP_MODE=public` (bloqueo server-side de rutas administrativas/internas y eliminación de enlaces `[data-local-admin]`).
 
 - **Portada cinematográfica** con seis escenas comerciales editables, catálogo versionado v2 (`CATALOG_VERSION = 2` con migración segura de seeds históricos), variantes WebP responsive, 10 transiciones, 9 atmósferas, 8 presets y soporte para video local con respaldo WebP.
 - **Carruseles circulares de Capacidades y Soluciones** (`js/technology-carousel.js`), **Experiencias tecnológicas interactivas** (Infraestructura modular en 5 capas con Anime.js 4.5.0, Ecosistema tecnológico, Del código al producto y Flujo de automatización) y **Motor de desplazamiento cinematográfico** (`CinematicScrollEngine` + `MotionQuality`).
@@ -67,29 +67,22 @@ npm test
 ## Estructura del repositorio
 
 ```text
-index.html             Landing principal FFT
-admin.html             Banner Studio local
-brand.html             Identidad, canales y equipo
-experience.html        Universo FFT (Canvas 2D)
-labs.html              FFT Technology Labs
-preview.html           Visor interno de escenas
+pages/                 Páginas HTML públicas (`index`, `experience`, `labs`, `caso`) e internas (`admin`, `brand`, `preview`, `design-system`)
 Dockerfile             Imagen Node.js 22 LTS slim endurecida (usuario no root, solo activos públicos)
-docker-compose.yml     Orquestación aislada fft-landing (puerto parametrizado, healthcheck, límites y rotación de logs)
+docker-compose.yml     Orquestación aislada fft-landing (puerto parametrizado 8301, healthcheck, límites y rotación de logs)
 .dockerignore          Exclusiones de build (conservando assets públicos y licencias vendor/)
 .env.example           Plantilla documentada sin credenciales para despliegue Etapa 1 (SSH) y Etapa 2 (NPM)
-design-system.html     Documentación visual interactiva del Design System 1.0 (referencia técnica interna)
-caso.html              Plantilla común de casos de estudio del portafolio
 design-system/         Paquete compartible Blue Titanium 1.0 (tokens CSS/JSON, componentes .fft-*, rule.md y README.md)
 css/                   Tokens Blue Titanium y estilos por vista
 js/                    Motores de portada, scroll, carruseles, Quick Explorer, Smart Consultation, universo, labs y Studio
 assets/images/         Logotipo FFT, variantes WebP comerciales/Orbital, capturas de portafolio e iconos sociales
 vendor/                Anime.js 4.5.0 (MIT) y conversor local WebP/SVG vtracer (MIT)
-tests/                 14 suites automatizadas (`npm test`)
+tests/                 Suites automatizadas (`npm test`)
 docs/                  Continuidad, guía VPS, estructura de referencia y registro QA
 archive/               Archivo histórico fechado (evidencias QA por fase y scripts manuales) con `INDEX.md`
+scripts/               Acceso rápido local (`Iniciar_Windows.bat`)
 server.mjs             Servidor HTTP local/público sin dependencias (`npm start` / `npm run start:public`)
-package.json           Scripts start y test
-Iniciar_Windows.bat    Acceso rápido en Windows
+package.json           Scripts start, start:public y test
 ```
 
 ## Licencias y recursos de terceros

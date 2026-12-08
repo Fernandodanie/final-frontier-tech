@@ -5,7 +5,7 @@ import { explodedPhase, explodedProgress } from '../js/exploded-infrastructure.j
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS, findPortfolioProject, portfolioCaseHref, portfolioReturnHref } from '../js/portfolio-data.js';
 import { initialTeam, readTeamSetting, validateTeamMember } from '../js/team-data.js';
 
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../pages/index.html', import.meta.url), 'utf8');
 
 test('La geometría del recorrido es acotada y reversible bajo la cabecera', () => {
   const progress = y => explodedProgress(1300, 1400, 500, y, 100);

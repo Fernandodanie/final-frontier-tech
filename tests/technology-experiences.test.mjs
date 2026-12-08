@@ -4,7 +4,7 @@ import test from 'node:test';
 import { COMMERCIAL_SERVICES, serviceContactHref } from '../js/commercial-services.js';
 import { AUTOMATION_STAGES, PRODUCT_STAGES, TECHNOLOGY_ECOSYSTEM } from '../js/technology-experience-data.js';
 
-const landing = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const landing = readFileSync(new URL('../pages/index.html', import.meta.url), 'utf8');
 
 test('El ecosistema toma sus seis soluciones y destinos del catálogo oficial', () => {
   assert.equal(TECHNOLOGY_ECOSYSTEM.length, 6);

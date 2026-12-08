@@ -13,7 +13,7 @@ import { COMMERCIAL_SERVICES, findCommercialService, serviceContactHref } from '
 import { findLab, sourceHref } from '../js/lab-catalog.js';
 import { landingReturn } from '../js/spatial-navigation.js';
 
-const landing = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const landing = readFileSync(new URL('../pages/index.html', import.meta.url), 'utf8');
 
 test('Every official service has the same contact ID in solutions, form and commercial preset', () => {
   assert.equal(COMMERCIAL_SERVICES.length, banners.length);

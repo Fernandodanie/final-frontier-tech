@@ -22,7 +22,7 @@ test('parseServerConfig preserves local defaults, accepts Docker public mode and
 });
 
 test('Public server mode serves /healthz and public routes while blocking admin/internal routes and stripping admin links', async () => {
-  const landingHtml = read('index.html');
+  const landingHtml = read('pages/index.html');
   const sanitized = sanitizePublicLandingHtml(landingHtml);
   assert.equal(sanitized.includes('admin.html'), false);
   assert.equal(sanitized.includes('brand.html'), false);
@@ -64,6 +64,8 @@ test('Public server mode serves /healthz and public routes while blocking admin/
       '/%61dmin.html',
       '/ADMIN.HTML',
       '/admin.html?bypass=1',
+      '/pages/admin.html',
+      '/pages/index.html',
       '/js/image-converter.js',
       '/js/image-comparison.js',
       '/js/svg-publication.js',
@@ -162,13 +164,13 @@ test('Docker deployment artifacts enforce FFT isolation, pinned LTS Node and con
   assert.ok(compose.includes('name: fft-landing'));
   assert.ok(compose.includes('read_only: true'));
   assert.ok(compose.includes('no-new-privileges:true'));
-  assert.ok(compose.includes('${BIND_IP:-127.0.0.1}:${HOST_PORT:-8310}:5500'));
+  assert.ok(compose.includes('${BIND_IP:-127.0.0.1}:${HOST_PORT:-8301}:5500'));
   assert.equal(compose.includes('8300'), false);
   assert.equal(compose.includes('seguimientos'), false);
   assert.equal(compose.includes('privileged: true'), false);
 
   assert.ok(envExample.includes('BIND_IP=127.0.0.1'));
-  assert.ok(envExample.includes('HOST_PORT=8310'));
+  assert.ok(envExample.includes('HOST_PORT=8301'));
   assert.ok(envExample.includes('APP_MODE=public'));
 
   const dockerignore = read('.dockerignore');

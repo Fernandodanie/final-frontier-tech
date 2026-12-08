@@ -5,7 +5,7 @@ import { MotionQuality, QUALITY_PROFILES, qualityProfile } from '../js/motion-qu
 import { activeChapter, chapterAppearance, chapterExit, chapterProgress, CHAPTERS, CHAPTER_MAP, CHAPTER_TRANSITIONS, infraPlaneForProgress } from '../js/scroll-chapters.js';
 
 test('The ten public chapter IDs and nine named transition presets are connected', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../pages/index.html', import.meta.url), 'utf8');
   assert.equal(new Set(CHAPTERS.map(chapter => chapter.id)).size, 10);
   assert.equal(Object.keys(CHAPTER_TRANSITIONS).length, 9);
   for (const chapter of CHAPTERS) {
@@ -106,7 +106,7 @@ test('VPS scroll progress maps monotonically across the three infrastructure pla
 });
 
 test('Chapter index metadata, lateral rail, magnetic CTAs and editorial footer are wired', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../pages/index.html', import.meta.url), 'utf8');
   for (const chapter of CHAPTERS) {
     assert.ok(chapter.code && chapter.label, chapter.id);
     assert.equal(CHAPTER_MAP[chapter.id], chapter);

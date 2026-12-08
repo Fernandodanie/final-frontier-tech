@@ -13,7 +13,7 @@ Guía operativa para desplegar la plataforma comercial **Final Frontier Tech (`f
 | Red Docker | `fft-landing-net` (`bridge`) | Red propia creada y administrada por Compose |
 | Directorio propuesto en VM | `/opt/proyectos/comerciales/fft-landing` | Confirmar con el administrador antes de clonar |
 | Puerto interno | `5500` | Escucha en `0.0.0.0:5500` dentro del contenedor |
-| Puerto propuesto en host | `8310` (parametrizable vía `HOST_PORT`) | **No usar `8300`** (reservado por otro equipo) |
+| Puerto propuesto en host | `8301` (parametrizable vía `HOST_PORT`) | **No usar `8300`** (reservado por otro equipo) |
 | Volúmenes persistentes | Ninguno | No utiliza base de datos; solo `tmpfs` limitado en `/tmp` |
 | Endurecimiento | `USER node`, `read_only: true`, `cap_drop: ALL`, `no-new-privileges:true`, `init: true` | Sin privilegios, sin socket Docker, sin `network_mode: host` |
 | Recursos iniciales | `mem_limit: 256m`, `cpus: 0.50`, `pids_limit: 64` | Ajustables según mediciones reales |
@@ -27,9 +27,9 @@ Antes de ejecutar comandos en **VM-FFT**, confirmar con el administrador de infr
 
 1. Que **Docker Engine** y **Docker Compose Plugin** (`docker compose version`) estén activos.
 2. Que el directorio `/opt/proyectos/comerciales/fft-landing` (o la ruta aprobada) esté disponible.
-3. Que el puerto de host **`8310`** (o el puerto asignado en `HOST_PORT`) esté libre:
+3. Que el puerto de host **`8301`** (o el puerto asignado en `HOST_PORT`) esté libre:
    ```bash
-   ss -tulpn | grep 8310
+   ss -tulpn | grep 8301
    ```
 4. Que la cuenta SSH autorizada pueda abrir reenvío de puertos locales (`AllowTcpForwarding`) para la Etapa 1.
 
@@ -66,9 +66,9 @@ cp .env.example .env
 
 ### Variables clave
 
-- **Docker Compose**: `COMPOSE_PROJECT_NAME=fft-landing`, `BIND_IP=127.0.0.1` (Etapa 1) o `10.30.0.16` (Etapa 2), `HOST_PORT=8310`.
+- **Docker Compose**: `COMPOSE_PROJECT_NAME=fft-landing`, `BIND_IP=127.0.0.1` (Etapa 1) o `10.30.0.16` (Etapa 2), `HOST_PORT=8301`.
 - **Node.js (`server.mjs`)**: `HOST=0.0.0.0`, `PORT=5500`, `NODE_ENV=production`, `APP_MODE=public`.
-- **Referencia documental**: `APP_URL=http://localhost:8310` (Etapa 1) o `https://<dominio-oficial>` (Etapa 2). Todos los recursos del frontend son relativos; cambiar el dominio no requiere reconstruir la imagen.
+- **Referencia documental**: `APP_URL=http://localhost:8301` (Etapa 1) o `https://<dominio-oficial>` (Etapa 2). Todos los recursos del frontend son relativos; cambiar el dominio no requiere reconstruir la imagen.
 
 > En `APP_MODE=public`, `server.mjs` bloquea server-side `/admin.html`, `/brand.html`, `/preview.html`, `/design-system.html` y `/design-system/*` (HTTP `404`), además de retirar los enlaces `[data-local-admin]` del HTML servido en `/`. Los archivos administrativos tampoco se copian dentro de la imagen Docker.
 
@@ -88,7 +88,7 @@ docker compose logs --tail=100 landing
 Comprobar el healthcheck local en la VM:
 
 ```bash
-curl -fsS http://127.0.0.1:8310/healthz
+curl -fsS http://127.0.0.1:8301/healthz
 ```
 
 Debe responder `ok` con código HTTP `200` (sin exponer rutas internas, secretos ni diagnósticos).
@@ -98,13 +98,13 @@ Debe responder `ok` con código HTTP `200` (sin exponer rutas internas, secretos
 Tras confirmar usuario y puerto con el administrador:
 
 ```bash
-ssh -N -L 8310:127.0.0.1:8310 -p 9106 <usuario-autorizado>@<IP_PUBLICA>
+ssh -N -L 8301:127.0.0.1:8301 -p 9106 <usuario-autorizado>@<IP_PUBLICA>
 ```
 
 Abrir en el navegador local:
 
 ```text
-http://localhost:8310/
+http://localhost:8301/
 ```
 
 ---
@@ -116,7 +116,7 @@ Cuando se apruebe el dominio oficial y la publicación HTTPS:
 1. Editar `.env` en la VM:
    ```dotenv
    BIND_IP=10.30.0.16
-   HOST_PORT=8310
+   HOST_PORT=8301
    APP_MODE=public
    APP_URL=https://<dominio-oficial>
    ```
@@ -126,19 +126,19 @@ Cuando se apruebe el dominio oficial y la publicación HTTPS:
    ```
 3. Configurar en **Nginx Proxy Manager** (`10.30.0.5`) un Proxy Host apuntando a:
    ```text
-   http://10.30.0.16:8310
+   http://10.30.0.16:8301
    ```
    con certificado SSL Let's Encrypt gestionado por el proxy.
 
 ### Advertencia crítica de firewall (Docker + UFW)
 
-Docker publica puertos modificando directamente cadenas de firewall (`iptables`/`nftables`), por lo que el tráfico hacia un puerto enlazado a `10.30.0.16:8310` **puede sortear reglas estándar de UFW**.
+Docker publica puertos modificando directamente cadenas de firewall (`iptables`/`nftables`), por lo que el tráfico hacia un puerto enlazado a `10.30.0.16:8301` **puede sortear reglas estándar de UFW**.
 
 Antes de cambiar `BIND_IP` de `127.0.0.1` a `10.30.0.16`, el administrador de infraestructura debe:
 
 - Verificar la versión de Docker y el backend de firewall activo (`iptables` o `nftables`).
-- Restringir el tráfico entrante hacia `10.30.0.16:8310` para permitir **únicamente** conexiones procedentes del proxy autorizado **`10.30.0.5`** (usando la cadena `DOCKER-USER` cuando aplique `iptables`, o la política equivalente en `nftables`).
-- Nunca publicar el servicio en `0.0.0.0` del host ni abrir el puerto `8310` directamente a Internet.
+- Restringir el tráfico entrante hacia `10.30.0.16:8301` para permitir **únicamente** conexiones procedentes del proxy autorizado **`10.30.0.5`** (usando la cadena `DOCKER-USER` cuando aplique `iptables`, o la política equivalente en `nftables`).
+- Nunca publicar el servicio en `0.0.0.0` del host ni abrir el puerto `8301` directamente a Internet.
 
 ---
 

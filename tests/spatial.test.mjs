@@ -8,7 +8,7 @@ import { createProjector } from '../js/spatial-renderer.js';
 import { createWorld } from '../js/spatial-world.js';
 
 test('Six destinations have distinct connected architecture and deep links', () => {
-  const html = readFileSync(new URL('../experience.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../pages/experience.html', import.meta.url), 'utf8');
   const { models, routes } = createWorld();
   assert.equal(DESTINATIONS.length, 6);
   assert.equal(new Set(DESTINATIONS.map(destination => destination.resource)).size, 6);

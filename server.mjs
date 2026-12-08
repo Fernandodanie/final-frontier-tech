@@ -105,11 +105,15 @@ export function requestSegments(target) {
 export async function resolvePublicRequest(authorizedRoot, segments, { mode = 'development' } = {}) {
   const type = publicType(segments, mode);
   if (!type || !segments.every(segmentIsValid)) return null;
-  const canonical = await realpath(path.join(authorizedRoot, ...segments));
+  const diskSegments = segments.length === 1 && type === types['.html'] ? ['pages', segments[0]] : segments;
+  const canonical = await realpath(path.join(authorizedRoot, ...diskSegments));
   const relative = path.relative(authorizedRoot, canonical);
   if (!relative || relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) return null;
   const canonicalSegments = relative.split(path.sep);
-  if (canonicalSegments[0] !== segments[0] || publicType(canonicalSegments, mode) !== type) return null;
+  const logicalSegments = diskSegments[0] === 'pages' && canonicalSegments.length === 2 && canonicalSegments[0] === 'pages'
+    ? [canonicalSegments[1]]
+    : canonicalSegments;
+  if (canonicalSegments[0] !== diskSegments[0] || publicType(logicalSegments, mode) !== type) return null;
   return { canonical, type };
 }
 

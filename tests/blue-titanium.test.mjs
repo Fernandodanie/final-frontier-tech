@@ -12,7 +12,7 @@ test('Blue Titanium CSS fallbacks and the identity preset use the same colors', 
   const styles = read('css/variables.css');
   assert.ok(styles.includes('--fft-obsidian: ' + defaults.dark));
   assert.ok(styles.includes('--fft-blue: ' + defaults.accent));
-  assert.ok(read('brand.html').includes('Cargar preset Blue Titanium'));
+  assert.ok(read('pages/brand.html').includes('Cargar preset Blue Titanium'));
 });
 
 test('Provisional cards expose no credentials and editable profiles honor order and professional URLs', () => {
@@ -28,7 +28,7 @@ test('Provisional cards expose no credentials and editable profiles honor order 
 });
 
 test('Landing declares the about chapter and local social mounts', () => {
-  const index = read('index.html');
+  const index = read('pages/index.html');
   const sprite = read('assets/images/social-icons.svg');
   for (const social of ['facebook','instagram','tiktok','linkedin','youtube','whatsapp']) {
     assert.ok(sprite.includes(`<symbol id="${social}"`), social);

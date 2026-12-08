@@ -17,7 +17,7 @@ test('Blue Titanium Design System 1.0 package contains all official tokens and s
     'design-system/fft-design-tokens.json',
     'design-system/README.md',
     'design-system/rule.md',
-    'design-system.html',
+    'pages/design-system.html',
   ]) {
     assert.ok(existsSync(new URL('../' + file, import.meta.url)), file);
   }
@@ -46,7 +46,7 @@ test('Design System components stay fft-* prefixed, accessible and non-invasive'
   // Ensure no global invasive element resets leak into host apps
   assert.equal(/^(?:body|html|button|input|table)\s*\{/m.test(css), false);
 
-  const landing = read('index.html');
+  const landing = read('pages/index.html');
   assert.equal(landing.includes('design-system.html'), false, 'Design system must stay out of public commercial nav');
 });
 

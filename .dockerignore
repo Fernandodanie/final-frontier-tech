@@ -34,17 +34,17 @@ desktop.ini
 archive
 tests
 docs
+scripts
 README.md
-Iniciar_Windows.bat
 dbg-*.mjs
 playwright-report
 test-results
 
 # Internal/local-only administrative & technical reference interfaces
-admin.html
-brand.html
-preview.html
-design-system.html
+pages/admin.html
+pages/brand.html
+pages/preview.html
+pages/design-system.html
 design-system
 css/admin.css
 css/brand-panel.css

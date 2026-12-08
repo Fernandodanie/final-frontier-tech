@@ -7,7 +7,7 @@ import { simulateInfrastructure, INFRA_DEFAULTS } from '../js/labs/infrastructur
 import { createWorkflow, startStep, finishStep, recoverWorkflow } from '../js/labs/workflow-data.js';
 
 test('The four lab routes match the landing, universe and default contact options', () => {
-  const html = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const html = file => readFileSync(new URL('../pages/' + file, import.meta.url), 'utf8');
   assert.equal(LABS.length, 4);
   for (const lab of LABS) {
     assert.ok(html('index.html').includes('id="' + lab.section + '"'));

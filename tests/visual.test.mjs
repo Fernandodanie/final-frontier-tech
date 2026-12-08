@@ -35,7 +35,7 @@ test('Partial, custom and explicitly saved identities are left untouched', () =>
 
 test('Every branded public or administrative route embeds the same image with reserved dimensions', () => {
   for (const file of ['index.html','experience.html','labs.html','admin.html','brand.html','preview.html']) {
-    const html = read(file);
+    const html = read('pages/' + file);
     const marks = [...html.matchAll(/data-brand-mark[^>]*>\s*<img[^>]*>/g)];
     assert.ok(marks.length, file);
     for (const [tag] of marks) {

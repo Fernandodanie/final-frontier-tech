@@ -8,7 +8,7 @@ WORKDIR /app
 
 # Copy only required public runtime files and third-party MIT licenses
 COPY --chown=node:node package.json server.mjs ./
-COPY --chown=node:node index.html experience.html labs.html caso.html ./
+COPY --chown=node:node pages/index.html pages/experience.html pages/labs.html pages/caso.html ./pages/
 COPY --chown=node:node css ./css
 COPY --chown=node:node js ./js
 COPY --chown=node:node assets ./assets
